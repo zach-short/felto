@@ -16,7 +16,7 @@
   "answers": {
     "attribution": "none",
     "chatStyle": "ste",
-    "commitPolicy": "agent-commits",
+    "commitPolicy": "agent-pushes",
     "configWeight": "full",
     "docsMcp": "Context7 MCP",
     "hooks": "both",
