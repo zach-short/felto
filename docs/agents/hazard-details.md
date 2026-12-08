@@ -23,7 +23,7 @@ The files came from a paid, non-deterministic external service. `assets/gallery.
 
 ## Commits
 
-In a cloud session, commit and push yourself: `git add <files>`, `git commit <files> -m "..."` (short, all lowercase), then `git push`. In a local session, `git commit` and `git push` are Zach's: print the two blocks that Part 11 of the standard describes.
+In every session, local or cloud, commit and push your own work: `git add <files>`, `git commit <files> -m "..."` (short, all lowercase), then `git push`.
 
 ## Never-do-this sources
 
