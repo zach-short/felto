@@ -25,10 +25,9 @@ from `assets/` through the `@art/*` alias. No CI. Development build on simulator
 - **Never regenerate, rename, move or hand-edit `app/assets/rive/flop.riv`.** The repo cannot
   rebuild it. A lost copy is re-exported from Zach's Rive file 2632317 (`HANDOFF.md` step 34).
   Only `app/src/art/` imports it (rule U6).
-- **Never run `git add -A` or `git add .`.** Name the exact files. Cloud session: commit and push
-  yourself (`git add <files>`, `git commit <files> -m "..."`, short, all lowercase, `git push`).
-  Local session: `git commit` and `git push` are Zach's. Print the two blocks that Part 11 of
-  the standard describes.
+- **Never run `git add -A` or `git add .`.** Name the exact files. In every session, local or
+  cloud, commit and push your own work: `git add <files>`, `git commit <files> -m "..."` (short,
+  all lowercase), then `git push`.
 
 ## Never do this
 
