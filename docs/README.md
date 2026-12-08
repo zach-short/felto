@@ -38,6 +38,11 @@ Efforts in progress live in `docs/incomplete/<effort>/`. Their files change with
 | `docs/conventions-python.md` | The code standard for every `.py` file (`tools/` and `solver/`), version 1.2.4 | Yes | 2026-10-05 |
 | `docs/conventions-typescript.md` | The code standard for every `.ts` and `.tsx` file under `app/`, version 1.1.5: 21 rules, registry Z1 to Z7, a Known gaps list, real felto examples | Yes | 2026-10-05 |
 | `docs/README.md` | This index | Yes | 2026-10-05 |
+| `docs/agents/hazard-details.md` | Evidence and history behind the rules in CLAUDE.md | Yes | 2026-12-07 |
+| `docs/agents/stack-and-architecture.md` | Versions, toolchain and app layout, moved from CLAUDE.md | Yes | 2026-12-07 |
+| `docs/agents/directory-map.md` | What belongs in each folder, moved from CLAUDE.md | Yes | 2026-12-07 |
+| `docs/agents/commands.md` | Run, view and serve commands and the gate run history, moved from CLAUDE.md | Yes | 2026-12-07 |
+| `docs/agents/gate-limits.md` | What the gates do not prove, moved from CLAUDE.md | Yes | 2026-12-07 |
 
 ## Not kept current
 
