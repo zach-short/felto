@@ -6,8 +6,6 @@ import { ART_SCALE, OPACITY, RADIUS, SPACE, TYPE } from "@/theme/tokens";
 import { useColumnWidth } from "@/theme/use-column-width";
 import { useTheme } from "@/theme/use-theme";
 
-// One kind on the Practice tab (D21): a card back beside an open kind, the path's lock beside a
-// locked one, with what the kind asks or which unit opens it
 export function PracticeKindRow({ row }: { row: PracticeRow }) {
   const { colours } = useTheme();
   const column = useColumnWidth();

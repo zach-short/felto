@@ -46,7 +46,6 @@ def shadow_of(parts, dx=21, dy=27):
     return f'<g id="shadow">{ext(sil_all, SHADOW, dx, dy, 10)}</g>'
 
 
-# ---------------------------------------------------------------- FISH
 FISH_RED, FISH_DARK = "#E8252F", "#8E0F1A"
 FISH_ORANGE, FISH_ORANGE_D = "#FF6A1A", "#C5440A"
 FISH_FIN = "M0 0 C-20 10 -30 45 -12 62 C8 72 28 50 24 20 C22 5 10 -2 0 0Z"
@@ -149,7 +148,6 @@ def fish(pose):
     return svg(440, 430, "\n".join(o))
 
 
-# --------------------------------------------------------------- SQUID
 SQ_BODY, SQ_BODY_D = "#7B5CF0", "#4B2FB0"
 SQ_LIGHT, SQ_LIGHT_D = "#A998FF", "#6F58D9"
 SQ_FACE = "#D8D0FF"
@@ -157,7 +155,6 @@ SQ_FACE = "#D8D0FF"
 
 def squid(pose):
     body_d = "M110 392 V120 Q110 40 200 40 Q290 40 290 120 V392 Z"
-    # legs flare out and down: 5 lobes, 240 wide at the bottom vs 180 at the body
     lobes = "M110 380 C106 408 92 430 80 452"
     x = 80
     for _ in range(5):
@@ -243,7 +240,6 @@ def squid(pose):
     return svg(430, 545, "\n".join(o))
 
 
-# --------------------------------------------------------------- SHARK
 SH_BODY, SH_BODY_D = "#3A7BFF", "#1747B8"
 SH_FIN, SH_FIN_D = "#2557E0", "#0F2E96"
 SH_BELLY = "#F6FAFF"

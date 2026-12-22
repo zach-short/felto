@@ -1,10 +1,5 @@
 import type { Story } from "./schema";
 
-// The hands story (docs/incomplete/unit-stories/PLAN.md phase 3, board item 24), in the order unit
-// 1 teaches its terms: the deck and ranks, hole cards and the board, best five of seven
-// (`hands-1`), the ten hands from high card up (`hands-2`), kickers, then the pot (`hands-4`).
-// Zach chose the warm register on 2026-10-05 (R7, D10). The last slide promises no lesson,
-// because its only button goes back to the path (US-6).
 export const storyHands = {
   unit: "hands",
   slides: [

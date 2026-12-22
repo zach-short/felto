@@ -1,4 +1,3 @@
-// https://docs.expo.dev/guides/using-eslint/
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { defineConfig } = require("eslint/config");
 // eslint-disable-next-line @typescript-eslint/no-require-imports

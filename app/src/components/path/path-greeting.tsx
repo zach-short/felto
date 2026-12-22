@@ -11,8 +11,6 @@ type PathGreetingProps = {
   mood: GreetingMood;
 };
 
-// DESIGN.md 10.5: the fish sleeps at the top of the path until a lesson is finished on this local
-// day. Lines are in the warm register of D10.
 const LINES: Record<GreetingMood, string> = {
   "new-player": `Meet ${CAST.fish}, your guide. Your first lesson is just below.`,
   "not-today": `Shh, ${CAST.fish} is napping. One lesson today counts for your streak.`,

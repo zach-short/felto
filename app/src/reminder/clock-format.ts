@@ -1,7 +1,3 @@
-// One way to write a time of day in the whole app, so the reminder row, its picker and the line
-// under it agree (audit of item 15). It follows the locale the JavaScript engine reports for the
-// phone; the phone's own 12/24-hour switch is not visible to it (no localization package, BD-15).
-// components/lesson/closed-copy.ts ("One more is ready at {time}") uses it too.
 export type ClockStyle = { locale: string; uses24Hour: boolean };
 
 export function clockStyle(): ClockStyle {

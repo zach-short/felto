@@ -22,12 +22,10 @@ describe("pressedShape", () => {
     expect(pressedShape(0)).toEqual({ scale: 1, sink: 0 });
   });
 
-  // GF-2: a full press puts the face's bottom on the edge's bottom, so the edge disappears
   it("sinks the face by the whole raised edge and shrinks by the press scale when fully pressed", () => {
     expect(pressedShape(1)).toEqual({ scale: DIALS.pressScale, sink: DIALS.buttonEdge });
   });
 
-  // A spring back overshoots past rest for a moment; the shape must follow it, not clamp it
   it("follows a spring past rest without clamping", () => {
     const overshoot = pressedShape(-0.1);
     expect(overshoot.sink).toBeLessThan(0);

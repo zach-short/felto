@@ -23,16 +23,10 @@ type ExerciseViewProps = {
   choice: number | null;
   checked: boolean;
   onChoose: (index: number) => void;
-  // The colour a chosen row takes (components/lesson/session-colour.ts)
   chosenColour: string;
-  // D9: the fish hosts a lesson, the shark a boss, the squid a review
   host?: CastRole;
 };
 
-// One view for every kind of DESIGN.md 10.4: the host saying the prompt in a speech bubble
-// (GF-11), the cards or numbers, and the shared answer choices. On a phone turned on its side the
-// column splits, with the rows in the right half; when the rows would end below the screen they
-// tighten (exercise-layout.ts, D17).
 export function ExerciseView({ exercise, choice, checked, onChoose, chosenColour, host = "fish" }: ExerciseViewProps) {
   const column = useColumnWidth();
   const arrangement = exerciseArrangement(useWindowDimensions(), column);
@@ -77,13 +71,9 @@ export function ExerciseView({ exercise, choice, checked, onChoose, chosenColour
 type HostPromptProps = {
   exercise: Exercise;
   host: CastRole;
-  // The width the host and its bubble share: the column, or its left half
   width: number;
 };
 
-// GF-11 and photo 2865: the host beside its bubble, the tail pointing at it, and the NEW CONCEPT
-// tag over both on a step that names a new term. The host bobs while its line types. The bubble is
-// keyed by the exercise, so a step whose prompt repeats the last one's still types afresh.
 function HostPrompt({ exercise, host, width }: HostPromptProps) {
   const [talking, setTalking] = useState(false);
   const bob = useTalkBob(talking);
@@ -105,7 +95,6 @@ function HostPrompt({ exercise, host, width }: HostPromptProps) {
 const styles = StyleSheet.create({
   split: { flexDirection: "row", alignItems: "flex-start", gap: PANE_GAP },
   prompt: { gap: SPACE.sm },
-  // The gap leaves room for the bubble's tail, which reaches into it
   promptRow: { flexDirection: "row", alignItems: "center", gap: SPACE.md },
   bubble: { flex: 1 },
 });

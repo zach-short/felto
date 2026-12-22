@@ -7,11 +7,9 @@ import { useTheme } from "@/theme/use-theme";
 
 type ExerciseSceneProps = {
   scene: Scene;
-  // The width the scene lays out in: the column, or its half beside the answer rows (D17)
   column: number;
 };
 
-// The cards or numbers above a prompt (DESIGN.md 10.4). A concept exercise has none.
 export function ExerciseScene({ scene, column }: ExerciseSceneProps) {
   if (scene.kind === "none") return null;
   if (scene.kind === "facts") return <Facts facts={scene.facts} />;
@@ -24,7 +22,6 @@ export function ExerciseScene({ scene, column }: ExerciseSceneProps) {
       </View>
     );
   }
-  // Showdown: the players side by side under the board, so three hands fit one screen
   const playerWidth = (column - SPACE.md * (scene.players.length - 1)) / scene.players.length;
   return (
     <View style={styles.stack}>

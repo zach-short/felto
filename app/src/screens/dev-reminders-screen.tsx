@@ -6,9 +6,6 @@ import { useScheduledList } from "@/reminder/use-scheduled-list";
 import { SPACE, TYPE } from "@/theme/tokens";
 import { useTheme } from "@/theme/use-theme";
 
-// Development only (PLAN.md phase 11, done-when): felto://dev/reminders lists the reminders the
-// phone holds, as the phone reports them. Rule U4: "loading" is the moment before the list is
-// read; "empty" is a list with none; "error" is a read the phone refused.
 export function DevRemindersScreen() {
   const { colours } = useTheme();
   const list = useScheduledList();

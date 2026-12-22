@@ -12,12 +12,10 @@ export function useProfileControls() {
   const { permission, ask } = useNotificationPermission();
   return {
     permission,
-    // D15: Sound off cuts off a playing effect and never loads the players
     setSound: (on: boolean) => {
       actions.setSound(on);
       if (!on) safely(stopEffects);
     },
-    // GF-3: a buzz is over as it starts, so turning Haptics off has nothing to stop
     setHaptics: (on: boolean) => actions.setHaptics(on),
     setLoganMode: (on: boolean) => actions.setLoganMode(on),
     // D11: turning the reminder on is the one other moment the permission is asked. The ask is
@@ -32,7 +30,6 @@ export function useProfileControls() {
   };
 }
 
-// DESIGN.md 10.3: reset progress sits behind the platform's own alert, with the safe choice first
 function confirmReset(reset: () => void): void {
   Alert.alert(
     "Start over?",

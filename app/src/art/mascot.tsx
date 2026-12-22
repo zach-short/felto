@@ -8,7 +8,6 @@ type MascotProps = {
   width: number;
 };
 
-// D4: the one mascot component. A move to Rive changes this file and nothing that calls it.
 export function Mascot({ character, pose, width }: MascotProps) {
   return <Art name={mascotArtName(character, pose)} width={width} />;
 }

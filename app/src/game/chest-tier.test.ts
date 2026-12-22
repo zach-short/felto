@@ -3,15 +3,12 @@ import { describe, expect, it } from "vitest";
 import type { ChestOdds, ChestTier } from "@/game/chest-tier";
 import { CHEST_TIERS, chestDrawSeed, chestTier } from "@/game/chest-tier";
 
-// The odds proposed to Zach for board item 50, in per cent. The dial comes in part B.
 const PROPOSED: ChestOdds = { common: 55, rare: 30, mythic: 12, legendary: 3 };
 const EVEN: ChestOdds = { common: 1, rare: 1, mythic: 1, legendary: 1 };
 const UNITS = ["hands", "table", "preflop", "odds"];
 
-// Players who start a millisecond apart, the closest two seeds can be (player-state.ts)
 const SEEDS = Array.from({ length: 10_000 }, (_, i) => (1_790_000_000_000 + i) >>> 0);
 
-// Per cent of the draws that land on each tier, over every seed and every unit
 function shares(odds: ChestOdds): Record<ChestTier, number> {
   const counts: Record<ChestTier, number> = { common: 0, rare: 0, mythic: 0, legendary: 0 };
   for (const seed of SEEDS) for (const unit of UNITS) counts[chestTier(seed, unit, odds)] += 1;
@@ -54,7 +51,6 @@ describe("the chest tier (GF-13)", () => {
 
   it("draws each unit apart: two units of one player match about as often as chance says", () => {
     const same = SEEDS.filter((seed) => chestTier(seed, "hands", PROPOSED) === chestTier(seed, "table", PROPOSED));
-    // 0.55^2 + 0.30^2 + 0.12^2 + 0.03^2 = 0.4078
     expect(Math.abs((same.length / SEEDS.length) * 100 - 40.78)).toBeLessThan(2);
   });
 

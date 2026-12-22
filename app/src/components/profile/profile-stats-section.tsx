@@ -4,7 +4,6 @@ import { Art } from "@/art/art";
 import type { ProfileStat } from "@/components/profile/profile-view-model";
 import { MIN_STAT_ICON } from "@/theme/tokens";
 
-// DESIGN.md 10.3: the stats are native list rows, each beside its stat icon from the art
 export function ProfileStatsSection({ stats }: { stats: ProfileStat[] }) {
   return (
     <FieldGroup.Section title="Your table">

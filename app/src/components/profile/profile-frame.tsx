@@ -14,9 +14,6 @@ type ProfileFrameProps = {
   outside?: ReactNode;
 };
 
-// The Profile tab is a native settings Form (FieldGroup), which scrolls by itself, so it cannot
-// sit in the screen wrapper's ScrollView. It keeps the wrapper's centred column (BD-27, D17)
-// and its page colour (D16).
 export function ProfileFrame({ children, outside }: ProfileFrameProps) {
   const { colours, scheme } = useTheme();
   const column = useColumnWidth();

@@ -1,20 +1,5 @@
 import type { Unit } from "@/content/schema";
 
-// Unit 4 of `DESIGN.md` D7: counting outs, pot odds, and the rule of 2 and 4. Copy is in the
-// warm register of D10. The keys of `outs` and `odds` exercises are checked again by
-// `keys.test.ts` (rule Q3); `concept` keys are checked by review only.
-//
-// Outs follow `cards/outs.ts`: the unseen cards that give the named hand or better on the next
-// card, so every `outs` prompt says "with one card to come". No exercise targets one pair or two
-// pair, because the counter also counts cards that pair the board, and no spot has a paired
-// board or three cards of one suit on the board, where an out can also help another player.
-// A straight draw never sits beside four cards of one suit, so no flush card is counted as an
-// out to a straight.
-//
-// Odds follow `cards/odds.ts`: "the pot" is the pot before the opponent's bet, and a price is
-// always the share of the final pot that a call puts in, in whole percent, never a ratio
-// (`PLAN.md` phase 7, watch-for). A call on the flop counts one card to come unless no more
-// betting can come: when the player or the bettor is all in.
 export const unitOdds = {
   id: "odds",
   title: "Outs and odds",

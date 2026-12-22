@@ -10,9 +10,6 @@ type StoryButtonProps = {
   unit: Pick<PathUnit, "id" | "title">;
 };
 
-// US-5: the way into a unit's story, under the unit's title. A native button (D2, rule U2), in
-// the outlined style the out-of-lives sheet uses for its second choice, since the story is never
-// the step the path is waiting for. It opens the story and stores nothing.
 export function StoryButton({ unit }: StoryButtonProps) {
   const router = useRouter();
   const open = () => router.push({ pathname: "/story/[unit]", params: { unit: unit.id } });

@@ -20,8 +20,6 @@ function memoryStore(initial: Record<string, string> = {}) {
 const now = new Date(2026, 9, 5, 12);
 const ODDS: ChestOdds = { common: 55, rare: 30, mythic: 12, legendary: 3 };
 
-// A player exactly as version 4 stored it (Logan Mode), with the hands chest ready and not opened.
-// The two fields no version knows stand for whatever a later or an odd build may have written.
 const VERSION_4_PLAYER = {
   lives: 4,
   livesClock: 1_790_000_000_000,
@@ -40,7 +38,6 @@ const VERSION_4_PLAYER = {
   note: "kept too",
 };
 
-// 1_790_000_000_000 modulo 2^32: the lives clock as a 32-bit number
 const VERSION_4_SEED = 3_293_604_864;
 
 function loadVersion4(player: unknown) {
@@ -55,7 +52,6 @@ describe("the version 5 migration (GF-13, rule Q2, board item 50)", () => {
   });
 
   it("loads a stored version 4 player with every field kept, extra ones too, and a seed from its lives clock", () => {
-    // Since version 6 the save also takes the version 5 step: the GTO trainer's empty record
     expect(loadVersion4(VERSION_4_PLAYER).result).toEqual({
       status: "loaded",
       state: { ...VERSION_4_PLAYER, chestSeed: VERSION_4_SEED, gto: { day: null, handsToday: 0, sessions: [] } },

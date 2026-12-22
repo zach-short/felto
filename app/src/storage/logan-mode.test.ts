@@ -19,7 +19,6 @@ function memoryStore(initial: Record<string, string> = {}) {
   return { store, data };
 }
 
-// A player exactly as version 3 stored it: settings held Sound, Haptics and the reminder
 const VERSION_3_PLAYER = {
   ...freshState(now),
   xp: 900,

@@ -33,11 +33,8 @@ from common import CREAM
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "lottie")
 FPS = 60
-# Board item 49: an effect ends in under 1.5 s, so it never holds up the screen it decorates
 CEILING = 1.5
 
-# The chip colours as CHIPS holds them, face, depth, light accent (rule C3;
-# tools/build_icons.py:34-41). Black is left out: it reads as a hole in a burst.
 CHIPS = {
     "red": ("#E8252F", "#8E0F1A", "#F0414A"),
     "blue": ("#2F7BF0", "#0F47B8", "#5A98F5"),
@@ -45,15 +42,13 @@ CHIPS = {
     "gold": ("#FFC83A", "#C98F00", "#FFD968"),
     "purple": ("#8A5BFF", "#4F2FC4", "#A583FF"),
 }
-GEM_FACE, GEM_DEPTH = "#38B6F5", "#0E6FB0"  # ui_gem, tools/build_icons.py:334 (ICE, :291)
-GEM_LIGHT, GEM_PALE, GEM_SHADE = "#7FD3FF", "#A6E3FF", "#1E96DA"  # its facets, :335-338
-FLAME_FACE, FLAME_DEPTH = "#FF6A1A", "#C5360E"  # ui_flame's defaults, :295
-FLAME_MID, FLAME_INNER = "#FFA81E", "#FFE066"  # :295
+GEM_FACE, GEM_DEPTH = "#38B6F5", "#0E6FB0"
+GEM_LIGHT, GEM_PALE, GEM_SHADE = "#7FD3FF", "#A6E3FF", "#1E96DA"
+FLAME_FACE, FLAME_DEPTH = "#FF6A1A", "#C5360E"
+FLAME_MID, FLAME_INNER = "#FFA81E", "#FFE066"
 
-# The icons' own outlines, so an effect draws the same gem and flame as the stat bar
-GEM_PATH = "M50 26 H130 L164 66 L90 156 L16 66Z"  # ui_gem, tools/build_icons.py:332
-GEM_CENTRE = (90, 91)  # the middle of that path's box, x 16 to 164, y 26 to 156
-# path, colour, opacity in per cent; ui_gem's facets, tools/build_icons.py:335-338
+GEM_PATH = "M50 26 H130 L164 66 L90 156 L16 66Z"
+GEM_CENTRE = (90, 91)
 GEM_FACETS = [
     ("M50 26 L68 66 H16Z", GEM_LIGHT, 100),
     ("M130 26 L112 66 H164Z", GEM_SHADE, 100),
@@ -63,10 +58,9 @@ GEM_FACETS = [
 FLAME_PATH = (
     "M80 8 C100 42 140 64 140 114 C140 152 114 182 80 182 C46 182 20 152 20 114 "
     "C20 86 40 70 48 46 C56 62 64 66 72 66 C64 44 68 26 80 8Z"
-)  # ui_flame, tools/build_icons.py:296
-FLAME_BASE = (80, 182)  # the point ui_flame scales its mid and inner layers about, :299-306
+)
+FLAME_BASE = (80, 182)
 
-# name: the out handle of one keyframe, then the in handle of the next, as cubic-bezier points
 EASES = {
     "linear": ((0, 0), (1, 1)),
     "out": ((0.16, 1), (0.3, 1)),
@@ -75,10 +69,7 @@ EASES = {
 }
 
 
-# ------------------------------------------------------------- NUMBERS
 class Lcg:
-    # A 32-bit linear congruential stream with the Numerical Recipes constants: the same sequence
-    # on every run and every platform, from a seed written in this file
     def __init__(self, seed):
         self.state = seed
 
@@ -91,8 +82,6 @@ class Lcg:
 
 
 def num(v, places=2):
-    # Rule G3: a calculated number is written at a fixed precision, so a reordered sum cannot move
-    # the bytes; a whole number is written bare, which keeps the files small
     r = round(v, places)
     return int(r) if r == int(r) else r
 
@@ -107,7 +96,6 @@ def rgba(colour):
     h = colour.lstrip("#")
     if len(h) == 3:
         h = "".join(c * 2 for c in h)
-    # Four places, not two: two would move a channel by up to one step of 255
     return [num(int(h[i:i + 2], 16) / 255, 4) for i in (0, 2, 4)] + [1]
 
 
@@ -115,7 +103,6 @@ def sc(v):
     return (v, v, 100)
 
 
-# ------------------------------------------------------- LOTTIE FIELDS
 def still(v):
     return {"a": 0, "k": v}
 
@@ -143,7 +130,6 @@ def transform(p, s=sc(100), r=0, o=100):
 
 
 def layer(name, back_to_front, ks, ip, op):
-    # Lottie paints the first shape on top, so the back-to-front list is reversed (rule L4)
     return {
         "ddd": 0, "ty": 4, "nm": name, "sr": 1, "ks": ks, "ao": 0,
         "shapes": back_to_front[::-1], "ip": ip, "op": op, "st": 0, "bm": 0,
@@ -158,7 +144,6 @@ def animation(name, w, h, op, back_to_front):
     }
 
 
-# ------------------------------------------------------------- SHAPES
 def group(name, items, p=(0, 0), a=(0, 0), s=(100, 100), r=0):
     """A shape group; items are in Lottie order (the shapes, then the fill that paints them)."""
     tr = {
@@ -177,7 +162,6 @@ def fill(colour, opacity=100):
 
 
 def edge(colour, width):
-    # Rule L5: a stroke in the fill's own colour only rounds the corners, as the icons' stars do
     return {"ty": "st", "c": still(rgba(colour)), "o": prop(100), "w": prop(width), "lc": 2, "lj": 2, "ml": 4}
 
 
@@ -206,14 +190,11 @@ def bezier(points, ins=None, outs=None):
 
 
 def svg_parts(d):
-    # "M80 8 C100 42 140 64 140 114Z" becomes [("M", [80, 8]), ("C", [100, 42, 140, 64, 140, 114])]
     for c in "MLHCZ":
         d = d.replace(c, "|" + c)
     return [(p[0], [float(n) for n in p[1:].split()]) for p in d.split("|") if p.strip() and p[0] != "Z"]
 
 
-# Vertices with their in and out handles from an SVG path of absolute M, L, H and C commands; a
-# path that ends where it starts drops the repeated point, as a closed Lottie path must
 def svg_points(d):
     pts, ins, outs = [], [], []
     for cmd, n in svg_parts(d):
@@ -249,7 +230,6 @@ def solid(geometry, face, dark, dx, dy, steps=2, rounding=0):
 
 
 def gloss(x, y, rx, ry, rot, opacity):
-    # Shine white (rule C2): the one small highlight of the style, as tools/common.py:44-50 draws it
     return group("gloss", [ellipse(rx * 2, ry * 2), fill("#fff", opacity)], p=(x, y), r=rot)
 
 
@@ -261,8 +241,6 @@ def gem(size):
     return o
 
 
-# The chip of tools/build_icons.py:44-57, drawn at radius r; the notches are straight-edged, because
-# at this size the arc of a notch bows by less than half a point
 def chip(r, face, dark, light):
     k = r / 86
 
@@ -280,10 +258,7 @@ def chip(r, face, dark, light):
     return o
 
 
-# Rule H4: star, dot and twinkle sit at module level because tools/build_celebrations.py draws
-# them too (board item 61)
 def star(r, face, dark):
-    # The path node's star: five points, the inner radius 15/34 of the outer (tools/build_icons.py:205)
     pts = []
     for i in range(10):
         rr = r if i % 2 == 0 else r * 15 / 34
@@ -301,13 +276,11 @@ def dot(r, face, dark):
 
 
 def twinkle(r, face, dark):
-    # Four tips joined by curves that bow toward the centre, the usual twinkle shape
     tips = [(0, -r), (r, 0), (0, r), (-r, 0)]
     pull = [(-x * 0.62, -y * 0.62) for x, y in tips]
     return solid(bezier(tips, pull, pull), face, dark, r * 0.12, r * 0.16) + [gloss(0, 0, r * 0.18, r * 0.18, 0, 80)]
 
 
-# -------------------------------------------------------------- BURST
 def burst():
     size, centre, end = 400, (200, 200), 48
     seed = Lcg(4901)
@@ -317,8 +290,6 @@ def burst():
         return (centre[0] + reach * math.cos(a), centre[1] + reach * math.sin(a), 0)
 
     def flash():
-        # A solid pop that grows and shrinks at full opacity: a fade through half opacity mixed with
-        # the dark page and showed as a muddy disc (seen on the iPhone Air, 2026-10-05)
         s = keys([(0, sc(0), "out"), (5, sc(100), "in"), (12, sc(0), "linear")])
         art = [paint("flash", ellipse(120, 120), CHIPS["gold"][2])]
         return layer("flash", art, transform(centre + (0,), s), 0, 12)
@@ -340,7 +311,6 @@ def burst():
     return animation("burst", size, size, end, [flash()] + [fly(k) for k in range(16)])
 
 
-# ----------------------------------------------------------- CONFETTI
 def confetti():
     w, h, end = 360, 480, 84
     seed = Lcg(4902)
@@ -358,7 +328,6 @@ def confetti():
             return (x0 + sway * math.sin(2 * math.pi * hz * secs + phase), y0 + (h - y0) * u * (0.4 + 0.6 * u), 0)
 
         def size(t):
-            # Grows in over 0.1 s, then narrows to an edge and back as the piece flips
             grow = min(1, (t - t0) / 6)
             edge_on = max(0.15, abs(math.cos(2 * math.pi * flip * (t - t0) / FPS)))
             return (100 * grow * edge_on, 100 * grow, 100)
@@ -373,14 +342,12 @@ def confetti():
     return animation("confetti", w, h, end, [piece(k) for k in range(26)])
 
 
-# ------------------------------------------------------------ SPARKLE
 def sparkle_shower():
     size, end = 300, 72
     seed = Lcg(4903)
     tints = [CHIPS["gold"][:2], (CREAM, CHIPS["gold"][1]), (GEM_LIGHT, GEM_FACE)]
 
     def sparkle(k):
-        # One star in each cell of a four-by-three grid, so the shower covers the box evenly
         x = 37.5 + 75 * (k % 4) + seed.between(-20, 20)
         y = 50 + 100 * (k // 4) + seed.between(-25, 25)
         t0 = round(seed.between(0, 34))
@@ -394,7 +361,6 @@ def sparkle_shower():
     return animation("sparkle_shower", size, size, end, [sparkle(k) for k in range(12)])
 
 
-# ------------------------------------------------------------- FLY-UP
 def fly_up(name, seed, art, spins):
     """Five rewards pop out at the bottom, hop apart, then fly to the top, as a counter collects them."""
     w, h, end = 240, 360, 72
@@ -428,14 +394,12 @@ def chip_fly_up():
     return fly_up("chip_fly_up", Lcg(4905), lambda k: chip(21, *CHIPS[names[k]]), True)
 
 
-# -------------------------------------------------------------- FLAME
 def flame_flicker():
     """The streak flame at its icon's size, 190 by 210, so it can stand where the icon stands."""
     w, h, end = 190, 210, 60
     outer = from_svg(FLAME_PATH)
 
     def flicker(rows):
-        # Every row list starts and ends on one value, so the loop shows no seam
         return keys([(t, v, "inout") for t, v in rows])
 
     def ember(name, x0, x1, t0, t1):
@@ -450,9 +414,7 @@ def flame_flicker():
         "s": flicker([(0, (100, 100)), (15, (97, 104)), (30, (102, 97)), (45, (98, 103)), (60, (100, 100))]),
         "r": flicker([(0, 0), (20, -2), (40, 2), (60, 0)]),
     }
-    # Eight steps, as the icon's ext() takes: fewer leave a sawtooth along the tip at this size
     body = stack("body", solid(outer, FLAME_FACE, FLAME_DEPTH, 10, 12, 8), **sway)
-    # The icon paints its gloss last, over the mid layer (tools/build_icons.py:307); it sways with the body
     shine = group("shine", [gloss(46, 124, 9, 20, 12, 55)], **sway)
     mid = group(
         "mid", [outer, fill(FLAME_MID)], a=FLAME_BASE,
@@ -469,7 +431,6 @@ def flame_flicker():
     return animation("flame_flicker", w, h, end, [flame] + embers)
 
 
-# ------------------------------------------------------------- OUTPUT
 EFFECTS = {
     "burst": burst,
     "confetti": confetti,
@@ -488,8 +449,6 @@ def write(name, anim):
 
 
 def checked(name, anim):
-    # The gate runs this file, so an effect at or over its ceiling stops the gate here instead of
-    # reaching the app, as tools/build_sounds.py:235-242 does for a sound
     seconds = (anim["op"] - anim["ip"]) / anim["fr"]
     if seconds >= CEILING:
         raise SystemExit(f"{name} runs {seconds:.3f} s, not under its ceiling of {CEILING} s")

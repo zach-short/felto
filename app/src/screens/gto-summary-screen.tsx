@@ -18,12 +18,6 @@ import { ART_SCALE, CARD_GAP, GTO_SESSION, SPACE, TYPE } from "@/theme/tokens";
 import { useColumnWidth } from "@/theme/use-column-width";
 import { useTheme } from "@/theme/use-theme";
 
-// The summary of the latest finished session of the GTO trainer (PLAN.md phase 9, board item 44),
-// read from the stored record: the count of mistakes first (BD-T34, Zach's answer (c)), then the
-// total cost and the worst mistake with its hand, played again from its seed (BD-T38). Rule U4: no
-// loading state (the player is read before the first frame); the empty state is a player with no
-// finished session, who sees one line and the way back; the error state is the banner of a save
-// that could not be read, as on Practice.
 export function GtoSummaryScreen() {
   const router = useRouter();
   const { status, state } = usePlayer();
@@ -80,7 +74,6 @@ function Section({ heading, children }: { heading: string; children: ReactNode }
   );
 }
 
-// The worst mistake's hand, dealt again from its seed and graded again by reviewHand
 function WorstHand({ worst }: { worst: GtoWorst }) {
   const { colours } = useTheme();
   const column = useColumnWidth();

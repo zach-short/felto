@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# The whole-repo gate: regenerate the assets, check the SVGs, run the solver tests, then typecheck, lint and test the app.
-# Afterwards: git diff --stat -- assets/icons assets/mascots assets/sounds assets/lottie assets/celebrations (any line must be meant).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 tools/build_icons.py

@@ -1,5 +1,3 @@
-// BD-26 and D8: every random draw takes a seed, so a test (or a bug report) replays it exactly.
-// mulberry32: a small 32-bit generator; good enough to pick exercises, not for cryptography.
 export function seededRandom(seed: number): () => number {
   let a = seed >>> 0;
   return () => {

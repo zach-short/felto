@@ -13,7 +13,6 @@ export type GreetingMood = "new-player" | "not-today" | "done-today";
 export type PathStop = {
   node: PathNode;
   title: string;
-  // The unit's finished lessons out of five; only the current lesson draws it (DESIGN.md 10.1)
   progress: number;
 };
 
@@ -22,16 +21,11 @@ export type PathUnit = {
   number: number;
   title: string;
   chest: ChestState;
-  // D20: placed past by the check, so the boss shows complete while the chest still waits for it
   placed: boolean;
-  // US-4 and US-5: the unit has a story, so its header shows the button that opens it. The story
-  // gates nothing, so this does not depend on the player's progress.
   hasStory: boolean;
   stops: PathStop[];
 };
 
-// Everything the Learn path draws, from the rules and the outline. Pure, so a test can check the
-// node states of a fixture without a phone.
 export function pathUnits(state: PlayerState): PathUnit[] {
   const nodes = pathNodes(state, PATH_OUTLINE);
   return OUTLINE.map((unit, index) => {
@@ -47,15 +41,12 @@ export function pathUnits(state: PlayerState): PathUnit[] {
   });
 }
 
-// D9: the shark is the boss and the squid hosts the review; names come from the cast (BD-28)
 function stopTitle(node: PathNode, titles: ReadonlyMap<string, string>): string {
   if (node.kind === "boss") return `Beat ${CAST.shark}`;
   if (node.kind === "review") return `Review with ${CAST.squid}`;
   return titles.get(node.id) ?? node.id;
 }
 
-// DESIGN.md 10.5: the fish sleeps until a lesson is finished on this local day. A player with no
-// progress at all gets the welcome line instead (rule U4, the empty state).
 export function greetingMood(state: PlayerState, now: Date): GreetingMood {
   if (finishedToday(state, now)) return "done-today";
   const started = state.finishedLessons.length + state.passedBosses.length + state.placedUnits.length;
@@ -69,9 +60,6 @@ const STATUS_WORDS = {
   open: "open",
 } as const;
 
-// What a screen reader says for a stop. The current lesson is the one with the progress ring, so
-// it also says how many of the unit's lessons are done (DESIGN.md 10.1); the other stops have no
-// ring and say only their state.
 export function stopLabel(stop: PathStop): string {
   const base = `${stop.title}, ${STATUS_WORDS[stop.node.status]}`;
   if (stop.node.kind !== "lesson" || stop.node.status !== "current") return base;

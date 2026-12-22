@@ -7,7 +7,6 @@ import { fitWidth, pressMoves, TAB_ITEMS, tabItemFor, tabSpeech } from "@/compon
 
 const TABS_FOLDER = fileURLToPath(new URL("../../app/(tabs)", import.meta.url));
 
-// The route files of the tab group, without the layout: what the navigator can open
 function tabRouteFiles(): string[] {
   return readdirSync(TABS_FOLDER)
     .filter((file) => file.endsWith(".tsx") && !file.startsWith("_"))
@@ -24,8 +23,6 @@ describe("TAB_ITEMS", () => {
     ]);
   });
 
-  // A tab with no route file would open nothing, and a route file with no tab would be a tab the
-  // bar never draws: the navigator lists the items, so the two must match one for one
   it("has one item for each route file of app/src/app/(tabs)/, and no other", () => {
     expect(TAB_ITEMS.map((item) => item.route).sort()).toEqual(tabRouteFiles());
   });
@@ -41,7 +38,6 @@ describe("TAB_ITEMS", () => {
 });
 
 describe("fitWidth", () => {
-  // The height Art draws for a width keeps the art's shape (art/art.tsx)
   function drawnHeight(art: keyof typeof ART_BOXES, width: number): number {
     return (width * ART_BOXES[art].height) / ART_BOXES[art].width;
   }

@@ -11,10 +11,6 @@ import { useTheme } from "@/theme/use-theme";
 
 import { emptyAllowanceLine, handsLeftLine } from "./review-words";
 
-// The start of the GTO trainer on the Practice tab (PLAN.md phase 9, board item 44). It is the one
-// caller of handsLeftToday (BD-T9): with hands left it shows the count and the start button,
-// which counts the first hand and opens the session with a seed from the clock (BD-T7, B3); with
-// none it says so in plain words, and there is no paywall. The mode's name may say GTO (BD-T14).
 export function TrainerStart() {
   const router = useRouter();
   const { state, actions } = usePlayer();

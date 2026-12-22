@@ -6,7 +6,6 @@ import { useTheme } from "@/theme/use-theme";
 
 type OnboardingResultBodyProps = { art: ReactNode; title: string; line: string };
 
-// The words of the placement result, drawn inside the lesson frame the check already holds
 export function OnboardingResultBody({ art, title, line }: OnboardingResultBodyProps) {
   const { colours } = useTheme();
   return (

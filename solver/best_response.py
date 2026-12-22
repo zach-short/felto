@@ -20,13 +20,8 @@ from config import GAME
 from validate_key import HANDS, RANKS
 
 SIZES = ("open", "3bet", "4bet", "5bet")
-# Legend: feature -> its coefficient's name in leaf_model.class_adjustment (KEY-SPEC.md 13.3 (ii)).
 FEATURES = (("pair", "a_pair"), ("suited", "a_suited"), ("connected", "a_connected"), ("ace_high", "a_ace_high"), ("high_card", "a_high_card"))
-# Legend: gap between the ranks of a non-pair -> its connected weight (the ace high only).
 GAPS = {0: 1.0, 1: 0.5, 2: 0.25}
-
-
-# ------------------------------------------------------------- THE GAME
 
 
 def row(opener, defender):
@@ -114,9 +109,6 @@ def payoffs(game, opener, defender, E):
     to_d, to_o = split(2 * a3 + dead, E.T, c_of(leaf, opener_ip, "4bp"), k, 1, 1 / q)
     all_in = 2 * stack + dead
     return [srp, threebet, (to_o - a3, to_d - a3), (E * all_in - stack, E.T * all_in - stack)]
-
-
-# -------------------------------------------------------- BEST RESPONSE
 
 
 def rows(w, *terms):

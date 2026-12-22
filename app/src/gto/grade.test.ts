@@ -5,8 +5,6 @@ import { DIALS } from "@/config/dials";
 import { gradeRow, handRow, labelOf, type Grade, type KeyRow } from "./grade";
 import { gtoKey, type GtoAction } from "./key";
 
-// Rows written out by hand (rule Q3, PLAN.md phase 6, step 3): the grade of each is worked here
-// from the dials of E1 and Zach's answers of board item 41, never read from the grader's output.
 const REACHED = { reach: 0.12, handReach: 0.0045 };
 const FOLD_CALL_3BET: GtoAction[] = ["fold", "call", "3bet"];
 
@@ -61,8 +59,6 @@ describe("a decision at a reached row the actor holds", () => {
   });
 
   it("puts a cost the key writes on a dial on the dial's side, after the subtraction", () => {
-    // Two rows of the key on 2026-10-16: -22.0 less -22.0025 is 0.002500000000001279 unrounded,
-    // and -1.0 less -1.15 is 0.1499999999999999.
     const band = graded(gradeRow({ ...row([1, 0], [-22.0, -22.0025]), actions: ["fold", "call"] }, "call"));
     expect(band).toMatchObject({ costBb: 0.0025, label: "good" });
     const line = graded(gradeRow({ ...row([1, 0], [-1.0, -1.15]), actions: ["fold", "call"] }, "call"));
@@ -130,9 +126,6 @@ describe("a decision at a row the actor never holds (KEY-SPEC.md 10, item 1; ans
   });
 });
 
-// Real rows of the bundled key, with the numbers each test expects written out from
-// app/src/gto/data/key.json (read with python3, 2026-10-16, and again 2026-11-05 for the key of
-// board item 60, KEY-SPEC.md 8.5, which moved every row below) and HANDOFF.md step 57.
 describe("rows of the key", () => {
   function realGrade(id: string, held: Parameters<typeof handRow>[1], chosen: GtoAction): Grade {
     const node = gtoKey().nodes.get(id);

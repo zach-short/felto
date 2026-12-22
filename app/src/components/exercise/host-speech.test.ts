@@ -9,7 +9,6 @@ import { optionLabels } from "./exercise-view-model";
 import { hostLine, keyWord } from "./host-speech";
 
 const WRITTEN: Exercise[] = UNITS.flatMap((unit) => unit.lessons.flatMap((lesson) => [...lesson.exercises]));
-// Every dealer over a run of seeds, as a practice set or a dealt lesson slot shows them
 const DEALT: Exercise[] = Object.values(DEALERS).flatMap((deal) => Array.from({ length: 60 }, (_, i) => deal(i + 1)));
 const ALL = [...WRITTEN, ...DEALT];
 
@@ -24,7 +23,6 @@ function sharesText(label: string, word: string): boolean {
   return a.includes(b) || b.includes(a);
 }
 
-// The line as the kit's Bubble reads it: the words, and the parts it colours
 function asBubbleReadsIt(line: string): { words: string; keys: string[] } {
   const parts = parseLine(line);
   return { words: plainLine(parts), keys: parts.filter((part) => part.key).map((part) => part.text) };

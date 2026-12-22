@@ -14,10 +14,6 @@ import { useTheme } from "@/theme/use-theme";
 
 type Box = { width: number; height: number };
 
-// GF-17: a layer of twinkling stars over whatever box it is put in (the current path node, a chest,
-// a finish screen), as the last child of that box. It measures the box itself, and the stars sit
-// in fixed places (sparkle-places.ts). It loops only while its screen is in view, and draws nothing
-// under reduced motion (GF-8). It takes no touches and is hidden from screen readers: it decorates.
 export function Sparkles({ tone = "gold" }: { tone?: Tone }) {
   const { colours } = useTheme();
   const focused = useIsFocused();

@@ -3,10 +3,6 @@ import { categoryName, describeHand } from "@/cards/describe";
 import type { HandCategory, HandValue } from "@/cards/evaluate";
 import type { OpenSeat } from "@/content/schema";
 
-// The words the explanation templates are built from (`DESIGN.md` D21: explanations come from
-// templates, in D10's warm register). `cards/describe.ts` keeps its rank names private, so the
-// few this folder needs are written again here, with the article each one takes.
-
 const CATEGORY_PHRASES: Readonly<Record<HandCategory, string>> = {
   "royal-flush": "a royal flush",
   "straight-flush": "a straight flush",
@@ -43,7 +39,6 @@ const SUIT_PLURALS: Readonly<Record<Suit, string>> = {
   c: "clubs",
 };
 
-// "the button's list": each seat named as the units name it (`units/preflop.ts`).
 const SEAT_OWNERS: Readonly<Record<OpenSeat, string>> = {
   UTG: "UTG's",
   HJ: "the hijack's",
@@ -92,16 +87,12 @@ export function seatPlace(seat: OpenSeat): string {
   return SEAT_PLACES[seat];
 }
 
-// `describeHand` with the article the category takes ("a flush, king high"). High card says
-// "ace high" where `describeHand` says "ace", so a hand and the verdict about it use the same
-// words (review, phase 14); `cards/describe.ts` is not this folder's to change.
 export function handPhrase(value: HandValue): string {
   if (value.category === "high-card") return `high card, ${rankWord(value.ranks[0])} high`;
   const detail = describeHand(value).slice(categoryName(value.category).length);
   return `${categoryPhrase(value.category)}${detail}`;
 }
 
-// Two items need no comma: joinOr(["a ten", "a five"]) is "a ten or a five".
 export function joinOr(items: readonly string[]): string {
   if (items.length <= 1) return items.join("");
   return `${items.slice(0, -1).join(", ")} or ${items[items.length - 1]}`;

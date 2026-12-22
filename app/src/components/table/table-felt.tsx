@@ -20,8 +20,6 @@ type TableFeltProps = {
   column: number;
 };
 
-// The oval table, as wide as the column, with every place drawn at its point of TABLE.places, the
-// bets between the seats and the centre, and the pot with the board at the centre (BD-T5).
 export function TableFelt({ view, column }: TableFeltProps) {
   const { colours } = useTheme();
   const height = column * TABLE.feltHeight;
@@ -48,15 +46,12 @@ export function TableFelt({ view, column }: TableFeltProps) {
   );
 }
 
-// A seat's bet sits a share of the way from its place to the centre of the table
 function betPoint(seat: SeatView): Point {
   const from = TABLE.places[seat.place];
   const share = TABLE.betShare;
   return { x: from.x + (TABLE.centre.x - from.x) * share, y: from.y + (TABLE.centre.y - from.y) * share };
 }
 
-// Centres its child on a point of the felt without measuring it: a box as wide as the column and
-// as tall as the felt, centred on the point, centres what it holds.
 function Centred({ at, column, height, children }: { at: Point; column: number; height: number; children: ReactNode }) {
   const box = { left: at.x * column - column / 2, top: at.y * height - height / 2, width: column, height };
   return (
@@ -66,7 +61,6 @@ function Centred({ at, column, height, children }: { at: Point; column: number; 
   );
 }
 
-// A bet on the right of the table puts its amount on the side toward the centre, away from the seat
 function Chips({ chips, column, onRight }: { chips: number; column: number; onRight: boolean }) {
   const { colours } = useTheme();
   return (

@@ -22,12 +22,8 @@ type SettingsSectionProps = {
   onOpenTime: () => void;
 };
 
-// GF-3: the words Zach chose on 2026-10-05, in the warm register (D10). The native Switch takes a
-// label only, so the help line opens the section's footer, above the reminder line.
 const HAPTICS_HELP = "Little taps as you answer and press.";
 
-// DESIGN.md 10.3 and 10.7: the native Switch for Sound (D15), Haptics (GF-3) and the reminder,
-// and the reminder's time (D11). Dark mode has no switch: it follows the phone (D16).
 export function SettingsSection(props: SettingsSectionProps) {
   const { sound, haptics, loganMode, reminder, reminderTime, permission, playedToday } = props;
   const reminderWords = reminderLine(reminder.on, permission, formatClockTime(reminderTime), playedToday);
@@ -45,7 +41,6 @@ export function SettingsSection(props: SettingsSectionProps) {
         onOpen={props.onOpenTime}
       />
       <FieldGroup.SectionFooter>
-        {/* One Text with a line break, so both platforms draw the two lines the same way */}
         <Text>{`${HAPTICS_HELP}\n${reminderWords}`}</Text>
       </FieldGroup.SectionFooter>
     </FieldGroup.Section>

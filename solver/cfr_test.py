@@ -24,14 +24,7 @@ from validate_key import HANDS, check_sums, spec_hash, validate
 
 SPEC_HASH = "ef9007126f5d63461e6fd0a44cf83f87cba41b5b8bbb5ce21e6797ed6d742681"
 
-# Opener hands are rows, defender hands columns: E[h][g] is the opener's equity.
 E3 = np.array([[0.5, 0.7, 0.4], [0.3, 0.5, 0.45], [0.6, 0.55, 0.5]])
-# Legend: (opener, defender, leaf index, opener hand, defender hand) -> (to opener, to defender).
-# srp: BB flats a BTN open with 30 percent equity, c_srp 0.7, k 2: the share 0.1971 of 5.5.
-# srp: BTN flats a CO open at 50 percent equity, c_srp_oop 0.3, taxed 0.1: 0.4625 of 0.9 x 6.5.
-# 3bp: SB calls a BB 3-bet to 9 with 40 percent equity, c_3bp 0.4: 0.3424 of 18.
-# 4bp: SB calls a BTN 4-bet to 22 with 45 percent equity, c_4bp 0.2: 0.422775 of 45.
-# all-in: UTG against HJ with 70 percent equity: 0.7 x 201.5 - 100.
 LEAF_CASES = {
     ("BTN", "BB", 0, 0, 1): (1.91595, -1.41595),
     ("CO", "BTN", 0, 0, 0): (0.644375, 0.205625),
@@ -39,8 +32,6 @@ LEAF_CASES = {
     ("BTN", "SB", 2, 2, 1): (3.975125, -2.975125),
     ("UTG", "HJ", 3, 0, 1): (41.05, -39.55),
 }
-# Legend: row -> (all fold, opener folds to the 3-bet, defender folds to the 4-bet, opener folds
-# to the 5-bet): what the winner takes, KEY-SPEC.md 2.5.
 FOLD_WINS = {
     ("UTG", "HJ"): (1.5, 4, 9, 21.5),
     ("BTN", "SB"): (1.5, 3.5, 11, 23),
@@ -49,14 +40,6 @@ FOLD_WINS = {
 }
 POTS = {("UTG", "HJ"): (6.5, 16.5, 41.5, 201.5), ("BTN", "SB"): (6, 21, 45, 201), ("CO", "BB"): (5.5, 20.5, 44.5, 200.5), ("SB", "BB"): (6, 18, 46, 200)}
 
-# A toy: hand N always beats hand D, both dealt alike with no card removal, no bending, no tax.
-# The seat X posts 6 and folds, so the opener O plays the defender D for 6 of dead money with an
-# open of 1 and a 3-bet that is all-in at 2 (the 4-bet and the 5-bet add nothing). Worked by hand:
-# O opens both hands. D jams N. With D it calls 0.75 and jams 0.25, the jam frequency that leaves
-# O's D indifferent between folding and calling the jam (-2 against N, +3 against D, N four times
-# as often as D in the jam range). O continues with N and continues 0.75 with D, the frequency
-# that leaves D's D indifferent between calling (1.0) and jamming (1.0). EVs at the open: N 5.125,
-# D 0.5; at D's first node: N [0, 5, 5.375], D [0, 1, 1]. Total 6, the dead money.
 TOY = {
     "seats": ["X", "O", "D"],
     "postflop_order": ["X", "O", "D"],
@@ -71,38 +54,20 @@ TOY = {
         "class_adjustment": {"a_pair": 0, "a_suited": 0, "a_connected": 0, "a_ace_high": 0, "a_high_card": 0},
     },
 }
-# The class adjustment of RF-3 (KEY-SPEC.md 3.2 as amended, 13.3 (i-c)) with a_suited 0.3 alone,
-# so a suited non-pair scores 0.3 and every other hand 0, and R is exp(0.3) or exp(-0.3).
-# Legend: (opener, defender, leaf index, opener hand, defender hand, opener's equity) -> (to
-# opener, to defender), worked by hand from the LEAF_CASES shares:
-# srp: BB flats a BTN open with T9s against K9o at 30 percent equity, c_srp 0.7: the share 0.1971
-#   has its odds times exp(0.3), 0.248894 of 5.5.
-# 3bp: SB calls a BB 3-bet to 9 with Q8o against T9s at 40 percent, c_3bp 0.4: 0.3424 has its odds
-#   times exp(-0.3), 0.278359 of 18.
-# 4bp: SB calls a BTN 4-bet to 22 with K9o against J8s at 45 percent, c_4bp 0.2: 0.422775 has its
-#   odds times exp(-0.3), 0.351742 of 45.
-# The equity table of a case holds the opener's equity at (opener, defender) and one less it at
-# (defender, opener), as the real table does, because both modules read E.T as the defender's.
 ADJUSTED_CASES = {
     ("BTN", "BB", 0, "K9o", "T9s", 0.7): (1.631082254660873, -1.1310822546608728),
     ("SB", "BB", 1, "Q8o", "T9s", 0.4): (-3.9895418386950423, 3.989541838695043),
     ("BTN", "SB", 2, "J8s", "K9o", 0.55): (7.171622343005559, -6.1716223430055575),
 }
-# Legend: hand -> (pair, suited, connected, ace-high, high card), the worked scores of 13.3 (ii).
 FEATURE_CASES = {
     "A5s": (0, 1, 0, 1, 1), "A5o": (0, 0, 0, 1, 1), "76s": (0, 1, 1, 0, -0.75), "KJo": (0, 0, 0.5, 0, 0.75),
     "22": (1, 0, 0, 0, -2), "AKo": (0, 0, 1, 1, 1), "T7s": (0, 1, 0.25, 0, 0), "AA": (1, 0, 0, 0, 1),
 }
 TOY_E = np.array([[0.5, 1.0], [0.0, 0.5]])
 TOY_W = np.ones((2, 2))
-# The toy with no seat before the opener, so its ids lose the "X:fold" prefix and the tree is the
-# one subtree; X's blind is still the dead money. The equilibrium and the timid profile are the
-# ones best_response_test.py works by hand, row by row in the order of best_response.ids.
 TOY_TWO = {**TOY, "seats": ["O", "D"], "postflop_order": ["O", "D"]}
 EQUILIBRIUM_ROWS = [[[0, 1], [0, 1]], [[0, 0, 1], [0, 0.75, 0.25]], [[0, 1, 0], [0.25, 0.75, 0]], [[0, 1, 0], [0, 1, 0]], [[0, 1], [0, 1]]]
 TIMID_ROWS = [[[0, 1], [0, 1]], [[0, 0, 1], [1, 0, 0]], [[0, 1, 0], [1, 0, 0]], [[0, 1, 0], [0, 1, 0]], [[0, 1], [0, 1]]]
-# A three-seat cut of the real game, so a tree of two subtrees solves in about a second; the
-# rows, the dead money and the node ids follow from the seats as they do in GAME.
 MINI = {**GAME, "seats": ["BTN", "SB", "BB"], "postflop_order": ["SB", "BB", "BTN"]}
 
 
@@ -297,7 +262,6 @@ class TreeTest(unittest.TestCase):
         self.assertAlmostEqual(cfr.fold_rate(part, TOY, "X", np.array([0.2, 0.8])), 0.8)
 
     def test_the_chain_puts_the_gains_per_dealt_hand(self):
-        # The gains of the seats in O's subtree are halved; X's are not.
         _, totals, reach = chained_toy()
         self.assertEqual(reach, {"X": 1.0, "O": 0.5})
         self.assertEqual(list(totals), [4])
@@ -351,7 +315,6 @@ class TreeTest(unittest.TestCase):
     def test_the_rounding_of_7_4(self):
         self.assertEqual([cfr.number(x, 4) for x in (1 / 3, -1e-9, 5.125, -1.0, 2 / 3)], ["0.3333", "0.0000", "5.1250", "-1.0000", "0.6667"])
         self.assertEqual(cfr.number(0.123456789, 6), "0.123457")
-        # Three thirds written to four places sum to 0.9999, inside the validator's tolerance.
         rendered = cfr.rows(np.array([[1 / 3, 1 / 3, 1 / 3]]), 4)
         self.assertEqual(rendered, "[[0.3333,0.3333,0.3333]]")
         self.assertEqual(check_sums("n", json.loads(rendered) * len(HANDS)), [])

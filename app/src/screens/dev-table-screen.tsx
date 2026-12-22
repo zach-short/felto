@@ -10,13 +10,6 @@ import { SPACE, TYPE } from "@/theme/tokens";
 import { useColumnWidth } from "@/theme/use-column-width";
 import { useTheme } from "@/theme/use-theme";
 
-// Development only (board item 42, PLAN.md phase 7): the table dealing one hand from a seed, as
-// /dev/kit and /dev/fixture show their pieces. felto://dev/table?seed=12 opens on seed 12, so a
-// screenshot can name its hand. It reads no stored state, so it has no loading, empty or error
-// state (rule U4). The words here are for development; the trainer's are item 45's.
-//
-// Unlike Screen, the column fills the window so the action buttons sit at its foot, in one-handed
-// reach; a window too short for the table scrolls instead (a tablet in landscape).
 export function DevTableScreen() {
   const { colours } = useTheme();
   const column = useColumnWidth();

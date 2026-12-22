@@ -6,9 +6,6 @@ import { evaluate } from "@/cards/evaluate";
 import { STORIES, storyFor } from "./catalog";
 import { validateStories } from "./validate-story";
 
-// Rule Q3, extended to stories by US-7: a slide that names a hand is written twice, once by the
-// author as `key` and once here by the evaluator. A mismatch is resolved by reading both, never
-// by copying this answer into the story unread.
 function keyedSlides() {
   return STORIES.flatMap((story) =>
     story.slides.flatMap((slide, i) => (slide.key ? [{ where: `${story.unit} slide ${i + 1}`, slide }] : [])),

@@ -19,7 +19,6 @@ describe("buying a streak freeze (D19)", () => {
   });
 
   it("cannot cover a day that was already missed", () => {
-    // Last finish 2026-10-06; 2026-10-07 was missed with no freeze held
     const state = { ...start, gems: 10, streak: { length: 5, lastDay: "2026-10-06" } };
     const outcome = buyFreeze(state, now);
     expect(outcome.ok && outcome.state.streak.length).toBe(0);

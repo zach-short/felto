@@ -9,7 +9,6 @@ import { freshState } from "@/game/player-state";
 
 const now = new Date(2026, 9, 5, 12);
 
-// A player whose boss of "hands" is passed and whose seed draws the given tier for that chest
 function readyWith(tier: ChestTier) {
   const seed = Array.from({ length: 1_000 }, (_, n) => n).find((n) => chestTier(n, "hands", DIALS.chestOdds) === tier);
   return { ...freshState(now), chestSeed: seed ?? -1, gems: 7, passedBosses: ["hands"] };

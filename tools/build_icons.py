@@ -31,7 +31,6 @@ def solid(sil, face, dark, dx=10, dy=14, shadow=True):
     return s
 
 
-# ---------------------------------------------------------------- CHIPS
 CHIPS = {
     "red": ("#E8252F", "#8E0F1A", "#F0414A"),
     "blue": ("#2F7BF0", "#0F47B8", "#5A98F5"),
@@ -67,7 +66,7 @@ def chip_stack(color, dark, light, n=3):
     base_y = 150
     ys = [base_y - i * t for i in range(n)]
 
-    def curve(u):  # vertical drop of the ellipse front edge at x = cx + u*rx
+    def curve(u):
         return ry * math.sqrt(max(0.0, 1 - u * u))
 
     def band(y):
@@ -104,8 +103,6 @@ def chip_stack(color, dark, light, n=3):
         o.append(f'<ellipse cx="{cx}" cy="{y}" rx="{rx}" ry="{ry}" fill="{color}"/>')
         o.append("</g>")
     ty = ys[-1]
-    # top face: the same rim wedges and raised disc as the top-view chip,
-    # squashed into the ellipse
     k = ry / rx
     wedges = "".join(
         f'<path d="{sector(0, 0, rx * 0.74, rx, a * 45 - 11, a * 45 + 11)}" fill="{CREAM}"/>'
@@ -125,7 +122,6 @@ def chip_stack(color, dark, light, n=3):
     return svg(230, 230, "\n".join(o))
 
 
-# --------------------------------------------------------------- CARDS
 RED = "#E0283A"
 NAVY = "#2B3347"
 CARD_DEPTH = "#3B4560"
@@ -134,8 +130,6 @@ SUIT_PATHS = {
     "hearts": "M0 30 C-44 -2 -40 -38 -14 -38 C-4 -38 0 -30 0 -26 C0 -30 4 -38 14 -38 C40 -38 44 -2 0 30Z",
     "diamonds": "M0 -40 Q4 -36 32 -4 Q36 0 32 4 Q4 36 0 40 Q-4 36 -32 4 Q-36 0 -32 -4 Q-4 -36 0 -40Z",
 }
-# spades = the heart flipped, plus a flared stem. Drawn in two paths so the
-# stem overlaps the lobes without a seam.
 SPADE_BODY = "M0 -30 C-44 2 -40 38 -14 38 C-4 38 0 30 0 26 C0 30 4 38 14 38 C40 38 44 2 0 -30Z"
 SPADE_STEM = "M0 14 C0 28 -4 38 -16 46 H16 C4 38 0 28 0 14Z"
 CLUB_CIRCLES = [(0, -18, 18), (-20, 10, 18), (20, 10, 18), (0, 2, 14)]
@@ -202,7 +196,6 @@ def card_back():
     return svg(CW + 12, CH, "\n".join(o))
 
 
-# ----------------------------------------------------- PATH NODE GLYPHS
 def star_path(r_out=34, r_in=15):
     pts = []
     for i in range(10):
@@ -244,7 +237,6 @@ def g_cards(c):
     )
 
 
-# state: face, dark, light-glyph colour, glyph shadow, glyph fn
 NODE_STATES = {
     "available": ("#2F7BF0", "#0F47B8", CREAM, "#0F47B8", g_star),
     "complete": ("#FFC83A", "#C98F00", CREAM, "#C98F00", g_check),
@@ -279,7 +271,7 @@ def node(face, dark, gcol, gshadow, glyph, ring=None, arc=True):
             )
     if ring is None:
         o.append(solid(sil, face, dark, 9, 15))
-    else:  # current node: flat disc inside the ring, no depth edge, no shadows
+    else:
         o.append(f'<g id="face">{sil(face, 0, 0)}</g>')
     o.append(gloss(cx - 34, cy - 46, 22, 11, -38, 0.55))
     g = f'<g id="glyph" transform="translate({cx} {cy + 2})">'
@@ -288,7 +280,6 @@ def node(face, dark, gcol, gshadow, glyph, ring=None, arc=True):
     return svg(size, size, "\n".join(o))
 
 
-# ----------------------------------------------------------------- UI
 ICE, ICE_DEPTH = "#38B6F5", "#0E6FB0"
 ICE_LIGHT, ICE_PALE = "#7FD3FF", "#A6E3FF"
 
@@ -332,7 +323,6 @@ def ui_heart():
 GEM = "M50 26 H130 L164 66 L90 156 L16 66Z"
 GEM_FACETS = ["M50 26 L68 66 H16Z", "M130 26 L112 66 H164Z", "M68 66 H112 L90 156Z", "M50 26 H130 L112 66 H68Z"]
 GEM_MID = "#1E96DA"
-# gem palettes: face, dark, light facet, mid facet, pale table
 GEM_BLUE = (ICE, ICE_DEPTH, ICE_LIGHT, GEM_MID, ICE_PALE)
 GEM_WHITE = ("#EEF3FC", "#9AA9C6", "#FFFFFF", "#CBD6EA", "#F9FBFF")
 GEM_RED = ("#E8252F", "#8E0F1A", "#FF6B72", "#B8121D", "#FF9BA0")
@@ -359,8 +349,6 @@ def ui_gem():
     return svg(200, 190, "\n".join(o))
 
 
-# The tab bar's three icons (GF-18, board item 52). Each keeps its colour on both tab states,
-# as in the reference photo, because the bar frames the selected tab instead of recolouring it.
 GREEN, GREEN_DARK, _ = CHIPS["green"]
 PURPLE, PURPLE_DARK, PURPLE_LIGHT = CHIPS["purple"]
 PAGE_LINE = "#C9D3E6"
@@ -380,18 +368,13 @@ def ui_tab_learn():
     for x0, x1 in ((40, 82), (118, 160)):
         o += [stroke(f"M{x0} {y} H{x1}", 6, PAGE_LINE) for y in (66, 88, 110)]
     o.append(gloss(22, 86, 3, 18, 0, 0.5))
-    # wider than the other icons, because the book's shadow reaches past 200
     return svg(210, 190, "\n".join(o))
 
 
-# Two cards fanned from one point at their foot. The chip stack is the precedent for an icon of
-# several pieces: each card's shadow is drawn before either card, so the front card's shadow
-# never falls on the back card.
 def ui_tab_practice():
     w, h = TAB_CARD
 
     def card(turn):
-        # the offset moves the card on the page before it turns, so its depth falls down and right
         return lambda f, x, y: (
             f'<rect x="{-w / 2:.0f}" y="{-h}" width="{w}" height="{h}" rx="12" fill="{f}" '
             f'transform="translate({90 + x:.2f} {158 + y:.2f}) rotate({turn})"/>'
@@ -453,25 +436,16 @@ CHEST_STEPS = 18
 CHEST_STRIPS = 30
 CHEST_SIZE = (236, 204)
 CHEST_OPEN_SIZE = (268, 260)
-# the front planks, bottom to top; the gaps between them are the grooves
 CHEST_PLANKS = [(0, 21), (24, 45), (48, 72)]
-# toward the light (up, a little left, toward the viewer) and toward the viewer, the one
-# direction cpt() draws as a point
 CHEST_LIGHT = (-0.2, 0.9, -0.4)
 CHEST_EYE = (0.6, 0.236, -1)
-# light to tone: the front at 0.1, the right side at -0.6, the top at 0.68
 CHEST_GAIN, CHEST_BIAS = 1.17, -0.37
-# the lid's strips spread their tones wider than a flat face, so its curve reads round
 CHEST_CURVE = 1.35
-# the width of the light bevel on a band's lit edge and of the soft shade beside a band
 CHEST_BEVEL, CHEST_SHADE_W = 3, 9
-# the own-colour edge that rounds the outer corners of the bands, the rim and the lid
 CHEST_ROUND = 6
-# the lock plate's corners around its centre
 LOCK_PLATE = [(-11, -19), (11, -19), (17, -13), (17, 13), (11, 19), (-11, 19), (-17, 13), (-17, -13)]
 GOLD, GOLD_DARK, GOLD_LIGHT = CHIPS["gold"]
 STUD, STUD_SHADE = "#F7FAFF", "#C3CDE4"
-# each material as tones: light, base, deep
 GOLD_TONES = ("#FFE88F", GOLD, "#B07A00")
 CHEST_TIERS = {
     "chest": {
@@ -491,7 +465,6 @@ CHEST_TIERS = {
         "inside": "#6E3300", "glow": "#FFF1A6", "lock": GEM_RED, "studs": True,
     },
 }
-# what each tier holds when open, in canvas units: kind, x, y, scale, turn
 CHEST_LOOT = {
     "chest": [("gem", 62, 66, 0.3, -12), ("gem", 108, 60, 0.32, 8), ("gem", 150, 70, 0.28, 18)],
     "chest_rare": [
@@ -511,7 +484,6 @@ CHEST_LOOT = {
     ],
 }
 CHEST_SPILL = [("chip", 112, 102, 0.2, -24), ("gem", 146, 96, 0.25, 14)]
-# legendary sparkles: x, y, radius
 CHEST_SPARKLES = [(208, 28, 11), (224, 150, 8)]
 CHEST_OPEN_SPARKLES = [(28, 4, 11), (60, -30, 8), (14, 52, 7), (240, 150, 10)]
 
@@ -803,14 +775,12 @@ def chest_open(name):
             quad((k, h, k), (w - k, h, k), (w - k, h, d - k), (k, h, d - k)), pal["inside"]
         )
 
-    # the tops of the front and right walls are nearer than the loot, so they go over it
     def box_lip():
         z = -CHEST_BAND_T - 2
         return shape(quad((0, h, z), (w, h, z), (w, h, k), (0, h, k)), pal["band_light"]) + shape(
             quad((w - k, h, k), (w, h, 0), (w, h, d), (w - k, h, d - k)), pal["band"]
         )
 
-    # a chip in the heap is the top-view chip squashed, so it stays one family with the chip icons
     def loot_chip(x, y, s, turn):
         color, dark, light = CHIPS["red"]
         wedges = "".join(f'<path d="{sector(0, 0, 58, 86, i * 45 - 11, i * 45 + 11)}" fill="{CREAM}"/>' for i in range(8))

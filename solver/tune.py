@@ -39,8 +39,6 @@ SEED = 1
 MAX_SWEEPS = 3
 STEPS = 5
 BROADWAY = "AKQJT"
-# Legend: class name -> the rule on (high rank letter, low rank letter, suited, pair), tested in
-# order, first match wins (KEY-SPEC.md 13.1 Part 5).
 CLASSES = [
     ("pairs 22-55", lambda hi, lo, s, p: p and hi in "5432"),
     ("pairs 66-99", lambda hi, lo, s, p: p and hi in "9876"),
@@ -60,13 +58,8 @@ CLASSES = [
     ("other offsuit", lambda hi, lo, s, p: True),
 ]
 SUITED_ACES = ("suited aces A2s-A5s", "suited aces A6s-A9s")
-# Legend: the defender facing a 4-bet, (opener, defender) per row of KEY-SPEC.md 2.3, and the
-# expectation of 13.3 (v) (b): fold 35 to 60, call 20 to 45 percent of the 3-bet range.
 VS4_ROWS = [("CO", "BTN"), ("BTN", "SB"), ("BTN", "BB"), ("SB", "BB")]
 EXPECT_FOLD, EXPECT_CALL = (35, 60), (20, 45)
-
-
-# ------------------------------------------------------------- CLASSES
 
 
 def gap(high, low):
@@ -99,9 +92,6 @@ def weights(nodes, game, p, opener, defender):
     opens = p * nodes[cfr.node_id(game, opener)]["strategy"][:, 1]
     threebets = p * nodes[first]["strategy"][:, 2]
     return (first, p), (vs3, opens), (vs4, threebets)
-
-
-# ------------------------------------------------------------ PATTERNS
 
 
 def pattern_lines(nodes, game, p):
@@ -150,9 +140,6 @@ def outside(value, floor, ceiling):
     return max(0.0, floor - value, value - ceiling)
 
 
-# --------------------------------------------------------------- SCORE
-
-
 def band_values(nodes, game, E, W):
     return [(label, cfr.measure(nodes, game, E, W, kind, args), floor, ceiling) for label, kind, args, floor, ceiling in cfr.BANDS]
 
@@ -173,9 +160,6 @@ def score(nodes, game, E, W):
 def screen(game, E, W):
     nodes, _, _ = cfr.solve_tree(game, E, W, SCREEN_ITERATIONS)
     return nodes, score(nodes, game, E, W)
-
-
-# ------------------------------------------------------------- DESCENT
 
 
 def read_dial(game, dial):
@@ -249,9 +233,6 @@ def descend(game, E, W, dials, best):
     print("fine sweep", flush=True)
     game, best, _ = sweep(game, E, W, best, dials, True)
     return game, best
-
-
-# -------------------------------------------------------------- REPORT
 
 
 def report(title, game, E, W):

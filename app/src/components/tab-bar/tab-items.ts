@@ -1,6 +1,5 @@
 import { ART_BOXES, type ArtName } from "@/art/sizes";
 
-// The route names are the files of app/src/app/(tabs)/: Learn is index.tsx, which is "/"
 export type TabRoute = "index" | "practice" | "profile";
 
 export type TabItem = {
@@ -9,8 +8,6 @@ export type TabItem = {
   art: ArtName;
 };
 
-// GF-18: the three tabs, in the order the bar draws them (DESIGN.md 10.3 and D21 of the app), each
-// with its icon from tools/build_icons.py (board item 52, part B)
 export const TAB_ITEMS: readonly TabItem[] = [
   { route: "index", label: "Learn", art: "tab_learn" },
   { route: "practice", label: "Practice", art: "tab_practice" },
@@ -21,17 +18,11 @@ export function tabItemFor(route: string): TabItem | undefined {
   return TAB_ITEMS.find((item) => item.route === route);
 }
 
-// The width that fits a piece of art inside a square of this side. The tab icons have different
-// shapes (a round node, a tall card), and each is drawn in the same square, so the three labels
-// sit on one line.
 export function fitWidth(art: ArtName, side: number): number {
   const box = ART_BOXES[art];
   return side * Math.min(1, box.width / box.height);
 }
 
-// The rule React Navigation's own bar keeps (expo-router's vendored bottom-tabs,
-// views/BottomTabBar.js:262-271): a press on another tab moves to it unless a tabPress listener
-// stopped it, and a press on the open tab stays where it is.
 export function pressMoves(focused: boolean, prevented: boolean): boolean {
   return !focused && !prevented;
 }

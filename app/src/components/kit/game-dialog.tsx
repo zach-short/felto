@@ -15,21 +15,12 @@ type DialogButton = { label: string; onPress: () => void };
 type GameDialogProps = {
   title: string;
   line: string;
-  // The main choice, drawn as the blue button
   confirm: DialogButton;
-  // The way out, when there is one: "Keep going" beside "Leave"
   cancel?: DialogButton;
 };
 
-// Android's back button is always taken while the dialog is up, so it never leaves the screen
-// behind an open question; with no cancel it does nothing, as a one-button alert there does
 function ignore() {}
 
-// GF-10: replaces Alert.alert (the lesson's leave question, the reminder's notice). A card with a
-// title, a line and one or two raised buttons pops up over the dimmed screen. The caller mounts it
-// to ask and unmounts it once a button's handler has run. A tap on the dimmed screen, Android's
-// back button and the screen reader's escape gesture press cancel, when there is one. A screen
-// reader is moved to the title and kept in the card, and the caller hides the screen beneath.
 export function GameDialog({ title, line, confirm, cancel }: GameDialogProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();

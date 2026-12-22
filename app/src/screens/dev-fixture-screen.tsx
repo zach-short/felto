@@ -7,9 +7,6 @@ import { useLoadFixture } from "@/screens/use-load-fixture";
 import { SPACE, TYPE } from "@/theme/tokens";
 import { useTheme } from "@/theme/use-theme";
 
-// Development only (BD-13). Rule U4: "loading" is the moment before the fixture is written and
-// the path opens; "unknown" is the error state, a name that is not a fixture; there is no empty
-// state, because the route always carries a name.
 export function DevFixtureScreen() {
   const { colours } = useTheme();
   const { name } = useLocalSearchParams<{ name: string }>();

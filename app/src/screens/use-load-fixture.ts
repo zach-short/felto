@@ -7,9 +7,6 @@ import { usePlayer } from "@/storage/use-player";
 
 export type FixtureLoad = "loading" | "unknown" | "unavailable";
 
-// BD-13: in a development build only, felto://dev/fixture/<name> replaces the player with a named
-// state and opens the path, so a screenshot names a fixture and not a hand-made state. A release
-// build never loads one: a link must not be able to overwrite a real player's progress.
 export function useLoadFixture(name: string | undefined): FixtureLoad {
   const { state, actions } = usePlayer();
   const router = useRouter();

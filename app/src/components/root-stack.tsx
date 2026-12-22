@@ -19,24 +19,16 @@ export function RootStack() {
       </Stack.Protected>
       <Stack.Protected guard={state.onboarded}>
         <Stack.Screen name="(tabs)" />
-        {/* DESIGN.md 10.3: the lesson is a full-screen modal over the tabs, closed by its own
-            button, so a stray swipe cannot leave a lesson half played (D8) */}
         <Stack.Screen name="lesson/[id]" options={SESSION} />
-        {/* Phase 10: the boss and the review run the lesson's loop, so they open the same way;
-            the chest is the modal after a boss pass (DESIGN.md 10.3) */}
         <Stack.Screen name="boss/[unit]" options={SESSION} />
         <Stack.Screen name="review/[unit]" options={SESSION} />
         <Stack.Screen name="chest/[unit]" options={SESSION} />
-        {/* Phase 15: a practice set runs the same loop over dealt exercises (D21) */}
         <Stack.Screen name="practice-set" options={SESSION} />
-        {/* GTO trainer phase 9 (board item 44): a session at the table, then its summary */}
         <Stack.Screen name="gto-session" options={SESSION} />
         <Stack.Screen name="gto-summary" options={SESSION} />
         {/* Unit stories, US-4: opened like a session, so the iOS swipe-back cannot take a tap
             on the left of the screen, where the story's back zone is (US-6) */}
         <Stack.Screen name="story/[unit]" options={SESSION} />
-        {/* The out-of-lives sheet sits over Learn (DESIGN.md 10.3), so its route draws nothing
-            but the native sheet, and the path shows through */}
         <Stack.Screen name="out-of-lives" options={{ presentation: "transparentModal", animation: "none" }} />
       </Stack.Protected>
       <Stack.Screen name="dev/fixture/[name]" />

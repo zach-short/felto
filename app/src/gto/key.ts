@@ -10,16 +10,13 @@ import keyFile from "./data/key.json";
 
 export type GtoAction = "fold" | "open" | "call" | "3bet" | "4bet" | "5bet";
 
-// A decision node as KEY-SPEC.md 2.4 and 7.2 define it, before the file is read.
 export interface TreeNode {
   readonly id: string;
   readonly actor: Seat;
   readonly actions: readonly GtoAction[];
 }
 
-// One row per hand in the order of `GtoKey.hands`, one number per action (KEY-SPEC.md 7.1).
 export interface GtoNode extends TreeNode {
-  // The actor's total in the pot after each action, in big blinds; null for fold.
   readonly totals: readonly (number | null)[];
   readonly reach: number;
   readonly strategy: readonly (readonly number[])[];
@@ -35,8 +32,6 @@ export interface GtoKey {
 }
 
 const SCHEMA = "felto-gto-key/1";
-// KEY-SPEC.md 7.5: the app does not recompute the hash; it pins the one the solver wrote. This is
-// the provisional freeze of BD-T20 (2026-10-06), and board item 60 re-pins it after RF-3.
 export const SPEC_HASH = "ef9007126f5d63461e6fd0a44cf83f87cba41b5b8bbb5ce21e6797ed6d742681";
 // Three frequencies written to four decimals can miss 1 by 0.00015 (KEY-SPEC.md 7.4); this leaves
 // room for that and nothing else, the tolerance of solver/validate_key.py.
@@ -53,8 +48,6 @@ function openNode(seat: Seat, i: number): TreeNode {
   return { id, actor: seat, actions: ["fold", "open"] };
 }
 
-// KEY-SPEC.md 2.4: the four nodes of one opener and defender pair. The seats between the two fold
-// first; the seats behind the defender leave with no decision and are not written (7.2).
 function pairNodes(o: number, d: number): TreeNode[] {
   const [opener, defender] = [SEATS[o], SEATS[d]];
   const first = [...folds(SEATS.slice(0, o)), `${opener}:open`, ...folds(SEATS.slice(o + 1, d))].join("/");
@@ -68,8 +61,6 @@ function pairNodes(o: number, d: number): TreeNode[] {
   ];
 }
 
-// The 65 nodes, built from the app's own seat list and never from the file, so a key that drops,
-// adds or renames a node fails the load.
 export function treeNodes(): TreeNode[] {
   const pairs = OPEN_SEATS.flatMap((_, o) => SEATS.slice(o + 1).flatMap((__, k) => pairNodes(o, o + 1 + k)));
   return [...OPEN_SEATS.map(openNode), ...pairs];
@@ -92,7 +83,6 @@ function numbers(where: string, name: string, value: unknown, length: number): n
   return fail(where, `${name} is not ${length} numbers`);
 }
 
-// BD-T6: one row per hand, so a grader never reads a hand that is not there.
 function rows(where: string, name: string, value: unknown, width: number): number[][] {
   if (!Array.isArray(value) || value.length !== HANDS.length) fail(where, `${name} does not hold one row per hand`);
   return value.map((row, i) => numbers(where, `${name} for ${HANDS[i]}`, row, width));
@@ -159,7 +149,6 @@ function parseGame(value: unknown): Pick<GtoKey, "seats" | "stackBb"> {
   return isNumber(stackBb) ? { seats: SEATS, stackBb } : fail("game", "stack_bb is missing");
 }
 
-// Throws on the first fault, naming the node (or "the file", or "game") and the fault.
 export function parseKey(raw: unknown): GtoKey {
   if (!isRecord(raw)) return fail("the file", "it is not a JSON object");
   checkHeader(raw);
@@ -168,8 +157,6 @@ export function parseKey(raw: unknown): GtoKey {
 
 let loaded: GtoKey | undefined;
 
-// The bundled key, checked on first read rather than at import, so a broken key throws where a
-// caller reads it and the message reaches that caller's error boundary.
 export function gtoKey(): GtoKey {
   loaded ??= parseKey(keyFile);
   return loaded;

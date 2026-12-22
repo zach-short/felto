@@ -8,7 +8,6 @@ import { freshState, type PlayerState } from "@/game/player-state";
 import { finishSession, type SessionResult } from "@/game/session";
 import { resetProgress } from "@/game/settings";
 
-// The test script sets TZ=America/New_York (BD-12), so these local times are New York times.
 const at = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h);
 const lesson = (right: number): SessionResult => ({ kind: "lesson", id: "hands-1", size: 10, answered: 10, right });
 

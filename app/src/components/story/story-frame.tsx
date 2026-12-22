@@ -8,7 +8,6 @@ import { useColumnWidth } from "@/theme/use-column-width";
 import { useTheme } from "@/theme/use-theme";
 
 type StoryFrameProps = {
-  // The x of a tap anywhere on the screen that no control took
   onTap: (x: number) => void;
   top: ReactNode;
   children: ReactNode;

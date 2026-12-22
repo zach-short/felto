@@ -11,11 +11,6 @@ import { useStoryRun } from "@/components/story/use-story-run";
 import { storyFor } from "@/content/stories/catalog";
 import type { Story } from "@/content/stories/schema";
 
-// A unit's story (docs/incomplete/unit-stories/DESIGN.md US-4 to US-7), a full-screen modal over
-// the path. It gives no XP, spends no heart and counts for no streak, so it reads no player
-// state. Rule U4: there is no loading state, because the stories are bundled; the empty state
-// cannot happen, because the validator requires six slides (content/stories/validate-story.ts);
-// the error state is a unit with no story, drawn by StoryMissing.
 export function StoryScreen() {
   const { unit } = useLocalSearchParams<{ unit: string }>();
   const story = storyFor(unit ?? "");
@@ -26,7 +21,6 @@ export function StoryScreen() {
 function StoryRun({ story }: { story: Story }) {
   const count = story.slides.length;
   const { index, tap, forward, back, close } = useStoryRun(count);
-  // US-6: Android's back button closes the story, not the app
   useHardwareBack(close);
   return (
     <StoryFrame

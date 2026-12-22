@@ -7,8 +7,6 @@ import { currentStreak, heldFreezes } from "@/game/streak";
 
 export type ProfileStat = { art: ArtName; label: string; value: number };
 
-// DESIGN.md 10.3 and 10.7: Profile shows the player's numbers beside the stat icons. Lives, the
-// streak and the freezes are settled to the given time, as the stat bar's are.
 export function profileStats(state: PlayerState, now: Date): ProfileStat[] {
   return [
     { art: "streak_flame", label: "Day streak", value: currentStreak(state, now) },
@@ -27,8 +25,6 @@ export type FreezeShop = {
   line: string;
 };
 
-// D19: a freeze costs 10 gems and a player holds at most 2. The line says what a freeze does, or
-// why it cannot be bought now; D10's warm register.
 export function freezeShop(state: PlayerState, now: Date): FreezeShop {
   const held = heldFreezes(state, now);
   const price = DIALS.freezePriceGems;
@@ -48,8 +44,6 @@ export function heldLine(held: number): string {
   return held === 1 ? "1 freeze held" : `${held} freezes held`;
 }
 
-// D11 and D10: the line under the reminder switch says whether a nudge can arrive, and when. The
-// permission is asked at the first finish of a day, so on a day already played that is tomorrow.
 export function reminderLine(
   on: boolean,
   permission: "granted" | "denied" | "undetermined" | null,

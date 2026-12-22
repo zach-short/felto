@@ -6,8 +6,6 @@ import { pathNodes, placedPast } from "@/game/path";
 import { finishPlacement } from "@/game/placement";
 import { freshState } from "@/game/player-state";
 
-// The audit of item 12 (HANDOFF.md step 19): a placed player saw three current lessons at once
-// and a faded chest under a complete boss. These pin the one rule that replaced it.
 const outline: PathOutline = {
   units: ["u1", "u2", "u3", "u4"].map((id) => ({
     id,

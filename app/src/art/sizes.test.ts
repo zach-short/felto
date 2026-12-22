@@ -14,8 +14,6 @@ function viewBox(folder: string, name: string): number[] {
   return match[1].split(/\s+/).map(Number);
 }
 
-// The size table is copied from the generated files, so a generator change that moves a canvas
-// must fail here, not squash the art on the phone.
 describe("ART_BOXES", () => {
   it.each(Object.entries(ART_BOXES))("%s matches its file's viewBox", (name, box) => {
     const [, , width, height] = viewBox(box.folder, name);

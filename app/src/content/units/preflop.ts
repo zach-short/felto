@@ -1,13 +1,5 @@
 import type { Unit } from "@/content/schema";
 
-// Unit 3 of `DESIGN.md` D7: which hands to open with a raise from each seat when every seat
-// before has folded, from the one chart in `opening-chart.ts`. Copy is in the warm register of
-// D10. The key of every `preflop` exercise is checked again against that chart by
-// `keys.test.ts` (rule Q3); `concept` keys are checked by review only. Lesson `preflop-2` tells
-// the player that the chart is a simple one for learning (`PLAN.md` phase 7, scope 1). The
-// seat names come from unit 2, lesson `table-2`. A hand at the edge of a seat's range is used
-// only when the explanation says why it is in or out, so the player is never asked to guess a
-// border the lesson did not show.
 export const unitPreflop = {
   id: "preflop",
   title: "Preflop",

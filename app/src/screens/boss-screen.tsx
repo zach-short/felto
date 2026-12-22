@@ -18,10 +18,6 @@ import { usePlayer } from "@/storage/use-player";
 
 type BossParams = { unit: string; seed?: string; play?: string };
 
-// The boss of a unit (D8, D9: the shark), the lesson modal's loop over ten drawn exercises.
-// Rule U4: no loading state (the player is read before the first frame and the content is
-// bundled); no empty state (every unit holds fifty exercises, content/validate.ts); the error
-// state is a unit that is not on the path, drawn by LessonClosed.
 export function BossScreen() {
   const { unit, seed, play } = useLocalSearchParams<BossParams>();
   return <BossOpening key={[unit, seed, play].join("|")} unitId={unit ?? ""} seed={seed} play={play} />;
@@ -30,8 +26,6 @@ export function BossScreen() {
 function BossOpening({ unitId, seed, play }: { unitId: string; seed?: string; play?: string }) {
   const router = useRouter();
   const { state } = usePlayer();
-  // Decided once, when the boss opens, as the lesson does: the draw must not change under the
-  // player, and a life spent inside must not close the boss mid-way (D8)
   const [opened] = useState(() => {
     const now = new Date();
     return { now, access: bossAccess(state, unitId, now, devSeed(seed) ?? clockSeed(now)) };

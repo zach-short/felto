@@ -16,10 +16,8 @@ from validate_key import HANDS
 
 DATA = os.path.join(os.path.dirname(__file__), "data", "equity.json")
 RANK_CHARS = "23456789TJQKA"
-# Exact enumeration: the only error is the rounding to six decimals.
 BOUND = 0.0000005
 SAMPLES = 200_000
-# 200,000 samples give a standard error under 0.0012, so 0.01 is more than eight of them.
 MC_BOUND = 0.01
 SEED = 36
 MATCHUPS = [
@@ -64,8 +62,6 @@ def unsuited_hand(ranks):
 
 def best_hand(cards):
     """The best five of seven cards as a tuple that compares as the hands do."""
-    # Five cards of one suit leave two others, too few for quads or a full house, so a flush
-    # is the best hand whenever there is one.
     for suit in range(4):
         suited = [c // 4 for c in cards if c % 4 == suit]
         if len(suited) >= 5:

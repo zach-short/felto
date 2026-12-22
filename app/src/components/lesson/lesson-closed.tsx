@@ -13,17 +13,11 @@ export type ClosedReason = "no-lives" | "locked" | "missing";
 
 type LessonClosedProps = {
   reason: ClosedReason;
-  // When the next life comes back, for "no-lives"
   nextLife: Date | null;
   kind?: Session["kind"];
-  // The session's own host (D9, D21): the squid for a practice set
   host?: CastRole;
 };
 
-// A session that cannot be played: out of lives (D8), not yet open, or not found (rule U4, the
-// error state). The path opens the out-of-lives sheet with the refill (phase 10) before a closed
-// session is reached; this plain stop is what a session shows when its last life goes mid-way,
-// and the fish sleeps as DESIGN.md 10.5 says.
 export function LessonClosed({ reason, nextLife, kind = "lesson", host = "fish" }: LessonClosedProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();

@@ -4,7 +4,6 @@ import { freshState } from "@/game/player-state";
 import type { PlayerState } from "@/game/player-state";
 import { currentStreak, heldFreezes, recordFinishDay } from "@/game/streak";
 
-// The test script sets TZ=America/New_York (BD-12), so these local times are New York times.
 const at = (y: number, m: number, d: number, h = 12, min = 0, s = 0) =>
   new Date(y, m - 1, d, h, min, s);
 
@@ -17,7 +16,6 @@ const start = freshState(at(2026, 10, 1));
 describe("the streak (D8, hazard 9)", () => {
   it("gives a 2-day streak for a finish at 21:00 New York time and another at 08:00 the next morning", () => {
     const evening = at(2026, 10, 5, 21);
-    // 21:00 in New York is already the next day in UTC: the bug hazard 9 names
     expect(evening.getUTCDate()).toBe(6);
     const state = finishOn(start, evening, at(2026, 10, 6, 8));
     expect(currentStreak(state, at(2026, 10, 6, 8))).toBe(2);

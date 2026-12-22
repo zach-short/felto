@@ -9,9 +9,6 @@ import { ART_SCALE, SPACE, TYPE } from "@/theme/tokens";
 import { useColumnWidth } from "@/theme/use-column-width";
 import { useTheme } from "@/theme/use-theme";
 
-// Rule U4, the error state: a unit with no story, drawn as a lesson id that is not on the path is
-// (LessonClosed, "missing"), with words that fit a story. Android's back button needs no hook
-// here: with nothing to lose, the native back closes the modal.
 export function StoryMissing() {
   const router = useRouter();
   const { colours } = useTheme();

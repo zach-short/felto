@@ -19,7 +19,6 @@ function words(count: number): string {
   return Array.from({ length: count }, (_, i) => `word${i}`).join(" ");
 }
 
-// A story of the fewest slides, with one slide changed
 function withSlide(slide: Slide): Story {
   return story([slide, ...slides(DIALS.storySlidesPerUnit.min - 1)]);
 }

@@ -8,7 +8,6 @@ type LearnPathProps = {
   units: PathUnit[];
 };
 
-// DESIGN.md 10.1: one scrolling path, each unit a header and then its seven stops
 export function LearnPath({ units }: LearnPathProps) {
   return (
     <View>

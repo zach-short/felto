@@ -11,8 +11,6 @@ export type StatValues = {
   freezes: number;
 };
 
-// DESIGN.md 10.1 and D19: the numbers the stat bar shows. Lives, the streak and the freezes are
-// settled to the given time, so the bar never shows a life that has come back as missing.
 export function statValues(state: PlayerState, now: Date): StatValues {
   return {
     streak: currentStreak(state, now),
@@ -25,8 +23,6 @@ export function statValues(state: PlayerState, now: Date): StatValues {
 
 export type StatKind = "streak" | "freezes" | "xp" | "lives" | "gems";
 
-// The spoken form of one stat, with the singular where the number is 1 ("1 heart", "1 streak
-// freeze"). D10's warm word for a life is "heart", which heartsLabel already spells.
 export function statLabel(kind: StatKind, value: number): string {
   const one = value === 1;
   if (kind === "lives") return heartsLabel(value);

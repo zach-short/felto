@@ -9,8 +9,6 @@ export type Place = 0 | 1 | 2 | 3 | 4 | 5;
 
 export const PLACES: readonly Place[] = [0, 1, 2, 3, 4, 5];
 
-// Who sits at a bot's place (BD-T26): the three across the table are the cast, at the same places
-// every hand, and the two beside the player are stand-ins until the new characters of phase 8.
 export type Occupant = { kind: "cast"; role: CastRole } | { kind: "stand-in"; number: number };
 
 const OCCUPANTS: Readonly<Record<Exclude<Place, 0>, Occupant>> = {
@@ -30,7 +28,6 @@ export function seatAt(place: Place, playerSeat: Seat): Seat {
   return TABLE_SEATS[(TABLE_SEATS.indexOf(playerSeat) + place) % TABLE_SEATS.length];
 }
 
-// Null for the player's own place, which has no occupant drawn
 export function occupantAt(place: Place): Occupant | null {
   return place === 0 ? null : OCCUPANTS[place];
 }

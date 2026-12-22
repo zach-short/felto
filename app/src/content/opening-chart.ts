@@ -36,21 +36,17 @@ import type { OpeningChart } from "./schema";
 // the seat before it, and the small blind opens every hand the cutoff does and nothing the
 // button folds (`opening-chart.test.ts`).
 export const OPENING_CHART = {
-  // Pairs 55 and up; suited AT and up, KT and up, QT and up, JT, T9; offsuit AJ and up, KQ.
   UTG: [
     "AA", "KK", "QQ", "JJ", "TT", "99", "88", "77", "66", "55",
     "AKs", "AQs", "AJs", "ATs", "KQs", "KJs", "KTs", "QJs", "QTs", "JTs", "T9s",
     "AKo", "AQo", "AJo", "KQo",
   ],
-  // UTG, plus 44; suited A9, A5, K9, Q9, J9, 98; offsuit AT, KJ.
   HJ: [
     "AA", "KK", "QQ", "JJ", "TT", "99", "88", "77", "66", "55", "44",
     "AKs", "AQs", "AJs", "ATs", "A9s", "A5s", "KQs", "KJs", "KTs", "K9s", "QJs", "QTs", "Q9s",
     "JTs", "J9s", "T9s", "98s",
     "AKo", "AQo", "AJo", "ATo", "KQo", "KJo",
   ],
-  // Every pair; every suited ace; suited K8 and up, Q9 and up, J9 and up, T8 and up, 97 and up,
-  // 87, 76, 65; offsuit A9 and up, KT and up, QT and up, JT.
   CO: [
     "AA", "KK", "QQ", "JJ", "TT", "99", "88", "77", "66", "55", "44", "33", "22",
     "AKs", "AQs", "AJs", "ATs", "A9s", "A8s", "A7s", "A6s", "A5s", "A4s", "A3s", "A2s",
@@ -58,8 +54,6 @@ export const OPENING_CHART = {
     "98s", "97s", "87s", "76s", "65s",
     "AKo", "AQo", "AJo", "ATo", "A9o", "KQo", "KJo", "KTo", "QJo", "QTo", "JTo",
   ],
-  // Every pair; every suited ace; suited K5 and up, Q6 and up, J7 and up, T7 and up, 96 and up,
-  // 86 and up, 75 and up, 64 and up, 54; offsuit A7 and up, K9 and up, Q9 and up, J9 and up, T9.
   BTN: [
     "AA", "KK", "QQ", "JJ", "TT", "99", "88", "77", "66", "55", "44", "33", "22",
     "AKs", "AQs", "AJs", "ATs", "A9s", "A8s", "A7s", "A6s", "A5s", "A4s", "A3s", "A2s",
@@ -69,8 +63,6 @@ export const OPENING_CHART = {
     "AKo", "AQo", "AJo", "ATo", "A9o", "A8o", "A7o", "KQo", "KJo", "KTo", "K9o",
     "QJo", "QTo", "Q9o", "JTo", "J9o", "T9o",
   ],
-  // Every pair; every suited ace; suited K5 and up, Q7 and up, J7 and up, T7 and up, 97 and up,
-  // 86 and up, 75 and up, 65, 54; offsuit A8 and up, KT and up, QT and up, JT.
   SB: [
     "AA", "KK", "QQ", "JJ", "TT", "99", "88", "77", "66", "55", "44", "33", "22",
     "AKs", "AQs", "AJs", "ATs", "A9s", "A8s", "A7s", "A6s", "A5s", "A4s", "A3s", "A2s",

@@ -16,7 +16,6 @@ import type {
   ShowdownExercise,
 } from "./schema";
 
-// What `computeKey` needs besides the exercise: the opening chart, for `preflop` (phase 7).
 export interface KeyContext {
   readonly chart?: OpeningChart;
 }
@@ -36,8 +35,6 @@ function preflopAction(ex: PreflopExercise, chart: OpeningChart | undefined): Pr
   return chart[ex.seat].includes(name) ? "raise" : "fold";
 }
 
-// Call when the rule-of-2-and-4 estimate is at least the price, compared in integers:
-// estimate / 100 >= bet / (pot + 2 * bet).
 function callDecision(ex: CallExercise): CallDecision {
   const estimate = ruleOfTwoAndFour(ex.outs, ex.cardsToCome);
   return estimate * (ex.pot + 2 * ex.bet) >= 100 * ex.bet ? "call" : "fold";
@@ -54,9 +51,6 @@ function oddsKey(ex: OddsExercise): number {
   }
 }
 
-// The second writing of an answer key (rule Q3, `DESIGN.md` 10.4): the index of the option the
-// cards, the chart or the numbers say is right, -1 when no option says it, and null for a
-// `concept` exercise, which only a reader can check.
 export function computeKey(ex: Exercise, context: KeyContext = {}): number | null {
   switch (ex.kind) {
     case "concept":

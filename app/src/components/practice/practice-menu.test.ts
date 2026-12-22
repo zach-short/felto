@@ -21,7 +21,6 @@ function openSession(state: PlayerState, seed: number) {
   return access.session;
 }
 
-// Plays a whole set through the reducer, right for the first `rightCount` answers
 function playedTo(size: number, rightCount: number): RunState {
   let run = RUN_START;
   for (let i = 0; i < size; i += 1) {

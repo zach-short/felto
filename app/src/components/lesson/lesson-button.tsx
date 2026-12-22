@@ -9,7 +9,6 @@ type LessonButtonProps = {
   disabled?: boolean;
 };
 
-// DESIGN.md 10.3: Check and Continue are the native Button, as wide as the column (rule U2)
 export function LessonButton({ label, onPress, disabled = false }: LessonButtonProps) {
   const column = useColumnWidth();
   return (

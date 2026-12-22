@@ -1,16 +1,13 @@
-// Reads the generated art from `assets/` where it already lives and returns it as inline SVG
-// text. Nothing is copied into this folder. The art draws a pale shadow and track that vanish on
-// a dark page, so those two colours are swapped for the theme's, as the app does (BD-25).
 const files = import.meta.glob("../../../assets/{icons,mascots}/**/*.svg", {
   query: "?raw",
   import: "default",
   eager: true,
 }) as Record<string, string>;
 
-const SHADOW = "#C9CDE2"; // tools/common.py:8
-const TRACK = "#DDE1EC"; // tools/build_icons.py:272
+const SHADOW = "#C9CDE2";
+const TRACK = "#DDE1EC";
 
-export type ArtKey = string; // e.g. "mascots/fish/fish_cheer"
+export type ArtKey = string;
 
 export function art(key: ArtKey): string {
   const source = files[`../../../assets/${key}.svg`];

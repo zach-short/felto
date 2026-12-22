@@ -6,7 +6,6 @@ import { EFFECT_LOOPS, EFFECT_NAMES } from "@/art/effects";
 
 const LOTTIE = fileURLToPath(new URL("../../../assets/lottie", import.meta.url));
 const PLAYER = fileURLToPath(new URL("./effect.tsx", import.meta.url));
-// Board item 49: every effect ends in under 1.5 s, as tools/build_lottie.py checks when it writes
 const CEILING_S = 1.5;
 const TRANSFORM_FIELDS = ["a", "o", "p", "r", "s"];
 
@@ -23,7 +22,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-// Every animated property under a node, as its list of keyframes
 function animated(node: unknown, found: Keyframe[][] = []): Keyframe[][] {
   if (Array.isArray(node)) node.forEach((child) => animated(child, found));
   else if (isRecord(node) && node.a === 1 && Array.isArray(node.k)) found.push(node.k);
@@ -31,7 +29,6 @@ function animated(node: unknown, found: Keyframe[][] = []): Keyframe[][] {
   return found;
 }
 
-// Lottie reads a group's transform from the group's last item, so a group without one is broken
 function groupsWithoutTransform(shapes: Shape[]): Shape[] {
   return shapes.flatMap((shape) => {
     if (shape.ty !== "gr") return [];
@@ -90,8 +87,6 @@ describe("the generated Lottie files", () => {
 
   it.each(EFFECT_NAMES.filter((name) => EFFECT_LOOPS[name]))("%s loops with no seam", (name) => {
     const file = load(name);
-    // A layer that lives the whole loop must end on the pose it starts from; a layer that comes and
-    // goes inside the loop (an ember) is hidden at both ends by its own in and out points
     const whole = file.layers.filter((layer) => layer.ip === 0 && layer.op === file.op);
     expect(whole.length).toBeGreaterThan(0);
     for (const frames of animated(whole)) {

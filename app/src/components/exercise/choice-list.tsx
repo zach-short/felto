@@ -15,16 +15,11 @@ type ChoiceListProps = {
   labels: string[];
   marks: ChoiceMark[];
   selected: boolean[];
-  // The colour the chosen row takes: its unit's, or the neutral accent (session-colour.ts)
   chosenColour: string;
-  // null once the answer is checked, so a choice cannot change under its feedback
   onChoose: ((index: number) => void) | null;
-  // How much air a row keeps above and below its label (exercise-layout.ts, D17)
   density: Density;
 };
 
-// DESIGN.md 10.3: answer choices are not native controls; every kind uses this one tappable
-// shape, so every exercise looks alike.
 export function ChoiceList({ labels, marks, selected, chosenColour, onChoose, density }: ChoiceListProps) {
   return (
     <View style={styles.list} accessibilityRole="radiogroup">
@@ -52,10 +47,6 @@ type ChoiceProps = {
   padding: number;
 };
 
-// Game feel phase 4: a row rests on an edge of its border colour, as the primary button does
-// (GF-2). The chosen row lifts and takes its colour; a right answer the player chose bounces and
-// flashes the right colour; a wrong one shakes. Every movement is on a view inside the pressable,
-// so the tap target never moves under a finger.
 function Choice({ label, mark, selected, chosenColour, onPress, padding }: ChoiceProps) {
   const { colours } = useTheme();
   const border = { plain: colours.line, chosen: chosenColour, right: colours.right, wrong: colours.wrong }[mark];
@@ -88,7 +79,6 @@ function Choice({ label, mark, selected, chosenColour, onPress, padding }: Choic
 
 const styles = StyleSheet.create({
   list: { gap: SPACE.sm },
-  // The edge is a second face drawn lower by the dial, so only its bottom strip shows
   row: { paddingBottom: DIALS.choiceEdge },
   edge: { position: "absolute", left: 0, right: 0, top: DIALS.choiceEdge, bottom: -DIALS.choiceEdge, borderRadius: RADIUS.md },
   face: {

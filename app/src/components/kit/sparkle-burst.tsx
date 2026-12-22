@@ -10,10 +10,6 @@ import { useBurst } from "@/motion/use-burst";
 import { TONES, type Tone } from "@/theme/tokens";
 import { useTheme } from "@/theme/use-theme";
 
-// GF-17: a one-shot ring of stars that flies out from the middle of its box and fades, each time
-// `play` turns true: a celebration, a perfect answer. Put it in the box as the last child. A
-// single shot, so nothing runs after it lands. It draws nothing under reduced motion (GF-8),
-// takes no touches and is hidden from screen readers. Item 49 may later draw it with Lottie.
 export function SparkleBurst({ play, tone = "gold" }: { play: boolean; tone?: Tone }) {
   const { colours } = useTheme();
   const allowed = motionAllowed("particles", useReducedMotion());

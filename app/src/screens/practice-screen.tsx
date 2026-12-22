@@ -13,12 +13,6 @@ import { ART_SCALE, SPACE, TYPE } from "@/theme/tokens";
 import { useColumnWidth } from "@/theme/use-column-width";
 import { useTheme } from "@/theme/use-theme";
 
-// The Practice tab (D21, DESIGN.md 10.7): the squid, the kinds open and locked, and one button
-// that deals a mixed set of the open kinds. It never reads hearts, so it opens at 0 (D21). Rule U4:
-// no loading state (the provider reads the player before the first frame); the empty state is a
-// player with no kind open, who sees every kind locked with the unit that opens it and no button;
-// the error state is the banner of a save that could not be read, as on Learn. The GTO trainer's
-// start sits under the set's button (board item 44); it draws its own empty allowance.
 export function PracticeScreen() {
   const router = useRouter();
   const { status, state } = usePlayer();

@@ -5,8 +5,6 @@ import { nextTurn } from "@/gto/turn";
 
 import { canMoveOn, handEnded, isLastHand, nextHand, startSession } from "./session-state";
 
-// The first seed from 1 whose hand is over before the player acts (a walk to the big blind), and
-// the first whose hand waits for the player, found by playing them
 function firstSeedWhere(over: boolean): number {
   for (let seed = 1; ; seed++) if ((nextTurn(newHand(seed)) === null) === over) return seed;
 }

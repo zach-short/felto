@@ -21,17 +21,13 @@ const ASCII_ADVANCES = [
   610, 610, 412, 492, 404, 590, 534, 861, 559, 533, 480, 414, 302, 414, 600,
 ];
 const FIRST_ASCII = 32;
-// A character outside the table gets the widest advance in it, so it can add space but is never cut
 const WIDEST = Math.max(...ASCII_ADVANCES);
 
-// The width of a word in this face, from its advances. Kerning, which only narrows a pair, is left
-// out, so the box is never too small
 export function textWidth(text: string, fontSize: number): number {
   const units = Array.from(text).reduce((sum, char) => sum + (ASCII_ADVANCES[(char.codePointAt(0) ?? 0) - FIRST_ASCII] ?? WIDEST), 0);
   return (units / 1000) * fontSize;
 }
 
-// The width of a word of game text: the letters and the outline on both sides
 export function gameWidth(text: string, size: GameSize): number {
   const { size: fontSize, outline } = GAME_TEXT[size];
   return textWidth(text, fontSize) + outline * 2;
@@ -39,9 +35,6 @@ export function gameWidth(text: string, size: GameSize): number {
 
 export type GameLine = { fontSize: number; outline: number; depth: number; baseline: number; height: number };
 
-// GF-16: the box one line of game text draws in. The outline reaches past the letters on every
-// side and the extrusion hangs below them, so the box grows by both and the baseline moves down
-// by the outline
 export function gameLine(size: GameSize): GameLine {
   const { size: fontSize, outline, depth } = GAME_TEXT[size];
   return {
@@ -53,20 +46,15 @@ export function gameLine(size: GameSize): GameLine {
   };
 }
 
-// One digit of a rolling number in game text: its own advance and the outline on both sides
 export function digitCellWidth(size: GameSize): number {
   const { size: fontSize, outline } = GAME_TEXT[size];
   return DIGIT_ADVANCE * fontSize + outline * 2;
 }
 
-// One digit of a rolling number in plain text, in the same face so every digit is as wide
 export function plainDigitWidth(fontSize: number): number {
   return DIGIT_ADVANCE * fontSize;
 }
 
-// The extrusion is the outlined letters drawn again lower down. Each copy is as thick as two
-// outlines, so copies no further apart than one outline join into a solid block; these are the
-// drops of the copies, the last at the full depth
 export function extrusionDrops(outline: number, depth: number): number[] {
   if (depth <= 0) return [];
   const copies = Math.ceil(depth / outline);

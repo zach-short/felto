@@ -18,9 +18,6 @@ type OutOfLivesSheetProps = {
   onClose: () => void;
 };
 
-// DESIGN.md 10.3: out of lives is a native sheet over Learn, with the heart, the gem and the fish
-// asleep (10.5). D8: it says when the next heart is back and offers a full refill for gems. D10:
-// the warm register.
 export function OutOfLivesSheet({ shown, offer, onRefill, onClose }: OutOfLivesSheetProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();

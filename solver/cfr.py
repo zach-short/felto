@@ -41,7 +41,6 @@ DATE = "2026-11-05"
 ITERATIONS = 12000
 SIZE_NAMES = ("open", "3bet", "4bet", "5bet")
 COEFFICIENTS = ("a_pair", "a_suited", "a_connected", "a_ace_high", "a_high_card")
-# Legend: node kind -> (its actions, the size each action totals to; None for a fold).
 KINDS = {
     "open": (["fold", "open"], [None, "open"]),
     "first": (["fold", "call", "3bet"], [None, "open", "3bet"]),
@@ -49,9 +48,6 @@ KINDS = {
     "vs4": (["fold", "call", "5bet"], [None, "4bet", "5bet"]),
     "vs5": (["fold", "call"], [None, "5bet"]),
 }
-# Legend: label, measure, its arguments, floor, ceiling: every row of KEY-SPEC.md 8.2 the tree
-# answers, in percent. Action columns: 1 call, 2 3-bet; at vs3: 0 fold, 2 4-bet. The row "HJ or
-# CO vs UTG, call" of 8.2 is two rows here, one per seat. The last row is the realization band.
 BANDS = [
     ("UTG opens", "open", ("UTG",), 14, 21),
     ("HJ opens", "open", ("HJ",), 18, 25),
@@ -80,9 +76,6 @@ BANDS = [
     ("UTG folds to BB 3-bet", "vs3", ("UTG", "BB", 0), 45, 70),
     ("BB realizes vs BTN", "realization", ("BTN", "BB"), 65, 90),
 ]
-
-
-# ------------------------------------------------------------- THE GAME
 
 
 def load_equity(path=DATA):
@@ -151,9 +144,6 @@ def subtree_of(game, opener):
     }
 
 
-# --------------------------------------------------------------- LEAVES
-
-
 def bent(e, c, k):
     """The share of the pot kept by the player without the edge (KEY-SPEC.md 3.2)."""
     return e - c * e * (1 - e) ** k
@@ -215,9 +205,6 @@ def leaf_tables(pair, E, leaf):
     uo = ((1 - s1) * keep * p1 - a1, s2 * p2 - a2, (1 - s3) * p3 - a3, E * p4 - stack)
     ud = (s1 * keep * p1 - a1, (1 - s2) * p2 - a2, s3 * p3 - a3, E.T * p4 - stack)
     return {"uo": uo, "ud": ud, "share_srp": s1}
-
-
-# ----------------------------------------------------------------- CFR+
 
 
 class Node:
@@ -365,9 +352,6 @@ def iterate(sub, t):
         strategies, s_open = current(sub)
         for node, cf, _, reach in defender_cf(sub, strategies, s_open, j):
             node.update(cf, reach, t)
-
-
-# --------------------------------------------------------------- OUTPUT
 
 
 def every_cf(sub, strategies, s_open, plain=False):

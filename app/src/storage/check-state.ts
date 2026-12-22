@@ -1,7 +1,5 @@
 import type { PlayerState } from "@/game/player-state";
 
-// The stored value comes from disk, so its type is proven field by field before the app uses
-// it; a value that fails here is backed up, never trusted (rule Q2).
 type Check = (value: unknown) => boolean;
 
 const isNumber: Check = (v) => typeof v === "number" && Number.isFinite(v);

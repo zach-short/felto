@@ -11,9 +11,6 @@ import sparkle from "@art/sounds/sparkle.wav";
 import tap from "@art/sounds/tap.wav";
 import xpTick from "@art/sounds/xp_tick.wav";
 
-// Rule U6: the art module is the only importer of generated files under assets/, the WAV effects
-// of tools/build_sounds.py as well as the SVGs: six of D15 for answers and endings, and six of
-// GF-5 for presses, ticks and rewards. feedback/effects.ts plays them.
 export type Effect =
   | "answer_right"
   | "answer_wrong"

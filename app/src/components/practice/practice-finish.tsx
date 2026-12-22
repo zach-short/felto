@@ -14,8 +14,6 @@ type PracticeFinishProps = {
   streak: number;
 };
 
-// D21: a finished set gives 5 XP for each right answer and counts for the streak. DESIGN.md 10.7:
-// the squid hosts practice, and is happy at the end as in a review (10.5).
 export function PracticeFinish({ right, size, streak }: PracticeFinishProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();

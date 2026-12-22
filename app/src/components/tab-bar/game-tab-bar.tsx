@@ -9,10 +9,6 @@ import { useTheme } from "@/theme/use-theme";
 
 type TabRoute = BottomTabBarProps["state"]["routes"][number];
 
-// GF-18 (amends D2 through GF-10): the tab bar is drawn by the app, not the platform. It sits on
-// the page with a hairline above it, draws its tabs in the centred column every screen uses (D17,
-// BD-27), and pads itself above the home indicator or Android's gesture bar with the inset the
-// navigator hands it.
 export function GameTabBar({ state, navigation, insets }: BottomTabBarProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();

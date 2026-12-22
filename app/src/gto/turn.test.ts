@@ -9,8 +9,6 @@ import { act } from "./play";
 import { toChips } from "./table";
 import { nextTurn } from "./turn";
 
-// KEY-SPEC.md 2.3 written out (rule Q3): the sizes of a row in big blinds. sb_defender and
-// bb_defender share every size, so one table serves both.
 const IP_DEFENDER = { open: 2.5, "3bet": 7.5, "4bet": 20, "5bet": 100 };
 const BLIND_DEFENDER = { open: 2.5, "3bet": 10, "4bet": 22, "5bet": 100 };
 const SB_VS_BB = { open: 3, "3bet": 9, "4bet": 23, "5bet": 100 };
@@ -30,8 +28,6 @@ function seatOf(tokens: readonly string[], action: string): Seat | undefined {
   return tokens.find((token) => token.endsWith(`:${action}`))?.split(":")[0] as Seat | undefined;
 }
 
-// The options of KEY-SPEC.md 2.4 at a node, with each total from the table above, read from the
-// node id alone; the engine reads the key's `totals` instead, so the two agree only if both are right.
 function specOptions(id: string, actor: Seat): [string, number][] {
   const tokens = id === "root" ? [] : id.split("/");
   const opener = seatOf(tokens, "open");
@@ -50,7 +46,6 @@ function skipRule(hand: Hand): Hand {
   return current;
 }
 
-// Plays the history of a node id, every seat forced, the seats the rule removes folding between.
 function play(history: readonly string[], playerSeat: Seat): Hand {
   let hand = startHand({ ...dealHand(1), playerSeat });
   for (const token of history) {
@@ -85,7 +80,6 @@ describe("nextTurn on the solved tree", () => {
   it("ends the hand at each of the 111 terminals of KEY-SPEC.md 2.4", () => {
     const histories = terminals();
     expect(histories).toHaveLength(111);
-    // The player sits at the opener, a seat never behind the defender, so no turn leaves the tree.
     const open = histories.filter((history) => {
       const tokens = history.split("/");
       return nextTurn(play(tokens, seatOf(tokens, "open") ?? "BB")) !== null;

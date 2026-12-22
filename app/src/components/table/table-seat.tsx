@@ -18,12 +18,9 @@ import { castPose, type SeatView } from "./table-view";
 type TableSeatProps = {
   seat: SeatView;
   column: number;
-  // The player's result, which the cast react to once the hand is over
   playerNet: number | null;
 };
 
-// One place at the table: who sits there, the seat's position, the button marker and the stack,
-// and once the hand is over what the seat won or lost. A bot's cards show over it at a showdown.
 export function TableSeat({ seat, column, playerNet }: TableSeatProps) {
   const faded = seat.folded && seat.net === null;
   return (
@@ -49,7 +46,6 @@ function Avatar({ occupant, column, pose }: { occupant: Occupant; column: number
   );
 }
 
-// BD-T5: a bot's two cards, face up, over its avatar at a showdown it is in
 function ShownCards({ seat, column }: { seat: SeatView; column: number }) {
   const fade = useFadeIn();
   return (

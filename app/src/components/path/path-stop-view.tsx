@@ -15,8 +15,6 @@ type PathStopViewProps = {
   index: number;
 };
 
-// The stops swing left and right of the centre line, so the path reads as a path and not a list.
-// The step between stops is in radians: 0.9 puts a full swing about every seven stops, one unit.
 const SWING_STEP = 0.9;
 
 export function PathStopView({ stop, index }: PathStopViewProps) {
@@ -27,8 +25,6 @@ export function PathStopView({ stop, index }: PathStopViewProps) {
   const ringed = pathNodeArtName(stop.node) === "node_current_base";
   const router = useRouter();
   const { state } = usePlayer();
-  // Phase 10: every open stop opens its session, or the out-of-lives sheet at 0 lives. The time is
-  // read at the tap (BD-12), so a heart that came back while the path was open counts.
   const playable = !locked;
   const open = () => {
     const href = stopRoute(stop.node, state, new Date());
@@ -51,6 +47,5 @@ export function PathStopView({ stop, index }: PathStopViewProps) {
 const styles = StyleSheet.create({
   stop: { alignItems: "center" },
   title: { fontSize: TYPE.caption, fontWeight: "700", textAlign: "center" },
-  // The 270 square leaves room under a plain node for a ring it does not have, so its title moves up
   pulledUp: { marginTop: -SPACE.md },
 });

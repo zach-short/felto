@@ -35,8 +35,6 @@ describe("rollColumns", () => {
     expect(rollColumns(7, 7)).toEqual([{ strip: ["7"], from: 0, to: 0 }]);
   });
 
-  // The final value must be right however the roll is drawn: the view ends on each column's `to`
-  // glyph, so those glyphs must read the new number and the `from` glyphs the old one
   it("starts on the old number and ends on the new one, for many pairs, up and down", () => {
     const random = seededRandom(46);
     for (let i = 0; i < 500; i++) {

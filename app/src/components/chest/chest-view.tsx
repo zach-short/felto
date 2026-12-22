@@ -12,13 +12,9 @@ import { useTheme } from "@/theme/use-theme";
 type ChestViewProps = {
   moment: ChestMoment;
   gems: number;
-  // The gems this chest holds, which since GF-13 depend on its tier (chestPrize)
   prize: number;
 };
 
-// DESIGN.md 10.3 and 10.5: after a boss pass the squid opens the chest, cheering. The art has one
-// chest and no open state or animation, so the opening is a plain reveal: the chest gives way to
-// the gem and the count (PLAN.md phase 10).
 export function ChestView({ moment, gems, prize }: ChestViewProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();

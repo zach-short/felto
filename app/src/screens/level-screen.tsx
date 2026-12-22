@@ -10,11 +10,6 @@ import { usePlayer } from "@/storage/use-player";
 import { ART_SCALE, SPACE } from "@/theme/tokens";
 import { useColumnWidth } from "@/theme/use-column-width";
 
-// D20, third of three: "How much poker do you know?" with two answers. "I am new" finishes
-// onboarding, and the root navigator then opens the path at unit 1. "I know the basics" opens the
-// placement check, which runs once: a player who already took it (the app closed on its result)
-// goes straight to the path. Rule U4: no loading or error state here (the welcome screen shows a
-// recovered save); a new player is the only player this screen meets.
 export function LevelScreen() {
   const router = useRouter();
   const { state, actions } = usePlayer();

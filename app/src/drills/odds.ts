@@ -5,12 +5,6 @@ import { checked, dealtId } from "./checked";
 import { placeKey } from "./options";
 import { firstAccepted, pickOne, pickSome, randomFrom, randomInt, type Random } from "./random";
 
-// A dealt `odds` exercise (`DESIGN.md` D21) with one of the three asks of unit 4. Every number
-// is kept clear of a second reading: a price never falls on an exact half percent (the rounding
-// would decide the key), no wrong option sits within 1.5 points of the exact value a careful
-// player might work out instead, and a call is dealt only when the rule of 2 and 4 and the
-// exact chance both sit at least 3 points from the price, on the same side.
-
 type Ask = OddsExercise["ask"];
 
 interface Mode {
@@ -34,7 +28,6 @@ interface Price {
   readonly bet: number;
 }
 
-// 100 * bet / (pot + 2 * bet) ends in exactly .5 (the validator's own test, `content/validate.ts`).
 function onHalfPercent({ pot, bet }: Price): boolean {
   const twice = 200 * bet;
   const share = pot + 2 * bet;
@@ -45,7 +38,6 @@ function exactPrice({ pot, bet }: Price): number {
   return (100 * bet) / (pot + 2 * bet);
 }
 
-// A pot in tens and a bet from a quarter of the pot to twice the pot, in fives.
 function dealPrice(random: Random): Price | null {
   const pot = 10 * randomInt(random, 2, 20);
   const bet = 5 * Math.round((pot * pickOne(random, BET_SHARES)) / 5);
@@ -98,7 +90,6 @@ function dealEquity(random: Random, id: string): EquityExercise {
   const key = ruleOfTwoAndFour(outs, mode.cardsToCome);
   const exact = 100 * exactEquity(outs, mode.street, mode.cardsToCome);
   const other = outs * (mode.cardsToCome === 2 ? 2 : 4);
-  // 1.5 points also keeps out the exact chance rounded, which the validator refuses.
   const keep = farFrom(exact, 1.5);
   const { options, answer } = placeKey(random, key, wrongOptions(random, [other, outs, outs * 3, key + 10, key - 6], keep, key));
   return {
@@ -129,8 +120,6 @@ interface CallSpot {
   readonly price: Price;
 }
 
-// The rule's call (compared in whole numbers, as `computeKey` does) is the wanted one, and both
-// the rule and the exact chance stand clear of the price on the same side.
 function clearCall(spot: CallSpot, wanted: CallDecision): boolean {
   const { mode, outs, price } = spot;
   const estimate = ruleOfTwoAndFour(outs, mode.cardsToCome);

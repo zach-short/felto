@@ -20,12 +20,8 @@ type Outcome<Reason extends string> =
   | { ok: true; state: PlayerState }
   | { ok: false; reason: Reason };
 
-// Called with the latest state just before a reset replaces it (rule Q2: copied, never dropped)
 type BackUp = (state: PlayerState, now: Date) => void;
 
-// BD-12: the actions are the edge where the clock is read, once per action, and passed to the
-// rules. A screen calls these and never a rule that changes state. Every action reads the cell's
-// latest state, never the last render's, so no action overwrites one queued before it.
 export function playerActions(
   cell: PlayerCell,
   clock: () => Date = () => new Date(),
@@ -47,11 +43,8 @@ export function playerActions(
       apply((s) => finishPlacement(s, run, outline)),
     completeOnboarding: () => apply((s) => completeOnboarding(s)),
     setSound: (sound: boolean) => apply((s) => setSound(s, sound)),
-    // GF-3: the Haptics switch in Profile
     setHaptics: (haptics: boolean) => apply((s) => setHaptics(s, haptics)),
-    // Logan Mode: the switch in Profile
     setLoganMode: (loganMode: boolean) => apply((s) => setLoganMode(s, loganMode)),
-    // PLAN.md phase 11 and D11: the reminder switch and its time in Profile
     setReminderOn: (on: boolean) => apply((s) => setReminderOn(s, on)),
     setReminderTime: (hour: number, minute: number) => apply((s) => setReminderTime(s, hour, minute)),
     resetProgress: () =>
@@ -63,8 +56,6 @@ export function playerActions(
     loadFixture: (name: FixtureName, outline: PathOutline) =>
       apply((_, now) => fixtureState(name, outline, now)),
     refillLives: () => commit(refillLives),
-    // Board item 44: the start button and each next hand of the GTO trainer count the hand they
-    // deal, and are refused once the day's allowance is spent (BD-T9, BD-T33)
     dealGtoHand: () => commit(countDealtHand),
     finishGtoSession: (record: GtoSessionRecord) => apply((s) => addSession(s, record)),
     buyFreeze: () => commit(buyFreeze),

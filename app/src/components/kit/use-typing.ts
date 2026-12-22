@@ -6,10 +6,6 @@ import { DIALS } from "@/config/dials";
 import { motionAllowed } from "@/motion/reduced-motion";
 import { useReducedMotion } from "@/motion/use-reduced-motion";
 
-// GF-11: how many characters of a bubble's line show. It types at the dial's speed from the first
-// draw, and `finish` shows the rest at once (a tap on the bubble). Reduced motion shows the line
-// whole from the start, because the dial lists "typing". The count is taken from the time since the
-// start, not from the number of ticks, so a slow frame never slows the line down.
 export function useTyping(total: number, onTalking?: (talking: boolean) => void) {
   const allowed = motionAllowed("typing", useReducedMotion());
   const [typed, setTyped] = useState(0);

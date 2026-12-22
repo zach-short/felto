@@ -1,5 +1,3 @@
-// Turns the app's design tokens into CSS variables, so the site and the app read one source:
-// `app/src/theme/tokens.ts`. Nothing is copied. A token added there shows up here on the next build.
 import {
   BUTTON_HEIGHT,
   COLOURS,
@@ -21,8 +19,6 @@ function sizeBlock(): string {
   return [...space, `--radius-md:${RADIUS.md}px;`, `--button-height:${BUTTON_HEIGHT}px;`].join("");
 }
 
-// Light is the default. A phone or laptop set to dark gets the dark values, the same way the app
-// follows the phone (D16).
 export const THEME_CSS =
   `:root{color-scheme:light dark;${colourBlock("light")}${sizeBlock()}}` +
   `@media (prefers-color-scheme:dark){:root{${colourBlock("dark")}}}`;

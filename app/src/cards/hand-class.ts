@@ -1,7 +1,5 @@
 import { RANK_CHARS, rankChar, type Card, type RankChar } from "./card";
 
-// The 169-hand notation of a preflop chart (`PLAN.md` phase 7): `77` for a pair, `AKs` for two
-// suited cards, `T9o` for two of different suits, the higher rank always first.
 export type HandClass = `${RankChar}${RankChar}` | `${RankChar}${RankChar}${"s" | "o"}`;
 
 export function handClass([a, b]: readonly [Card, Card]): HandClass {
@@ -12,7 +10,6 @@ export function handClass([a, b]: readonly [Card, Card]): HandClass {
   return `${ranks}${a.suit === b.suit ? "s" : "o"}`;
 }
 
-// All 169 classes: 13 pairs, 78 suited and 78 offsuit.
 export function allHandClasses(): HandClass[] {
   const high = [...RANK_CHARS].reverse();
   return high.flatMap((first, i) => [
@@ -21,7 +18,6 @@ export function allHandClasses(): HandClass[] {
   ]);
 }
 
-// How many two-card combinations a class holds: 6 for a pair, 4 suited, 12 offsuit.
 export function comboCount(handClassCode: HandClass): number {
   if (handClassCode.length === 2) return 6;
   return handClassCode.endsWith("s") ? 4 : 12;

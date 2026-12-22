@@ -23,44 +23,32 @@ import { usePlayer } from "@/storage/use-player";
 import { SPACE, TYPE } from "@/theme/tokens";
 import { useTheme } from "@/theme/use-theme";
 
-// What a session shows once its last exercise is answered: the body, and the one button under it
 export type FinishView = { body: ReactNode; label: string; onPress: () => void };
 
 type LessonRunViewProps = {
   session: Session;
   finish: (right: number, size: number) => FinishView;
-  // The first exercise shown; not 0 only through the development link, and such a run cannot
-  // finish the lesson, because finishSession counts only a lesson answered from its start
   start?: number;
   pick?: number | null;
   autoCheck?: boolean;
-  // Development only: see use-dev-autoplay.ts
   autoplay?: string | null;
 };
 
-// One session from its first exercise to its finish: a lesson (PLAN.md phase 9), a boss or a
-// review (phase 10). The host character of D9 thinks, cheers and sulks beside each exercise.
 export function LessonRunView({ session, finish, start = 0, pick = null, autoCheck = false, autoplay = null }: LessonRunViewProps) {
   const router = useRouter();
   const { state } = usePlayer();
   const { run, exercise, size, feedbackWords, choose, check, moveOn } = useLessonRun(session, start, pick);
   useAutoCheck(autoCheck, check);
   useDevAutoplay(autoplay, run, exercise, { choose, check, moveOn });
-  // BD-12: the screen reads the clock once per render and passes it to the rules
   const now = new Date();
   const ended = run.phase === "finished" || run.phase === "out-of-lives";
-  // The feedback sheet is drawn in the frame since board item 29, so Android's back button over it
-  // reaches this handler and asks to leave, as the native sheet's close did (session-steps.ts)
   const leave = () => (ended || run.answered === 0 ? router.back() : confirmLeave(session.kind, () => router.back()));
   useHardwareBack(leave);
   const done = run.phase === "finished" ? finishView(run, size, finish, () => router.back()) : null;
-  // GF-3 and GF-5: every button of the loop gives the press touch and the press sound as the
-  // finger goes down
   const buzz = useHaptics();
   const play = useSound();
   const pressHaptic = () => buzz(DIALS.pressHaptic);
   const pressSound = () => play(DIALS.pressSound);
-  // Game feel phase 4: choosing an option ticks and plays its sound, through the two switches
   const chooseWithFeel = (choice: number) => {
     choose(choice);
     buzz(DIALS.selectHaptic);
@@ -117,9 +105,6 @@ export function LessonRunView({ session, finish, start = 0, pick = null, autoChe
   );
 }
 
-// D8: a lesson or a boss left before its end gives no XP and does not count, and lives already
-// lost stay lost, so leaving after an answer asks first. A review and a practice set (D21) cost no
-// lives. D20: a placement check left part way counts for nothing and can be started again.
 const LEAVE_COPY: Record<Session["kind"], { title: string; line: string }> = {
   lesson: { title: "Leave this lesson?", line: "It will not count, and hearts you lost stay lost." },
   boss: { title: "Leave the boss fight?", line: "It will not count, and hearts you lost stay lost." },
@@ -151,7 +136,6 @@ function finishView(
   return { body: <DevRunNote right={run.right} answered={run.answered} />, label: "Continue", onPress: back };
 }
 
-// Development link only: a run that started part way reaches the end without counting (D8)
 function DevRunNote({ right, answered }: { right: number; answered: number }) {
   const { colours } = useTheme();
   return (

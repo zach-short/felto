@@ -65,9 +65,6 @@ META = {
 }
 
 
-# ----------------------------------------------------------- HAND CLASSES
-
-
 def class_name(a, b):
     high, low = max(a // 4, b // 4), min(a // 4, b // 4)
     name = RANK_CHARS[high] + RANK_CHARS[low]
@@ -76,7 +73,6 @@ def class_name(a, b):
     return name + ("s" if a % 4 == b % 4 else "o")
 
 
-# A card is 4 x rank + suit, rank 0 for a deuce to 12 for an ace.
 PAIRS = np.array(list(itertools.combinations(range(52), 2)), dtype=np.int64)
 HAND_OF = np.array([HANDS.index(class_name(a, b)) for a, b in PAIRS.tolist()])
 PAIR_MASK = (np.int64(1) << PAIRS).sum(axis=1)
@@ -87,12 +83,8 @@ SUITED_RANKS = np.stack(
 PAIR_AT = np.full((52, 52), -1)
 PAIR_AT[PAIRS[:, 0], PAIRS[:, 1]] = np.arange(len(PAIRS))
 PAIR_AT[PAIRS[:, 1], PAIRS[:, 0]] = np.arange(len(PAIRS))
-# Two combinations that share card x are (x, y) and (x, z): every such pair is one cell here.
 TRIPLE_VALID = (PAIR_AT[:, :, None] >= 0) & (PAIR_AT[:, None, :] >= 0)
 TRIPLE_CLASS = (HAND_OF[PAIR_AT][:, :, None] * G + HAND_OF[PAIR_AT][:, None, :])[TRIPLE_VALID]
-
-
-# ------------------------------------------------------------- HAND VALUES
 
 
 def straight_top(ranks):
@@ -154,9 +146,6 @@ def values(boards, nf_key, nf_value, fl_value):
     return np.where(live, value, -1).astype(np.int32)
 
 
-# ------------------------------------------------------------- ENUMERATION
-
-
 def board_classes():
     """The least board of each class under the 24 suit permutations, and the class sizes."""
     cards = itertools.chain.from_iterable(itertools.combinations(range(52), 5))
@@ -196,8 +185,6 @@ def shared_card_totals(value, weights):
 def equity_counts(pair_totals, shared):
     """2 x wins + ties by class pair over every pair of combinations that share no card."""
     by_class = np.bincount(TRIPLE_CLASS, weights=shared[TRIPLE_VALID.ravel()], minlength=G * G)
-    # A combination meets itself once in pair_totals and once for each of its two cards in
-    # shared, so it is added back once. It is live on every board of the other 50 cards.
     own = np.bincount(HAND_OF, minlength=G) * math.comb(50, 5)
     return pair_totals - np.rint(by_class).astype(np.int64).reshape(G, G) + np.diag(own)
 
@@ -215,9 +202,6 @@ def checked(counts, deal):
     if not np.array_equal(counts + counts.T, 2 * deal * BOARDS_PER_PAIR):
         raise SystemExit("the win and tie counts do not cover every pair and board once")
     return counts / (2 * deal * BOARDS_PER_PAIR)
-
-
-# ------------------------------------------------------------------ OUTPUT
 
 
 def render(equity, deal):

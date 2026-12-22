@@ -19,8 +19,6 @@ function passed(state: PlayerState): PlayerState {
 }
 
 describe("bossAccess (D8)", () => {
-  // Until US-1 (2026-10-05) every id was one of the unit's fifty; a drill slot is now dealt
-  // fresh, so its id is a dealt id (boss-dealt.test.ts checks which slots)
   it("opens on boss-ready with ten different exercises, each of the unit or dealt, hosted by the shark", () => {
     const access = bossAccess(READY, UNIT, NOW, 7);
     if (access.kind !== "open") throw new Error(access.kind);

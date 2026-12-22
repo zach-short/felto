@@ -9,7 +9,6 @@ import { castPose, tableView } from "./table-view";
 
 const SEEDS = Array.from({ length: 40 }, (_, i) => i + 1);
 
-// Plays the player's turns with the first action that is not a fold, or folds, to the end
 function playOut(hand: Hand, fold: boolean): Hand {
   let current = hand;
   for (let turn = nextTurn(current); turn !== null; turn = nextTurn(current)) {

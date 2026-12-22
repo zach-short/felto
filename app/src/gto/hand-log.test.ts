@@ -13,12 +13,8 @@ import { handResult, type HandResult } from "./result";
 import { STACK, TABLE_SEATS, toChips } from "./table";
 import { nextTurn } from "./turn";
 
-// The done-when of PLAN.md phase 5: 1,000 seeded hands, the player in every seat and choosing at
-// random, with no illegal action and every chip kept. Zach's answer (c) of board item 40
-// (2026-10-15): the log is played here from its seeds, not kept as a fixture.
 const SEEDS = Array.from({ length: 1000 }, (_, i) => i + 1);
 
-// KEY-SPEC.md 2.3 written out (rule Q3), in big blinds; sb_defender and bb_defender share sizes.
 const IP_DEFENDER = { open: 2.5, "3bet": 7.5, "4bet": 20, "5bet": 100 };
 const BLIND_DEFENDER = { open: 2.5, "3bet": 10, "4bet": 22, "5bet": 100 };
 const SB_VS_BB = { open: 3, "3bet": 9, "4bet": 23, "5bet": 100 };
@@ -30,7 +26,6 @@ interface Logged {
   readonly faults: string[];
 }
 
-// The table as this test sees it, rebuilt from the steps without the engine's own helpers.
 interface Seen {
   chips: Record<Seat, number>;
   out: Set<Seat>;
@@ -62,7 +57,6 @@ function raiseFault(table: Seen, step: Step): string | null {
   return step.total === size && step.total > table.top ? null : `a ${step.action} to ${step.total}, not ${size}`;
 }
 
-// The rules of KEY-SPEC.md 2.1 to 2.3 and 5 for one step, judged before it is taken.
 function stepFault(prior: readonly Step[], step: Step): string | null {
   const table = seen(prior);
   if (table.out.has(step.seat)) return `${step.seat} acts after folding`;
@@ -76,8 +70,6 @@ function stepFault(prior: readonly Step[], step: Step): string | null {
   return raiseFault(table, step);
 }
 
-// The heads-up rule (KEY-SPEC.md 2.2): only seats behind the defender leave with no decision, and a
-// pot keeps three or more players only when the player called or raised off the tree (BD-T21).
 function handFaults(hand: Hand, result: HandResult): string[] {
   const defender = seen(hand.steps).defender;
   const behind = defender ? TABLE_SEATS.slice(TABLE_SEATS.indexOf(defender) + 1) : [];
@@ -90,7 +82,6 @@ function handFaults(hand: Hand, result: HandResult): string[] {
   return faults;
 }
 
-// Every option of the turn is judged, not only the one taken, so an illegal offer cannot hide.
 function offerFaults(hand: Hand): string[] {
   const turn = nextTurn(hand);
   if (turn === null) return [];

@@ -7,8 +7,6 @@ export type RefillOutcome =
   | { ok: true; state: PlayerState }
   | { ok: false; reason: "lives-full" | "not-enough-gems" };
 
-// D8: one life back every 4 hours, up to the maximum. The clock runs only while lives are below
-// the maximum, so it restarts from the moment a full set is first spent.
 export function settleLives(state: PlayerState, now: Date): PlayerState {
   if (state.lives >= DIALS.maxLives) return state;
   const regained = Math.floor((now.getTime() - state.livesClock) / REGAIN_MS);
@@ -42,8 +40,6 @@ export function refillLives(state: PlayerState, now: Date): RefillOutcome {
   return { ok: true, state: { ...settled, lives: DIALS.maxLives, gems } };
 }
 
-// D8: at 0 lives, lessons and the boss close; the review, practice (D21) and the placement
-// check (D20) cost no lives and stay open.
 export function isOpenAtLives(kind: SessionKindForLives, state: PlayerState, now: Date): boolean {
   if (DIALS.devUnlimitedLives) return true;
   if (kind === "lesson" || kind === "boss") return livesAt(state, now) > 0;

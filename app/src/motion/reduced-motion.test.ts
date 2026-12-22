@@ -14,8 +14,6 @@ describe("motionAllowed", () => {
     expect(motionAllowed(kind, true)).toBe(false);
   });
 
-  // GF-8: no screen needs motion to be understood, but a press that does not move feels broken
-  // and a fade is the gentle change Reduce Motion asks for in place of a jump
   it("keeps the press and the fade under reduced motion", () => {
     expect(motionAllowed("press", true)).toBe(true);
     expect(motionAllowed("fade", true)).toBe(true);

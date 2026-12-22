@@ -9,7 +9,6 @@ import { cardsSeenFact, exerciseScene } from "./exercise-view-model";
 const WRITTEN: Exercise[] = UNITS.flatMap((unit) => unit.lessons.flatMap((lesson) => [...lesson.exercises]));
 const DEALT: Exercise[] = Array.from({ length: 2000 }, (_, seed) => dealExercise("odds", seed));
 
-// The last fact of an equity or call exercise is the cards it lets the player see
 function seenTile(ex: Exercise) {
   const scene = exerciseScene(ex);
   return scene.kind === "facts" ? scene.facts[scene.facts.length - 1] : null;

@@ -6,15 +6,11 @@ import { withItem } from "@/game/player-state";
 
 export type ChestState = "closed" | "ready" | "opened";
 
-// D8 and D6, amended by GF-13: a boss passed by playing it readies a chest, once per unit, and the
-// chest pays the gems of its tier. A unit the placement check skipped (D20) gives no chest until
-// its boss is played and passed.
 export function chestState(state: PlayerState, unitId: string): ChestState {
   if (state.openedChests.includes(unitId)) return "opened";
   return state.passedBosses.includes(unitId) ? "ready" : "closed";
 }
 
-// GF-13: the tier of a unit's chest under the odds dial, the same on every call for this player
 export function chestTierOf(state: PlayerState, unitId: string): ChestTier {
   return chestTier(state.chestSeed, unitId, DIALS.chestOdds);
 }

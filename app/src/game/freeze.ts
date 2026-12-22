@@ -6,8 +6,6 @@ export type FreezeOutcome =
   | { ok: true; state: PlayerState }
   | { ok: false; reason: "freezes-full" | "not-enough-gems" };
 
-// D19: a freeze costs 10 gems and a player holds at most 2. The streak is settled first, so a
-// freeze bought today can never cover a day that was already missed.
 export function buyFreeze(state: PlayerState, now: Date): FreezeOutcome {
   const settled = settleStreak(state, now);
   if (settled.freezes >= DIALS.freezeMaxHeld) return { ok: false, reason: "freezes-full" };

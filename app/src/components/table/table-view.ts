@@ -8,29 +8,23 @@ import { nextTurn, type Turn } from "@/gto/turn";
 
 import { occupantAt, PLACES, seatAt, type Occupant, type Place } from "./seat-places";
 
-// What one place at the table shows. Every number is in chips; the table formats them (amounts.ts).
 export interface SeatView {
   readonly place: Place;
   readonly seat: Seat;
   readonly occupant: Occupant | null;
   readonly stack: number;
-  // The chips in front of the seat while the hand runs; 0 once it is over, when they are the pot
   readonly bet: number;
   readonly folded: boolean;
   readonly toAct: boolean;
   readonly button: boolean;
-  // The player's cards always; a bot's only at a showdown it is in (BD-T5)
   readonly cards: readonly Card[] | null;
-  // What the seat took from the pot less what it put in, once the hand is over
   readonly net: number | null;
 }
 
 export interface TableView {
   readonly seats: readonly SeatView[];
   readonly pot: number;
-  // BD-T5: the board only when two or more players are left at the end of the hand
   readonly board: readonly Card[];
-  // The player's decision, or null while no decision is theirs
   readonly turn: Turn | null;
   readonly result: HandResult | null;
 }
@@ -57,9 +51,6 @@ function seatView(hand: Hand, place: Place, turn: Turn | null, result: HandResul
   };
 }
 
-// The cast react to the player's result (PLAN.md phase 7, BD-T31): asleep once folded, glad while
-// the hand runs, and at the end cheering a player who won, sad for one who lost, smug when the
-// player folded and lost nothing.
 export function castPose(folded: boolean, playerNet: number | null): Pose {
   if (playerNet !== null) return playerNet > 0 ? "cheer" : playerNet < 0 ? "sad" : "smug";
   return folded ? "sleep" : "happy";

@@ -8,10 +8,6 @@ import { useReducedMotion } from "@/motion/use-reduced-motion";
 // BD-G10: motionAllowed has already asked the phone, so Reanimated is told never to skip
 const NEVER = ReduceMotion.Never;
 
-// GF-10: a popover or a dialog springs up from a smaller size and fades in, each time `shown` turns
-// true; the caller sets the point it grows from (a popover's arrow) with transformOrigin. Reduced
-// motion skips the spring, because the dial lists "pop", and keeps the fade (GF-8). It vanishes at
-// once when `shown` turns false, as a native dialog does.
 export function usePop(shown: boolean) {
   const reduced = useReducedMotion();
   const springs = motionAllowed("pop", reduced);

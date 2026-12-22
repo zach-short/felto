@@ -20,8 +20,6 @@ describe("PATH_OUTLINE", () => {
   });
 });
 
-// PLAN.md phase 8, done-when: the unit1-mid fixture shows lessons 1 to 3 complete, lesson 4
-// current with its arc at three fifths, lesson 5 and the boss locked, and the bar 4, XP, 2, 20.
 describe("pathUnits on unit1-mid", () => {
   it("draws unit 1 as the phase's done-when says", () => {
     expect(statuses("unit1-mid", 0)).toEqual([

@@ -11,7 +11,6 @@ import { reviewHand } from "./review";
 import { bySeat } from "./table";
 import { nextTurn } from "./turn";
 
-// The player holds aces at every seat it is dealt; the board helps no one, so aces win any showdown.
 const HOLES: Record<Seat, string> = { UTG: "2c 3d", HJ: "4h 5c", CO: "8c 8d", BTN: "9c 9d", SB: "2s 7d", BB: "6s 7h" };
 const ACES = "Ah Ad";
 const BOARD = "Kh Js 4d 3c Ts";
@@ -24,7 +23,6 @@ function dealOf(playerSeat: Seat): Deal {
   return { seed: 0, playerSeat, holes: bySeat(hole), board: parseCards(BOARD.split(" ")), botSeed: 0 };
 }
 
-// Every seat's action forced, bots' and the player's alike; the seats the heads-up rule removes fold between.
 function play(deal: Deal, actions: readonly GtoAction[]): Hand {
   let hand = startHand(deal);
   const ruleFolds = () => {
@@ -67,9 +65,6 @@ describe("the review of a hand", () => {
   });
 
   it("marks a pot the player joins off the tree not scored, and its decision not graded", () => {
-    // UTG opens and HJ calls; CO is removed, the player on the button calls off the tree and the
-    // blinds are removed. The opener and the defender already match the call, so BD-T21 asks
-    // neither of them, and three players run the board out.
     const review = reviewHand(play(dealOf("BTN"), ["open", "call", "call"]));
     expect(review?.scored).toBe(false);
     expect(review?.decisions).toEqual([{ seat: "BTN", node: null, grade: { kind: "off-tree", chosen: "call" } }]);

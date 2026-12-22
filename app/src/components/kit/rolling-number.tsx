@@ -13,18 +13,11 @@ type Look = { game: { size: GameSize; tone: Tone } } | { plainSize: number };
 
 type RollingNumberProps = {
   value: number;
-  // Game text in a size and a tone, or plain text at a size from TYPE (TYPE.stat when not given)
   look?: Look;
 };
 
-// A digit's box, and how far it laps over its neighbours: in game text a column overlaps the next by
-// one outline, so the digits sit as close as the letters of GameText and no outline covers a face
 type Cell = { width: number; height: number; overlap: number };
 
-// GF-15: an odometer. Each digit rolls to its new value, up through 9 to 0 when the number grows and
-// down when it shrinks, over the dial's time (roll-steps.ts). Every digit is drawn in the display
-// face, whose digits are all one width, so the number never shifts sideways as it rolls. A screen
-// reader hears the new value, once, and never the digits on their way.
 export function RollingNumber({ value, look = { plainSize: TYPE.stat } }: RollingNumberProps) {
   const roll = useRollFrom(value);
   const columns = rollColumns(roll.from, roll.to);

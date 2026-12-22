@@ -15,8 +15,6 @@ function counts(values: readonly (string | number)[]): number[] {
   return [...tally.values()];
 }
 
-// The target's own shape in the cards, checked without the evaluator: five of a suit, five
-// ranks in a row (the ace also low), or three of a rank.
 function holdsShape(codes: readonly string[], target: string): boolean {
   const cards = codes.map(parse);
   if (target === "flush") return Math.max(...counts(cards.map((c) => c.suit))) >= 5;

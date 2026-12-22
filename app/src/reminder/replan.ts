@@ -4,7 +4,6 @@ import { finishedToday } from "@/game/streak";
 import type { PlannedReminder } from "@/reminder/plan";
 import { planReminders } from "@/reminder/plan";
 
-// The phone's side of a replan, passed in so the order and the clock are tested in node
 export type ReminderDevice = {
   permission: () => Promise<"granted" | "denied" | "undetermined">;
   ask: () => Promise<unknown>;
@@ -32,16 +31,12 @@ export async function replan(state: PlayerState, clock: () => Date, device: Remi
   return scheduled;
 }
 
-// D11: the permission is asked at the first finish of a local day seen while the app runs. The
-// day is the current one at each check, so a finish just after midnight counts for the new day
-// (audit of item 15, B1). seenDay is the last day already counted, or null.
 export function noticeFinish(seenDay: string | null, state: PlayerState, now: Date) {
   const today = dayKey(now);
   const done = finishedToday(state, now);
   return { ask: done && seenDay !== today, seenDay: done ? today : seenDay };
 }
 
-// At mount a day already played is counted as seen, so opening the app never asks (D11)
 export function seenAtMount(state: PlayerState, now: Date): string | null {
   return finishedToday(state, now) ? dayKey(now) : null;
 }

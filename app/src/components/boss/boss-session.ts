@@ -14,11 +14,6 @@ export type SessionAccess =
   | { kind: "locked" }
   | { kind: "no-lives" };
 
-// D8: the boss opens when the unit's five lessons are finished and closes at 0 lives. A passed
-// boss stays open to play again, as a finished lesson does; its chest is still given only once.
-// D9: the shark hosts it. The ten exercises are drawn with the seed (game/boss.ts). US-1: each
-// drawn exercise of a kind a program can deal is then dealt fresh from the same seed, so a boss
-// shows no hand already seen in a lesson; its concept exercises stay as written.
 export function bossAccess(state: PlayerState, unitId: string, now: Date, seed: number): SessionAccess {
   const pool = unitExercises(unitId);
   if (!pool) return { kind: "missing" };

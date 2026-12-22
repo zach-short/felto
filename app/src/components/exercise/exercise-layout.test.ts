@@ -14,12 +14,10 @@ import {
   type Size,
 } from "./exercise-layout";
 
-// The column of useColumnWidth (theme/use-column-width.ts:7-9), a hook, so it cannot run here
 function column(window: Size): number {
   return Math.min(window.width - SPACE.md * 2, DIALS.columnMaxWidth);
 }
 
-// Window sizes in points. The safe insets below are each device's, as near as a fixture needs.
 const SE_UPRIGHT = { width: 375, height: 667 };
 const SE_ON_SIDE = { width: 667, height: 375 };
 const PRO_UPRIGHT = { width: 402, height: 874 };
@@ -30,7 +28,6 @@ const IPAD_UPRIGHT = { width: 820, height: 1180 };
 const IPAD_ON_SIDE = { width: 1180, height: 820 };
 const ANDROID_TABLET_ON_SIDE = { width: 1280, height: 800 };
 
-// One answer row with a one-line label, as choice-list.tsx draws it, and a list of them
 function rowsHeight(rows: number, density: Density): number {
   const row = DENSITY[density].rowPadding * 2 + LINE_HEIGHT.body + CHOICE_BORDER * 2 + DIALS.choiceEdge;
   return rows * row + (rows - 1) * SPACE.sm;

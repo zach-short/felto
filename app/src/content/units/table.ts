@@ -1,13 +1,6 @@
 import { CAST } from "@/content/cast";
 import type { Unit } from "@/content/schema";
 
-// Unit 2 of `DESIGN.md` D7: the blinds, the six seats of a 6-max table, the four betting rounds,
-// and the actions fold, check, call, bet and raise, for no-limit hold'em. Copy is in the warm
-// register of D10. Every exercise here is `concept`, so its key is checked by review only
-// (rule Q3). Rules that differ by game or room (a dead button, a straddle, who shows first at
-// showdown, a ban on check-raising) are left out (`PLAN.md` phase 6, watch-for). The raise sizes
-// in `table-5` follow the no-limit rule that a raise is at least the size of the last bet or
-// raise in the same round.
 export const unitTable = {
   id: "table",
   title: "The table",

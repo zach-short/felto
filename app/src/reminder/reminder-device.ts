@@ -5,9 +5,6 @@ import type { PlannedReminder } from "@/reminder/plan";
 import { REMINDER_ID_PREFIX } from "@/reminder/plan";
 import type { ReminderDevice } from "@/reminder/replan";
 
-// The one file that imports expo-notifications. D11: local notifications only, never a server, so
-// no push token is ever asked for.
-
 export type PermissionState = "granted" | "denied" | "undetermined";
 
 // Android 13 and later shows its permission prompt only once a channel exists, and every reminder
@@ -28,8 +25,6 @@ export async function readPermission(): Promise<PermissionState> {
   return canAskAgain ? "undetermined" : "denied";
 }
 
-// D11: asked only after a finished lesson or when the player turns the reminder on, never at
-// launch. A player who already answered is not asked again; the phone would not show it anyway.
 export async function askPermission(): Promise<PermissionState> {
   const current = await readPermission();
   if (current !== "undetermined") return current;
@@ -38,7 +33,6 @@ export async function askPermission(): Promise<PermissionState> {
   return granted ? "granted" : "denied";
 }
 
-// BD-18: this app's reminders only, by their id prefix; the plan and the clock are in replan.ts
 export async function cancelOwnReminders(): Promise<void> {
   const scheduled = await Notifications.getAllScheduledNotificationsAsync();
   const own = scheduled.filter((request) => request.identifier.startsWith(REMINDER_ID_PREFIX));
@@ -54,7 +48,6 @@ export async function scheduleOne({ id, date, title, body }: PlannedReminder): P
   });
 }
 
-// The phone's side of a replan (reminder/replan.ts)
 export const PHONE: ReminderDevice = {
   permission: readPermission,
   ask: askPermission,
@@ -62,7 +55,6 @@ export const PHONE: ReminderDevice = {
   schedule: scheduleOne,
 };
 
-// For the development list of scheduled reminders (PLAN.md phase 11, done-when)
 export type ScheduledReminder = { id: string; body: string; trigger: string };
 
 export async function listOwnReminders(): Promise<ScheduledReminder[]> {
@@ -72,7 +64,6 @@ export async function listOwnReminders(): Promise<ScheduledReminder[]> {
     .map((request) => ({
       id: request.identifier,
       body: request.content.body ?? "",
-      // The phone's own record of when it fires, shown as it reports it
       trigger: JSON.stringify(request.trigger),
     }))
     .sort((a, b) => a.id.localeCompare(b.id));

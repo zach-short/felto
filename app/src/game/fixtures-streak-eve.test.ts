@@ -5,7 +5,6 @@ import { stateMoments } from "@/game/celebration-moments";
 import { fixtureState } from "@/game/fixtures";
 import { finishSession } from "@/game/session";
 
-// The test script sets TZ=America/New_York (BD-12), so this is a New York time.
 const NOW = new Date(2026, 9, 15, 12);
 
 describe("the streak-eve fixture (board item 62)", () => {

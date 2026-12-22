@@ -18,8 +18,6 @@ function memoryStore(initial: Record<string, string> = {}) {
 
 const now = new Date(2026, 9, 16, 12);
 
-// A player exactly as version 5 stored it (the chest seed, board item 50), part way through the
-// path. The two fields no version knows stand for whatever a later or an odd build may have written.
 const VERSION_5_PLAYER = {
   lives: 2,
   livesClock: 1_790_000_000_000,
@@ -109,7 +107,6 @@ describe("the version 6 migration (GTO trainer phase 9, rule Q2, board item 44)"
     expect(freshState(now).gto).toEqual(NO_HANDS);
   });
 
-  // BD-T37: a reset starts the path again, and the trainer is not the path
   it("keeps the trainer's count and sessions through a reset of progress", () => {
     const gto = { day: "2026-10-16", handsToday: 7, sessions: [SESSION] };
     const reset = resetProgress({ ...freshState(now), xp: 900, gto }, new Date(2026, 9, 16, 18));

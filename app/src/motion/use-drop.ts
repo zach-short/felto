@@ -6,9 +6,6 @@ import { motionAllowed } from "@/motion/reduced-motion";
 import { sequenceOf } from "@/motion/sequence";
 import { useReducedMotion } from "@/motion/use-reduced-motion";
 
-// A counter that falls a little and shrinks each time its value goes down: the heart in the lesson
-// header when a heart is lost (PLAN.md phase 4). A rise, such as a heart won back over time, does
-// not move it. It is a bounce of a kind, so reduced motion skips it and the number alone changes.
 export function useDrop(value: number | null) {
   const allowed = motionAllowed("bounce", useReducedMotion());
   const previous = useRef(value);

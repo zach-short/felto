@@ -16,8 +16,6 @@ import sys
 # in app/src/cards/hand-class.ts and the two sides agree on row order without a shared file.
 RANKS = "AKQJT98765432"
 SCHEMA = "felto-gto-key/1"
-# Three frequencies written to four decimals can miss 1 by 0.00015; 0.001 leaves room for that
-# and nothing else.
 SUM_TOLERANCE = 0.001
 
 

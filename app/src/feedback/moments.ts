@@ -2,8 +2,6 @@ import type { Effect } from "@/art/sounds";
 import { safely } from "@/feedback/safely";
 import { shouldBuzz } from "@/feedback/should-buzz";
 
-// The parts of a feedback moment that touch the phone, passed in so this module stays free of
-// expo-audio and expo-haptics and runs in node (rule B2's reason, BD-4)
 export type MomentDevices<Touch> = {
   sound: boolean;
   haptics: boolean;
@@ -21,8 +19,6 @@ export function feedbackMoment<Touch>(effect: Effect, touch: Touch, devices: Mom
   };
 }
 
-// BD-24: the players are made before the first answer needs one, but only while Sound is on, so a
-// player who turned Sound off never loads audio at all
 export function prepareSound(sound: boolean, load: () => void): void {
   if (sound) safely(load);
 }

@@ -1,11 +1,7 @@
-// A card is a rank and a suit, written in two characters: `As` is the ace of spades, `Td` the
-// ten of diamonds. The ten is `T`, so every card code is exactly two characters long.
 export type Suit = "s" | "h" | "d" | "c";
 export type RankChar = "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "T" | "J" | "Q" | "K" | "A";
 export type CardCode = `${RankChar}${Suit}`;
 
-// The ace is 14 when it plays high. Only a straight reads it low (the wheel, A-2-3-4-5), and the
-// evaluator handles that case by itself, so no card ever carries a rank of 1.
 export type RankValue = 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
 
 export interface Card {

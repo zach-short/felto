@@ -9,9 +9,6 @@ import { costLine, labelWord, solverLine, youDid } from "./review-words";
 
 type DecisionRowProps = { decision: ReviewDecision };
 
-// One of the player's decisions in a hand's review: the seat and the action, its label (good,
-// mistake or none, BD-T25), what it cost against the solver's best, and the solver's mix. The
-// row is read as one element by a screen reader, in that order.
 export function DecisionRow({ decision }: DecisionRowProps) {
   const { colours } = useTheme();
   const { grade } = decision;

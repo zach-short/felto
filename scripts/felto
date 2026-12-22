@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
-# The felto command: one entry point for the scripts in this folder. `felto` alone opens a menu.
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 
-# name|script|args|description
 CMDS=(
   "sim|sim.sh||build the dev client and open it on the iOS simulator"
   "phone|phone.sh||release build on the connected iPhone"

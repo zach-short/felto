@@ -5,7 +5,6 @@ import { DIALS } from "@/config/dials";
 import { gtoKey } from "./key";
 import { BLINDS, bySeat, POSTFLOP_ORDER, STACK, TABLE_SEATS, toBigBlinds, toChips } from "./table";
 
-// KEY-SPEC.md 2.3 written out: every total a raise can reach, in big blinds.
 const SIZES = [2.5, 3, 7.5, 9, 10, 20, 22, 23, 100];
 
 describe("the table", () => {

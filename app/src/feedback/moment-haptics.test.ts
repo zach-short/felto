@@ -8,7 +8,6 @@ function devices(sound: boolean, haptics: boolean) {
   return { sound, haptics, play: vi.fn(), buzz: vi.fn(() => Promise.resolve()) };
 }
 
-// The six moments of use-answer-feedback.ts, each with the touch it gives
 const MOMENTS: [Effect, string][] = [
   ["answer_right", "success"],
   ["answer_wrong", "error"],

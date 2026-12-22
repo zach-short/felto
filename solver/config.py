@@ -66,8 +66,6 @@ GAME = {
     "hand_classes": 169,
 }
 
-# Legend: dial -> (starting value, floor, ceiling), from KEY-SPEC.md 3.2 and its section 9 table;
-# the five class-adjustment coefficients from KEY-SPEC.md 13.4 (signs from section 4, item 3).
 RANGES = {
     "c_srp": (0.7, 0.0, 1.0),
     "c_3bp": (0.4, 0.0, 0.6),
@@ -85,7 +83,6 @@ RANGES = {
     "a_high_card": (0, -0.6, 0.6),
 }
 
-# Where each dial sits inside GAME["leaf_model"], so a tuning run can set it by name.
 DIAL_PATH = {
     "c_srp": ("c_edge_in_position", "srp"),
     "c_3bp": ("c_edge_in_position", "3bp"),
@@ -103,9 +100,6 @@ DIAL_PATH = {
     "a_high_card": ("class_adjustment", "a_high_card"),
 }
 
-# The stop rule of phases 3a and 3b: the best-response gain of every seat, in big blinds per hand.
 GTO_EXPLOITABILITY_BB = 0.005
-# A node reached less often than this is one the grader treats as never reached (KEY-SPEC.md 7.1).
 REACH_FLOOR = 0.0001
-# The containment test of phase 4: a chart hand opens at least this often in the key.
 GTO_CHART_MIN_OPEN = 0.5

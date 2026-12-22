@@ -10,7 +10,6 @@ const boom = () => {
   throw new Error("record failed");
 };
 
-// Plays the reducer the hook would, so a test sees the state a later press would find
 function harness(start: RunState) {
   let run = start;
   const dispatch = (event: RunEvent) => {

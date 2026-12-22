@@ -9,10 +9,6 @@ import { usePlayer } from "@/storage/use-player";
 
 const clock = () => new Date();
 
-// BD-18 and D11: keeps the phone's scheduled reminders equal to the plan. A replan runs at start,
-// on return to the front, after a finish and on each settings change: the key below changes for
-// each. The replan itself reads the clock when it runs (reminder/replan.ts), so a key built at an
-// older render never schedules an old time (audit of item 15, B1).
 export function useReminderSync(): void {
   const { state } = usePlayer();
   const resumed = useResumeTime();
@@ -34,8 +30,6 @@ export function useReminderSync(): void {
   }, [key, resumed]);
 }
 
-// What the phone should hold, plus the day and whether it is played, so a finish just after
-// midnight also changes the key
 function planKey(state: Parameters<typeof planReminders>[0], now: Date): string {
   const plan = planReminders(state, now).map((reminder) => `${reminder.id}@${reminder.date.getTime()}:${reminder.body}`);
   return `${state.streak.lastDay}|${plan.join("|")}`;

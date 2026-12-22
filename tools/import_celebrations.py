@@ -27,13 +27,9 @@ import zlib
 
 SRC = os.path.join(os.path.dirname(__file__), "..", "assets", "higgsfield-celebrations")
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "celebrations", "art")
-# The hero fills about 70% of a 400 px animation, drawn at most a phone's column wide at 3x, so 512
-# px keeps it sharp without carrying the painting's full 1024 px into every file
 LONG_SIDE = 512
-# Above the faint noise a transparent background can carry, so the crop follows the painted shape
 ALPHA_FLOOR = 8
 MARGIN = 0.04
-# Sub (1) on every row: the cheapest filter to write in pure Python that still compresses flat fills
 FILTER = 1
 ZLIB_LEVEL = 9
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
@@ -61,7 +57,6 @@ ART = {
 }
 
 
-# -------------------------------------------------------------- DECODE
 def chunks(data):
     """The (type, body) pairs of a PNG, in file order, after its signature."""
     i = len(SIGNATURE)
@@ -83,8 +78,6 @@ def header(path, data):
     return w, h
 
 
-# The five row filters of the PNG specification (section 9.2), undone one row at a time; each
-# takes the filtered row and the row above it, already undone, and four bytes to a pixel
 def unsub(line, above):
     out = bytearray(line)
     for i in range(4, len(out)):
@@ -139,7 +132,6 @@ def decode(path):
     return w, h, rows
 
 
-# ---------------------------------------------------------------- CROP
 OPAQUE = bytes(1 if a > ALPHA_FLOOR else 0 for a in range(256))
 
 
@@ -163,7 +155,6 @@ def crop(w, h, rows):
     return right - left, bottom - top, [row[left * 4:right * 4] for row in rows[top:bottom]]
 
 
-# -------------------------------------------------------------- SHRINK
 def taps(n_in, n_out):
     """For each output pixel on one axis, the (source pixel, weight) pairs it averages, summing to 1."""
     step = n_in / n_out
@@ -176,7 +167,6 @@ def taps(n_in, n_out):
 
 
 def premultiplied(row):
-    # Rule G3 holds by staying in integers here: colour times alpha is exact
     alpha = row[3::4]
     return [[c * a for c, a in zip(row[k::4], alpha)] for k in range(3)] + [list(alpha)]
 
@@ -213,7 +203,6 @@ def shrink(w, h, rows):
     return out_w, out_h, out
 
 
-# -------------------------------------------------------------- ENCODE
 def chunk(kind, body):
     return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
 
@@ -227,7 +216,6 @@ def encode(w, h, rows):
     return SIGNATURE + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(raw), ZLIB_LEVEL)) + chunk(b"IEND", b"")
 
 
-# -------------------------------------------------------------- OUTPUT
 def write(name, png):
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, name + ".png"), "wb") as f:

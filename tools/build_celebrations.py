@@ -90,27 +90,18 @@ GENERATOR = "felto tools/build_celebrations.py"
 FPS = 60
 SIZE = 400
 CENTRE = (200, 200)
-# GF-22: a celebration plays once in under 2.5 s, then holds its last frame
 CEILING = 2.5
-# 2.4 s for every celebration: the slowest hero settles by frame 96, which leaves the particles
-# time to clear before the held pose
 END = 144
-# The hero's longer side on the canvas, so a 118% pop or a squash still fits inside it
 HERO_SHARE = 0.7
 
 RAY_COUNT = 12
-RAY_SPAN = 9  # degrees each wedge covers
-RAY_REACH = 290  # past the canvas corners, 283 from the centre
-# A pale tint at a low opacity blends to khaki on the app's dark page (#141824): the rays of board
-# item 61, 45% white at 35%, did. Board item 62 compared five pairs on both pages in lottie-web and
-# kept this one, which stays a light colour on the dark page and does not crowd the hero on the
-# light one (game-feel DESIGN.md, GF-27, the rays)
-RAY_WHITE = 0.25  # the share of white in a ray's tint
+RAY_SPAN = 9
+RAY_REACH = 290
+RAY_WHITE = 0.25
 RAY_OPACITY = 65
-RAY_GROW = 18  # 0.3 s
+RAY_GROW = 18
 RAY_TURN = 30
 
-# The ray colour of each celebration, from the named colours of tools/build_lottie.py (rule C1)
 RAYS = {
     "gold": CHIPS["gold"][0],
     "blue": CHIPS["blue"][0],
@@ -120,17 +111,13 @@ RAYS = {
     "orange": FLAME_FACE,
     "ice": GEM_FACE,
 }
-# The pink of the hearts burst: the shark's tongue (tools/build_mascots.py:250), and a darker
-# depth for it in the way CHIPS pairs a face with its depth (rule C3)
 HEART_PINK, HEART_PINK_DEPTH = "#F7799F", "#B8456A"
 DOT_COLOURS = [CHIPS[c][:2] for c in ("red", "blue", "green", "purple")]
 TWINKLE_TINTS = [CHIPS["gold"][:2], (CREAM, CHIPS["gold"][1]), (GEM_LIGHT, GEM_FACE)]
 ICE_TINTS = [(GEM_LIGHT, GEM_FACE), (CREAM, GEM_FACE)]
 PAPER_COLOURS = list(CHIPS)
-# Confetti cut as tools/build_lottie.py's confetti() cuts it
 PAPER = [rect(10, 20, 3), rect(14, 14, 3), rect(8, 16, 2)]
 
-# In image pixels, as a share of the hero's height: how far each motion carries it
 JUMP_LIFT = 0.16
 DROP_FROM = 1.6
 RISE_FROM = 1.4
@@ -138,7 +125,6 @@ SWING_FROM = 1.5
 BOB = 0.06
 
 
-# ------------------------------------------------------------- NUMBERS
 def toward(a, reach):
     return (CENTRE[0] + reach * math.cos(a), CENTRE[1] + reach * math.sin(a), 0)
 
@@ -155,7 +141,6 @@ def track(rows, shape):
     return keys(rows) if len(rows) > 1 else prop(rows[0][1])
 
 
-# ---------------------------------------------------------------- RAYS
 def rays(colour):
     half = math.radians(RAY_SPAN / 2)
     wedges = []
@@ -169,10 +154,6 @@ def rays(colour):
     return layer("rays", art, transform(CENTRE + (0,), s, r, RAY_OPACITY), 0, END)
 
 
-# -------------------------------------------------------------- MOTION
-# A motion is the hero's three tracks, each a list of (frame, value, ease) rows: "p" an offset
-# from its resting place in image pixels, "s" its (x, y) scale, "r" its rotation. Every track ends
-# on the held pose: offset 0, scale 100, rotation 0.
 def still_motion(**tracks):
     return {"p": [(0, (0, 0), "linear")], "s": [(0, (100, 100), "linear")], "r": [(0, 0, "linear")]} | tracks
 
@@ -263,7 +244,6 @@ def wobble(t0, angles, step):
     return rows + [(t0 + step * (len(angles) + 1), 0, "linear")]
 
 
-# ---------------------------------------------------------------- HERO
 def hero(w, h, motion, top=False):
     """The fit null and the painted hero; the null scales the hero so its own scale ends at 100."""
     fit = HERO_SHARE * SIZE / max(w, h) * 100
@@ -278,7 +258,6 @@ def hero(w, h, motion, top=False):
     return [null, image | timing]
 
 
-# ----------------------------------------------------------- PARTICLES
 def fly_out(name, art, a, seed, t0):
     """One piece of a burst: it pops in at the hero's edge, flies out, shrinks and fades."""
     reach, t1 = seed.between(140, 180), t0 + round(seed.between(30, 40))
@@ -389,7 +368,6 @@ def falling(dt, life, x0, y0, sway, hz, phase):
 
 
 def flipping(dt, flip_hz):
-    # Grows in over 0.1 s, then narrows to an edge and back as the piece flips
     grow = min(1, dt / 6)
     return (100 * grow * max(0.15, abs(math.cos(2 * math.pi * flip_hz * dt / FPS))), 100 * grow, 100)
 
@@ -413,8 +391,6 @@ def confetti(seed, t0, n):
     return [paper(seed, k, t0) for k in range(n)]
 
 
-# -------------------------------------------------------- CELEBRATIONS
-# Each returns its layers back to front; the seed is the celebration's own (rule G1)
 def lesson_complete(w, h):
     seed = Lcg(6101)
     return [rays("gold")] + hero(w, h, jump(h)) + confetti(seed, 0, 22) + burst_ring(seed, 52, star_and_dots(seed, 12))
@@ -545,7 +521,6 @@ CELEBRATIONS = {
 }
 
 
-# -------------------------------------------------------------- OUTPUT
 def art_size(name):
     """The painted hero's width and height, read from its PNG's IHDR chunk with no decode."""
     with open(os.path.join(ART, name + ".png"), "rb") as f:
@@ -569,8 +544,6 @@ def animation(name, w, h, back_to_front):
 
 
 def checked(name, anim):
-    # The gate runs this file, so a celebration at or over its ceiling stops the gate here instead
-    # of reaching the app, as tools/build_lottie.py does for an effect
     seconds = (anim["op"] - anim["ip"]) / anim["fr"]
     if seconds >= CEILING:
         raise SystemExit(f"{name} runs {seconds:.3f} s, not under its ceiling of {CEILING} s")
@@ -578,7 +551,6 @@ def checked(name, anim):
 
 
 def entry(path):
-    # A fixed date, system and mode for every entry, so the archive's bytes depend only on what it holds
     info = zipfile.ZipInfo(path, date_time=(1980, 1, 1, 0, 0, 0))
     info.compress_type = zipfile.ZIP_STORED
     info.create_system = 3

@@ -5,9 +5,6 @@ import { describe, expect, it } from "vitest";
 import colourSwap from "@/art/colour-swap.json";
 import { COLOURS } from "@/theme/tokens";
 
-// BD-25: the dark-mode swap depends on two hex values that the generators write. These
-// tests make that coupling loud: if either value leaves the generators or the art, the
-// gate fails here instead of the dark page quietly showing a pale shadow.
 const repoRoot = resolve(process.cwd(), "..");
 const readRepo = (path: string) => readFileSync(join(repoRoot, path), "utf8");
 

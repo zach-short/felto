@@ -9,8 +9,6 @@ import { act, advance, newHand } from "./play";
 import { handResult } from "./result";
 import { nextTurn } from "./turn";
 
-// Plays a hand out: the bots and the heads-up rule through `advance`, the player by `choose`, which
-// gets each of the player's turns in order. Returns the hand and the player's choices.
 function playOut(seed: number, choose: (turn: number, actions: GtoAction[]) => GtoAction): [Hand, GtoAction[]] {
   let hand = advance(startHand(dealHand(seed)));
   const chosen: GtoAction[] = [];

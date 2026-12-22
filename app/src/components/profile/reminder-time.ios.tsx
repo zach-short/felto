@@ -20,7 +20,6 @@ export function ReminderTimeRow({ time, label, disabled, onChange }: ReminderTim
   );
 }
 
-// iOS opens the picker in place, so there is no separate dialog
 export function ReminderTimeDialog(_props: ReminderTimeDialogProps) {
   return null;
 }

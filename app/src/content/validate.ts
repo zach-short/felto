@@ -15,10 +15,6 @@ import type {
   Unit,
 } from "./schema";
 
-// The structural checks of `PLAN.md` phase 5. Each returns a list of problems, each naming the
-// unit, lesson or exercise it is about; an empty list is a pass. Whether an answer key is right
-// is `computeKey`'s job, not this file's.
-
 function spotCards(ex: Exercise): readonly string[] {
   switch (ex.kind) {
     case "hand-name":
@@ -42,7 +38,6 @@ function cardProblems(ex: Exercise): string[] {
   }
 }
 
-// A showdown option is a set of players, so [0, 1] and [1, 0] are the same option.
 function optionKey(option: Exercise["options"][number]): string {
   return JSON.stringify(Array.isArray(option) ? [...option].sort((a, b) => a - b) : option);
 }
@@ -76,8 +71,6 @@ function showdownOptionProblems(ex: ShowdownExercise): string[] {
   return bad ? [`${ex.id}: an option names no player, a player twice, or a player not at the table`] : [];
 }
 
-// The rule of 2 and 4 and the exact chance must make the same call, or the exercise has two
-// defensible answers. The rule side is compared in integers, as `computeKey` does.
 function callProblems(ex: CallExercise): string[] {
   const estimate = ruleOfTwoAndFour(ex.outs, ex.cardsToCome);
   const byRule = estimate * (ex.pot + 2 * ex.bet) >= 100 * ex.bet;
@@ -85,8 +78,6 @@ function callProblems(ex: CallExercise): string[] {
   return byRule === byExact ? [] : [`${ex.id}: the rule of 2 and 4 and the exact chance disagree`];
 }
 
-// 100 * bet / (pot + 2 * bet) ends in exactly .5 when 200 * bet over the same is an odd whole
-// number; then the key depends on how the percent is rounded, so the exercise must not ask it.
 function halfPercent(pot: number, bet: number): boolean {
   const twice = 200 * bet;
   const share = pot + 2 * bet;
@@ -111,8 +102,6 @@ function oddsProblems(ex: OddsExercise): string[] {
   return ex.ask === "call" ? callProblems(ex) : equityProblems(ex);
 }
 
-// The key is the rule-of-2-and-4 value. An option equal to the exact chance, when that differs,
-// is a second defensible answer: a player who works it out exactly would pick it.
 function equityProblems(ex: EquityExercise): string[] {
   const exact = toPercent(exactEquity(ex.outs, ex.street, ex.cardsToCome));
   const byRule = ruleOfTwoAndFour(ex.outs, ex.cardsToCome);
@@ -121,9 +110,6 @@ function equityProblems(ex: EquityExercise): string[] {
     : [];
 }
 
-// Outs to a pair or two pair count every card that pairs the board too (Ah Kd on 7c 2s 9h has 15
-// outs to one pair, not the textbook 6), because `outsTo` counts the category, not whose cards
-// make it. Those targets are refused until the counter can tell the two apart.
 function outsTargetProblems(ex: OutsExercise): string[] {
   return ex.target === "one-pair" || ex.target === "two-pair"
     ? [`${ex.id}: outs to ${ex.target} would count cards that pair the board, which help every player`]
@@ -149,7 +135,6 @@ function kindProblems(ex: Exercise): string[] {
   }
 }
 
-// An outs spot must not already make its target (BD-26): the count would then be meaningless.
 function madeTargetProblem(ex: Exercise): string[] {
   if (ex.kind !== "outs" || ex.board.length < 3) return [];
   const known = parseCards([...ex.hole, ...ex.board]);

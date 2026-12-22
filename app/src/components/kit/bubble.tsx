@@ -7,18 +7,11 @@ import { KIT, LINE_HEIGHT, RADIUS, SPACE, TYPE } from "@/theme/tokens";
 import { useTheme } from "@/theme/use-theme";
 
 type BubbleProps = {
-  // The line, with each key word between asterisks: "Two cards of one rank make a *pair*."
   line: string;
-  // The side the tail points from, toward whoever speaks
   tail?: TailSide;
-  // True while the line types, false once it is whole (GF-11, GF-19)
   onTalking?: (talking: boolean) => void;
 };
 
-// GF-11: a mascot's speech bubble (photo IMG_2865): the surface with a border, a tail on any side,
-// and the key word in its own colour. The line types out at the dial's speed, and a tap shows the
-// rest at once. A screen reader hears the whole line at once, whatever has typed. A new line is a
-// new bubble: the body is keyed by the line, so it types again from the start.
 export function Bubble(props: BubbleProps) {
   return <BubbleBody key={props.line} {...props} />;
 }
@@ -37,7 +30,6 @@ function BubbleBody({ line, tail = "left", onTalking }: BubbleProps) {
           </Text>
         ))}
       </Text>
-      {/* Drawn last, so it covers the bubble's own border where the tail joins it */}
       <View style={[styles.tail, tailPlace(tail, KIT.tail, KIT.border), outline]} />
     </Pressable>
   );

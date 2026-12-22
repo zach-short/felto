@@ -13,17 +13,11 @@ type UnitHeaderProps = {
   unit: PathUnit;
 };
 
-// DESIGN.md 10.1: the unit's title and its chest, faded until the boss is passed. D20: a unit the
-// placement check skipped shows its boss complete, but its chest is won only by beating that boss
-// in play, so the chest stays faded and a line under the title says why (audit of item 12).
-// US-5: a unit with a story shows the button that opens it under the title, in the words column,
-// so the button wraps with the words and never pushes the chest off a small phone.
 export function UnitHeader({ unit }: UnitHeaderProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();
   const chestOpacity = unit.chest === "closed" ? OPACITY.faded : 1;
   const router = useRouter();
-  // Phase 10: a ready chest opens the chest modal, for a player who left the boss without it
   const ready = unit.chest === "ready";
   const openChest = () => router.push({ pathname: "/chest/[unit]", params: { unit: unit.id } });
   return (

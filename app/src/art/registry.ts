@@ -106,9 +106,6 @@ import SharkSmug from "@art/mascots/shark/shark_smug.svg";
 import SharkThink from "@art/mascots/shark/shark_think.svg";
 import type { ArtName } from "@/art/sizes";
 
-// The only file that imports the generated SVGs (rule U6). Every other file asks for a piece by
-// name through the art module: cards by rank and suit, nodes by state, the chips of the table
-// (board item 42), the UI icons, and the mascots by character and pose (PLAN.md phase 8, step 2).
 export const ART: Record<ArtName, typeof CardAClubs> = {
   card_10_clubs: Card10Clubs,
   card_10_diamonds: Card10Diamonds,

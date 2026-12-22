@@ -10,7 +10,6 @@ function concept(id: string): Exercise {
   return { ...base, id, kind: "concept", options: ["yes", "no"] };
 }
 
-// A unit that passes: the outline's ids and titles, and ten concept exercises in each lesson.
 function goodUnit(): Unit {
   const outline = OUTLINE[0];
   const lessons: Lesson[] = outline.lessons.map((lesson) => ({
@@ -98,7 +97,6 @@ describe("the structural validator", () => {
   });
 
   it.each(["one-pair", "two-pair"] as const)("refuses outs to %s, which count cards that pair the board", (target) => {
-    // Ah Kd on 7c 2s 9h has 15 outs to one pair by the counter, not the textbook 6.
     const ex: Exercise = {
       ...base, id: "x", kind: "outs", hole: ["Ah", "Kd"], board: ["7c", "2s", "9h"], target, options: [6, 15],
     };
@@ -127,7 +125,6 @@ describe("the structural validator", () => {
     const odds = { ...base, kind: "odds" as const };
     const half: Exercise = { ...odds, id: "x", ask: "pot-odds", pot: 6, bet: 1, options: [12, 13] };
     const turnTwo: Exercise = { ...odds, id: "y", ask: "equity", outs: 9, street: "turn", cardsToCome: 2, options: [18, 36] };
-    // 9 outs twice to come: the rule says 36%, the exact chance is 34.97%, and the price is 35.47%.
     const close: Exercise = {
       ...odds, id: "z", ask: "call", pot: 100, bet: 122, outs: 9, street: "flop", cardsToCome: 2, options: ["call", "fold"],
     };

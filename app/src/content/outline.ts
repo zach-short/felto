@@ -1,8 +1,5 @@
 import type { UnitId } from "./schema";
 
-// The four units of `DESIGN.md` D7, with their lesson titles in the warm register of D10, so the
-// path (`PLAN.md` phase 8) can draw every node before the exercises exist. A unit's lesson file
-// in `units/` uses these ids and titles; `validate.ts` checks that they match.
 export interface LessonOutline {
   readonly id: string;
   readonly title: string;

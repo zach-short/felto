@@ -9,13 +9,9 @@ import { useTheme } from "@/theme/use-theme";
 
 type ScreenProps = {
   children: ReactNode;
-  // Drawn in the column above the scrolling content, so it stays put while the content scrolls
-  // (the stat bar above the path, DESIGN.md 10.1)
   top?: ReactNode;
 };
 
-// BD-27 and D17: every screen draws in one centred column, so phones and tablets in any
-// orientation share one layout. The page colour follows the phone (D16).
 export function Screen({ children, top }: ScreenProps) {
   const { colours } = useTheme();
   const columnWidth = useColumnWidth();

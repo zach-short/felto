@@ -1,7 +1,5 @@
 import { hasDuplicate, type Card, type RankValue } from "./card";
 
-// The ten categories of `DESIGN.md` D7, lowest first, so a category's index is its strength.
-// A royal flush is the ace-high straight flush; it is named apart because unit 1 teaches it apart.
 export type HandCategory =
   | "high-card"
   | "one-pair"
@@ -21,11 +19,7 @@ export const CATEGORIES: readonly HandCategory[] = [
 
 export interface HandValue {
   readonly category: HandCategory;
-  // The ranks that break a tie inside the category, most important first: the group ranks for
-  // pairs, trips, quads and full houses (trips before the pair), all five for a flush or high
-  // card, and only the top card for a straight (5 for the wheel).
   readonly ranks: readonly RankValue[];
-  // One number that orders every hand: a higher score wins, an equal score splits.
   readonly score: number;
   readonly cards: readonly Card[];
 }
@@ -39,8 +33,6 @@ export function categoryRank(category: HandCategory): number {
   return CATEGORIES.indexOf(category);
 }
 
-// Base 15 holds every rank (2 to 14) in one digit, so the category digit outranks every
-// tie-break digit and two scores compare as the hands do.
 function scoreOf(category: HandCategory, ranks: readonly RankValue[]): number {
   let score = categoryRank(category);
   for (let i = 0; i < 5; i += 1) score = score * 15 + (ranks[i] ?? 0);
@@ -55,8 +47,6 @@ function rankGroups(cards: readonly Card[]): RankGroup[] {
     .sort((a, b) => b.count - a.count || b.rank - a.rank);
 }
 
-// The top card of a five-card straight, or 0. The ace plays low only in the wheel, A-2-3-4-5,
-// whose top card is the 5.
 function straightHigh(groups: readonly RankGroup[]): RankValue | 0 {
   if (groups.length !== 5) return 0;
   const top = groups[0].rank;
@@ -101,8 +91,6 @@ function fiveCardSubsets(cards: readonly Card[]): Card[][] {
   return subsets;
 }
 
-// The best five of five to seven cards. It tries every five-card subset (at most 21) and keeps
-// the highest score, so no shortcut can keep a pair over a better straight (`PLAN.md` phase 5).
 export function evaluate(cards: readonly Card[]): HandValue {
   if (cards.length < 5 || cards.length > 7) {
     throw new Error(`a hand is five to seven cards, not ${cards.length}`);
@@ -113,7 +101,6 @@ export function evaluate(cards: readonly Card[]): HandValue {
     .reduce((best, value) => (value.score > best.score ? value : best));
 }
 
-// Negative when a loses, 0 for a split, positive when a wins.
 export function compareHands(a: HandValue, b: HandValue): number {
   return Math.sign(a.score - b.score);
 }

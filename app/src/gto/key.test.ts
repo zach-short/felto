@@ -15,9 +15,6 @@ const KEY_TEXT = readFileSync(KEY_PATH, "utf8");
 const SRC = fileURLToPath(new URL("..", import.meta.url));
 const HANDS = allHandClasses();
 
-// KEY-SPEC.md 2.4 written out: the five open nodes of 7.2 by hand, and the fifteen pairs in the
-// spec's own order. key.ts builds the same tree from slices of the seat list; this file builds it
-// a second way, so the two agree only if both read the spec right (rule Q3).
 const OPEN_NODES: Record<string, string> = {
   root: "UTG",
   "UTG:fold": "HJ",
@@ -34,7 +31,6 @@ const PAIRS = [
 ] as const;
 const ACTING_ORDER = ["UTG", "HJ", "CO", "BTN", "SB", "BB"];
 
-// Walk the seats in acting order up to the defender: the opener opens, every other seat folds.
 function historyTo(opener: string, defender: string): string {
   const tokens: string[] = [];
   for (const seat of ACTING_ORDER) {
@@ -69,7 +65,6 @@ describe("the game tree", () => {
     expect(lines(treeNodes())).toEqual(specLines());
   });
 
-  // KEY-SPEC.md 7.2's own examples, copied from the spec as written.
   it.each([
     ["UTG:open", "HJ"],
     ["UTG:open/HJ:fold/CO:fold/BTN:fold/SB:fold/BB:3bet/UTG:4bet/BB:5bet", "UTG"],
@@ -89,26 +84,22 @@ describe("the bundled key", () => {
     expect([...key.nodes.values()].reduce((sum, node) => sum + node.strategy.length, 0)).toBe(10985);
   });
 
-  // The export is a copy, not a new format (BD-T8): a re-solve that is not re-exported fails here.
   it("is a byte copy of solver/data/key.json", () => {
     expect(Buffer.compare(readFileSync(KEY_PATH), readFileSync(SOLVED_PATH))).toBe(0);
   });
 
-  // KEY-SPEC.md 9: the table the app deals is the table the key was solved for.
   it("has the seats and the stack of the dials", () => {
     expect(gtoKey().seats).toHaveLength(DIALS.tableSeats);
     expect(gtoKey().stackBb).toBe(DIALS.stackBigBlinds);
   });
 });
 
-// The big blind facing a UTG open: three actions, so a row can be pushed off 1 in one cell.
 const NODE = "UTG:open/HJ:fold/CO:fold/BTN:fold/SB:fold";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-// A fresh copy of the real file with one fault in it, so each case below fails for its own reason.
 function brokenKey(change: (file: Record<string, unknown>, node: Record<string, unknown>) => void): unknown {
   const file: unknown = JSON.parse(KEY_TEXT);
   if (!isRecord(file) || !isRecord(file.nodes)) throw new Error("the real key lost its shape");
@@ -160,16 +151,6 @@ describe("a broken key", () => {
   });
 });
 
-// PLAN.md phase 4, step 3: every hand the unit 3 chart opens for a seat should open at least
-// gtoChartMinOpen at that seat's open node. On 2026-10-06 (board item 39) the provisional key of
-// BD-T20 opened 46 chart hands less often. Zach chose to pin them here and to change neither
-// the chart nor the solver, so a new miss or a cured one fails this test. Board item 60's
-// re-export (2026-11-05, RF-3, KEY-SPEC.md 8.5) cured eight of them (22, T9s and QTo at CO;
-// 98s and J9o at BTN; T7s, 97s and 87s at SB) and added four (KTs at UTG; A5s and QTs at HJ;
-// Q9s at CO), so the 42 hands below are the misses of that key. Most are suited connectors and
-// gappers, the hands KEY-SPEC.md 4, item 3, says the leaf model undervalues; the four new ones
-// are high-card suited hands. Each hand's frequency under the 2026-10-06 key is in HANDOFF.md,
-// step 54.
 const PINNED_UNDER: Record<OpenSeat, readonly HandClass[]> = {
   UTG: ["KTs", "QTs", "JTs", "T9s"],
   HJ: ["A5s", "K9s", "QTs", "Q9s", "J9s", "T9s", "98s"],
@@ -201,7 +182,6 @@ describe("the unit 3 chart against the key", () => {
 
 const KEY_IMPORT = /(from|import|require\()\s*["'][^"']*key\.json["']/;
 
-// BD-T8: one module reads the table, so a change of format or of source stays inside gto/key.ts.
 describe("the key boundary", () => {
   it("keeps every import of the key file inside gto/key.ts", () => {
     const sources = readdirSync(SRC, { recursive: true, encoding: "utf8" }).filter((file) => /\.tsx?$/.test(file));

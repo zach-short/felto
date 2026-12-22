@@ -13,7 +13,6 @@ const royal: HandNameExercise = {
   answer: 1,
 };
 const straightFlush: HandNameExercise = { ...royal, id: "t-sf", cards: ["9c", "8c", "7c", "6c", "5c"], answer: 0 };
-// Player 2 holds the ace and king of hearts to the board's queen, jack and ten of hearts
 const royalShowdown: ShowdownExercise = {
   ...base,
   id: "t-showdown",

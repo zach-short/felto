@@ -1,6 +1,5 @@
 import { FieldGroup, Text } from "@expo/ui";
 
-// Rule U4, the error state, as Learn's banner says it (components/recovered-banner.tsx)
 export function RecoveredSection() {
   return (
     <FieldGroup.Section>

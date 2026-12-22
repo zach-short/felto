@@ -12,26 +12,17 @@ import { KIT, RADIUS, SPACE, TONES, TYPE, type Tone } from "@/theme/tokens";
 import { useTheme } from "@/theme/use-theme";
 
 type PopoverProps = {
-  // The view it points at, in window coordinates (useAnchor measures it)
   target: Rect;
   tone: Tone;
   title: string;
   line: string;
-  // The label of its raised white button, as it is to be read: "START +20 XP"
   action: string;
   onAction: () => void;
   onClose: () => void;
 };
 
-// The arrow's point stops this short of the target, and the arrow keeps clear of the card's
-// rounded corners
 const RULES = { gap: arrowGap(KIT.arrow, SPACE.xs), margin: SPACE.md, arrowInset: RADIUS.md + KIT.arrow / 2 };
 
-// GF-10: a card that points at a view with an arrow and springs out of it (photo IMG_2864): a node's
-// lesson, with its title, a line and a raised white button. It sits below the view, or above when
-// there is more room there, and stays on the screen. The caller mounts it over the whole screen to
-// open it, and hides the screen beneath from a screen reader. A tap outside, Android's back button
-// and the screen reader's escape gesture each close it; the reader is moved to its title.
 export function Popover({ target, tone, title, line, action, onAction, onClose }: PopoverProps) {
   const { colours } = useTheme();
   const paint = TONES[tone];
@@ -65,14 +56,11 @@ function cardWidth(layer: Rect): number {
   return Math.min(KIT.popoverMaxWidth, layer.width - RULES.margin * 2);
 }
 
-// The target moved from the window into the layer, and the card placed against it
 function placeIn(layer: Rect, target: Rect, height: number): Placement {
   const inLayer = { ...target, x: target.x - layer.x, y: target.y - layer.y };
   return placeCard(inLayer, { width: cardWidth(layer), height }, layer, RULES);
 }
 
-// Until the card has been measured it is drawn unplaced and unseen (usePop holds it see-through).
-// Once placed it grows from its arrow's point.
 function cardBox(layer: Rect, place: Placement | null, height: number) {
   const width = cardWidth(layer);
   if (!place) return { width, left: 0, top: 0 };
@@ -82,8 +70,6 @@ function cardBox(layer: Rect, place: Placement | null, height: number) {
 
 const styles = StyleSheet.create({
   card: { position: "absolute" },
-  // Drawn behind the face: below the card the arrow carries the face's colour, above it the edge's,
-  // so either way it reads as part of the raised card
   arrow: { position: "absolute", width: KIT.arrow, height: KIT.arrow, transform: [{ rotate: "45deg" }] },
   face: { borderRadius: RADIUS.md, borderBottomWidth: KIT.cardEdge, padding: SPACE.md, gap: SPACE.sm },
   // Both lines are large text (TONES): cream on the blue, red and purple faces passes only as that

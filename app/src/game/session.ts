@@ -10,7 +10,6 @@ export type SessionKind = "lesson" | "boss" | "review" | "practice";
 
 export type Answer = { kind: SessionKind; exerciseId: string; right: boolean };
 
-// id is the lesson id for a lesson and the unit id for a boss or a review
 export type SessionResult = {
   kind: SessionKind;
   id: string;
@@ -19,11 +18,6 @@ export type SessionResult = {
   right: number;
 };
 
-// D8: a wrong answer costs a life at once in a lesson or a boss, and the life stays lost if the
-// lesson is left. A review costs none, and a right answer there clears the miss. Practice
-// exercises are dealt at random (D21), so they have no id to remember. US-2: nor has a dealt slot
-// in a lesson or a boss, so its miss spends the life but is not kept, as the review could not
-// find it in the unit's pool.
 export function recordAnswer(state: PlayerState, answer: Answer, now: Date): PlayerState {
   const { kind, exerciseId, right } = answer;
   if (kind === "review" && right) {
@@ -35,15 +29,12 @@ export function recordAnswer(state: PlayerState, answer: Answer, now: Date): Pla
   return { ...spent, missedExercises: withItem(state.missedExercises, exerciseId) };
 }
 
-// The sessions whose length the design fixes; a review is up to reviewMaxSize (D8)
 const FIXED_SIZE: Record<Exclude<SessionKind, "review">, number> = {
   lesson: DIALS.exercisesPerLesson,
   boss: DIALS.bossDraw,
   practice: DIALS.practiceSetSize,
 };
 
-// The size comes from the caller, so it is checked against the dials: a practice set of 3 is
-// not "a finished set of 10" (D21), and a short lesson is not a finished lesson (D8).
 export function isPlayedToEnd(result: SessionResult): boolean {
   const { kind, size, answered, right } = result;
   const sizeOk =
@@ -51,8 +42,6 @@ export function isPlayedToEnd(result: SessionResult): boolean {
   return sizeOk && answered === size && right >= 0 && right <= answered;
 }
 
-// D8 and D21: only a session played to its end counts. It gives XP for each right answer and
-// counts for the streak; a lesson is then finished and a boss with 8 right is passed.
 export function finishSession(state: PlayerState, result: SessionResult, now: Date): PlayerState {
   if (!isPlayedToEnd(result)) return state;
   const xpEach = result.kind === "practice" ? DIALS.practiceXpPerRight : DIALS.xpPerRightAnswer;

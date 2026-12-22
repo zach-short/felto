@@ -17,16 +17,11 @@ import { atLocalTime } from "@/reminder/plan";
 import { usePlayer } from "@/storage/use-player";
 import { useTheme } from "@/theme/use-theme";
 
-// PLAN.md phase 11 and DESIGN.md 10.3: the stats, the freeze shop (D19), the settings (D11, D15,
-// GF-3) and reset. Rule U4: no loading state, because the provider reads the player before the first
-// frame; the empty state is a new player, whose stats read zero and whose shop says how to earn
-// gems; the error state is a save that could not be read, shown as the first section.
 export function ProfileScreen() {
   const { status, state } = usePlayer();
   const { colours } = useTheme();
   const controls = useProfileControls();
   const dialog = useTimeDialog();
-  // BD-12: the screen is the edge that reads the clock, once per render
   const now = new Date();
   const { reminder } = state.settings;
   const reminderTime = atLocalTime(dayKey(now), reminder.hour, reminder.minute);
@@ -35,7 +30,6 @@ export function ProfileScreen() {
   );
   return (
     <ProfileFrame outside={outside}>
-      {/* D16: the form shows the app's page colour behind its sections, in light and dark */}
       <FieldGroup style={{ backgroundColor: colours.page }} modifiers={FORM_MODIFIERS}>
         {status === "recovered" ? <RecoveredSection /> : null}
         <ProfileStatsSection stats={profileStats(state, now)} />

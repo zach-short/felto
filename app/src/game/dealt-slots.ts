@@ -2,23 +2,18 @@ import { DIALS } from "@/config/dials";
 import type { Exercise, ExerciseKind } from "@/content/schema";
 import { seededRandom } from "@/game/seeded-random";
 
-// BD-S1: the dealers are passed in, one per kind, so this file deals nothing itself and a test
-// can hand it any table. A kind with no dealer (concept) is never replaced.
 export type Dealers = Readonly<Partial<Record<ExerciseKind, (seed: number) => Exercise>>>;
 
 // BD-S2: the prefix dealSet already writes (drills/deal.ts:34), so a dealt lesson or boss slot
 // and a practice exercise are told apart from an authored one in the same way
 const DEALT_PREFIX = "practice-";
 
-// US-2: no authored id starts with the prefix, so a dealt answer is never kept as a miss
 export function isDealtId(exerciseId: string): boolean {
   return exerciseId.startsWith(DEALT_PREFIX);
 }
 
 const DEALT_LESSONS: readonly string[] = DIALS.dealtLessons;
 
-// US-1 and US-3: only lessons that drill one skill are dealt, because a dealer's explanation is
-// generic and the other lessons teach their points in a set order
 export function isDealtLesson(lessonId: string): boolean {
   return DEALT_LESSONS.includes(lessonId);
 }

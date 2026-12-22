@@ -41,7 +41,6 @@ describe("the Profile view model (PLAN.md phase 11)", () => {
     expect(reminderLine(true, "granted", "7:00 PM", false)).toBe("Flop sends one nudge at 7:00 PM on a day you have not played yet.");
     expect(reminderLine(true, "denied", "7:00 PM", false)).toMatch(/^Notifications are off/);
     expect(reminderLine(true, "undetermined", "7:00 PM", false)).toMatch(/after your next lesson\.$/);
-    // The ask fires only at the first finish of a day, so a played day points at tomorrow
     expect(reminderLine(true, "undetermined", "7:00 PM", true)).toBe(
       "Flop will ask to send you notifications after your first lesson tomorrow.",
     );

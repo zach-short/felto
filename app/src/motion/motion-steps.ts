@@ -1,10 +1,7 @@
 import { DIALS } from "@/config/dials";
 
-// One leg of a sequence: move to a value over a number of milliseconds
 export type MotionStep = { to: number; ms: number };
 
-// The right-answer bounce of PLAN.md section 3: out to the dial's scale and back to rest. The two
-// legs share the dial's time, so the whole bounce takes exactly bounceMs whatever it is set to.
 export function bounceSteps(): [MotionStep, MotionStep] {
   const out = Math.round(DIALS.bounceMs / 2);
   return [

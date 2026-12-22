@@ -8,7 +8,6 @@ import { useTheme } from "@/theme/use-theme";
 
 type CastRowProps = { role: CastRole; name: string; job: string };
 
-// D18 and DESIGN.md 10.7: one of the cast, happy, beside its name and its job
 export function CastRow({ role, name, job }: CastRowProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();

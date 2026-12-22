@@ -11,9 +11,6 @@ import { useStoredPlayer } from "@/storage/use-stored-player";
 
 type Props = { children: ReactNode; store?: KeyValueStore };
 
-// D3 and rule B4: the one provider of player state. It goes at the root layout, above every
-// screen that reads the player. The cell holds the latest state for the actions; React state
-// follows it for rendering and saving.
 export function PlayerProvider({ children, store = kvStore }: Props) {
   const { loaded, state, setState } = useStoredPlayer(store);
   const [actions] = useState(() => {

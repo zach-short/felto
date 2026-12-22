@@ -1,6 +1,3 @@
-// The viewBox of every SVG the app draws, keyed by the file's own name, so a caller gives a width
-// and the height keeps the art's shape. The table is data, not generator output: sizes.test.ts
-// reads each file under assets/ and fails when a viewBox here no longer matches it.
 export const ART_BOXES = {
   card_10_clubs: { folder: "icons/cards", width: 162, height: 210 },
   card_10_diamonds: { folder: "icons/cards", width: 162, height: 210 },

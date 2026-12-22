@@ -10,13 +10,10 @@ import { useTheme } from "@/theme/use-theme";
 
 type LessonHeaderProps = {
   done: number;
-  // null hides the hearts: a practice set has nothing to do with them (D21)
   lives: number | null;
   onLeave: () => void;
 };
 
-// The top of the lesson: a way out, the progress bar and the hearts left (D8). Game feel phase 4:
-// the heart drops for a moment when a wrong answer spends one.
 export function LessonHeader({ done, lives, onLeave }: LessonHeaderProps) {
   const { colours } = useTheme();
   const drop = useDrop(lives);

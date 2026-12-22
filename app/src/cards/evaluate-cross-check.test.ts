@@ -4,10 +4,6 @@ import { SUITS, type Card } from "./card";
 import { fullDeck } from "./deck";
 import { CATEGORIES, compareHands, evaluate } from "./evaluate";
 
-// A second evaluator, written apart from `evaluate.ts` and by another method (hazard 4, rule Q3).
-// `evaluate` tries every five-card subset; this one reads the five to seven cards in one pass,
-// by suit counts and rank counts, the way a player does. It returns the category index of
-// `CATEGORIES` followed by the tie-break ranks. Where the two disagree, one of them is wrong.
 type Reference = number[];
 
 function straightTop(ranks: ReadonlySet<number>): number {
@@ -66,7 +62,6 @@ function asReference(cards: readonly Card[]): Reference {
   return [CATEGORIES.indexOf(value.category), ...value.ranks];
 }
 
-// mulberry32: a small seeded generator, so a failing deal can be replayed from its seed.
 function seeded(seed: number): () => number {
   let state = seed >>> 0;
   return () => {
@@ -87,12 +82,8 @@ function deal(pool: readonly Card[], n: number, random: () => number): Card[] {
   return cards.slice(0, n);
 }
 
-// The full five-card pass takes about 4.4 seconds alone (2026-10-05), near vitest's 5-second
-// default; a gate that runs other suites beside it must not fail it on time alone.
 const SLOW_TEST_MS = 60_000;
 
-// Pools that make the rare hands common: two suits give flushes and straight flushes, eight
-// ranks give full houses and quads, and A to 6 or 9 to A give wheels, straights and royals.
 const DECK = fullDeck();
 const POOLS: readonly (readonly Card[])[] = [
   DECK,

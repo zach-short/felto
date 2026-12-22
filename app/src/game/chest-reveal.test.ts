@@ -5,11 +5,9 @@ import { CHANCE_TAPS, revealPlan } from "@/game/chest-reveal";
 import type { ChestTier } from "@/game/chest-tier";
 import { CHEST_TIERS } from "@/game/chest-tier";
 
-// Players who start a millisecond apart, the closest two seeds can be (player-state.ts)
 const SEEDS = Array.from({ length: 9_000 }, (_, i) => (1_790_000_000_000 + i) >>> 0);
 const UNITS = ["hands", "table", "preflop", "odds"];
 
-// Every plan for 1,000 seeds, the four units and the four tiers, with what drew it
 const PLANS = SEEDS.slice(0, 1_000).flatMap((seed) =>
   UNITS.flatMap((unit) => CHEST_TIERS.map((tier) => ({ seed, unit, tier, plan: revealPlan(seed, unit, tier) }))),
 );
@@ -18,12 +16,10 @@ function upgradeTaps(plan: readonly RevealTap[]): number[] {
   return plan.flatMap((tap, index) => (tap.step === "upgrade" ? [index + 1] : []));
 }
 
-// The tier a chest wears after each tap, counted from the upgrades so far
 function shownByCount(plan: readonly RevealTap[]): ChestTier[] {
   return plan.map((_, index) => CHEST_TIERS[upgradeTaps(plan.slice(0, index + 1)).length]);
 }
 
-// Per cent of the plans in which each chance tap (1 to CHANCE_TAPS) upgrades the chest
 function upgradeShareByTap(tier: ChestTier): number[] {
   const counts = Array.from({ length: CHANCE_TAPS }, () => 0);
   for (const seed of SEEDS) for (const tap of upgradeTaps(revealPlan(seed, "hands", tier))) counts[tap - 1] += 1;

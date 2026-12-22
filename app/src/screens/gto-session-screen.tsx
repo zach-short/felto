@@ -16,14 +16,6 @@ import { GTO_SESSION, SPACE, TYPE } from "@/theme/tokens";
 import { useColumnWidth } from "@/theme/use-column-width";
 import { useTheme } from "@/theme/use-theme";
 
-// A session of the GTO trainer (PLAN.md phase 9, board item 44): gtoHandsPerSession hands at the
-// table, or fewer when the day's allowance runs out, and after each hand its review in a sheet
-// over the table (BD-T32), then the summary. The Practice tab's start button opens it with the
-// first seed, and has counted the first hand. Rule U4: no loading state (the player is read
-// before the first frame and each hand is computed from its seed); no empty state, since the start
-// button opens it only with a hand left; no error state of its own, since it writes the player
-// and reads only the day's count. The table fills the column, as on /dev/table, so the buttons sit
-// at its foot.
 export function GtoSessionScreen() {
   const { seed } = useLocalSearchParams<{ seed?: string }>();
   const firstSeed = seedFrom(seed);
@@ -70,8 +62,6 @@ function GtoSession({ firstSeed }: { firstSeed: number }) {
   );
 }
 
-// The start button passes a whole number from the clock (BD-T7); a link without one starts at 1,
-// as /dev/table does
 function seedFrom(param: string | undefined): number {
   const seed = Number(param);
   return Number.isInteger(seed) && seed >= 0 ? seed : 1;

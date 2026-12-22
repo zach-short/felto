@@ -11,7 +11,6 @@ import { nextTurn } from "@/gto/turn";
 
 const now = new Date(2026, 9, 16, 20);
 
-// A finished hand from its seed, with the player always taking the option the policy picks
 function played(seed: number, pick: (options: readonly Option[]) => Option): Hand {
   let hand = newHand(seed);
   for (let turn = nextTurn(hand); turn !== null; turn = nextTurn(hand)) hand = advance(act(hand, pick(turn.options).action));
@@ -21,7 +20,6 @@ function played(seed: number, pick: (options: readonly Option[]) => Option): Han
 const boldest = (options: readonly Option[]) => options[options.length - 1];
 const meekest = (options: readonly Option[]) => options[0];
 
-// The same numbers counted a second way, from the reviews, with a loop of the test's own (rule Q3)
 function countedAgain(hands: readonly Hand[]) {
   let decisions = 0;
   let mistakes = 0;

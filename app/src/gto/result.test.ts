@@ -11,15 +11,9 @@ import { handResult } from "./result";
 import { bySeat, toBigBlinds } from "./table";
 import { nextTurn } from "./turn";
 
-// Low cards no board below helps, and a board that is a straight to the ace, so every hand left in
-// plays the board and splits, unless a test hands a seat something better.
 const HOLES: Record<Seat, string> = { UTG: "2c 3d", HJ: "4h 5c", CO: "8c 8d", BTN: "9c 9d", SB: "2s 3s", BB: "6s 7h" };
 const STRAIGHT = "Ts Jh Qd Kc Ad";
 
-// KEY-SPEC.md 2.5 written out: by row, one opener and defender pair, the four pots after a call (of
-// the open, the 3-bet, the 4-bet, the 5-bet) and the four fold payoffs (the opener when all fold,
-// the defender when the opener folds to the 3-bet, the opener when the defender folds to the 4-bet,
-// the defender when the opener folds to the 5-bet), in big blinds.
 const ROWS: { pair: [Seat, Seat]; pots: number[]; wins: number[] }[] = [
   { pair: ["HJ", "CO"], pots: [6.5, 16.5, 41.5, 201.5], wins: [1.5, 4, 9, 21.5] },
   { pair: ["BTN", "SB"], pots: [6, 21, 45, 201], wins: [1.5, 3.5, 11, 23] },
@@ -36,7 +30,6 @@ function dealOf(playerSeat: Seat, holes: Partial<Record<Seat, string>> = {}, boa
   return { seed: 0, playerSeat, holes: bySeat(hole), board: parseCards(board.split(" ")), botSeed: 0 };
 }
 
-// Every seat's action forced; the seats the heads-up rule removes fold between.
 function play(deal: Deal, actions: readonly GtoAction[]): Hand {
   let hand = startHand(deal);
   for (const action of actions) {
@@ -47,13 +40,11 @@ function play(deal: Deal, actions: readonly GtoAction[]): Hand {
   return hand;
 }
 
-// The forced actions that bring the opener's open to the defender, every seat between folding.
 function toDefender([opener, defender]: [Seat, Seat]): GtoAction[] {
   const order: Seat[] = ["UTG", "HJ", "CO", "BTN", "SB", "BB"];
   return order.slice(0, order.indexOf(defender)).map((seat) => (seat === opener ? "open" : "fold"));
 }
 
-// Raises up to `level` (0 is the open alone), then the given last action.
 function line(pair: [Seat, Seat], level: number, last: GtoAction): GtoAction[] {
   return [...toDefender(pair), ...RAISES.slice(0, level), last];
 }

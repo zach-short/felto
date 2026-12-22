@@ -42,7 +42,6 @@ function many(rank: RankValue): string {
   return RANK_NAMES[rank][1];
 }
 
-// "two pair, kings and fives": the category, then the ranks that make it, in words.
 export function describeHand(value: HandValue): string {
   return `${categoryName(value.category).toLowerCase()}${detail(value.category, value.ranks)}`;
 }

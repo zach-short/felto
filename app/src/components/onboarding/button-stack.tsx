@@ -3,7 +3,6 @@ import { StyleSheet, View } from "react-native";
 
 import { SPACE } from "@/theme/tokens";
 
-// Two native buttons one above the other, for the question's two answers (D20)
 export function ButtonStack({ children }: { children: ReactNode }) {
   return <View style={styles.stack}>{children}</View>;
 }

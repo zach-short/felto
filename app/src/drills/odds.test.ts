@@ -13,8 +13,6 @@ const potOdds = dealt.filter((ex): ex is PotOddsExercise => ex.ask === "pot-odds
 const equity = dealt.filter((ex): ex is EquityExercise => ex.ask === "equity");
 const calls = dealt.filter((ex): ex is CallExercise => ex.ask === "call");
 
-// The arithmetic again, from the definitions in unit 4 and not from `cards/odds.ts`: the price is
-// the call over the final pot; the exact chance is one less the chance that every card misses.
 function price(pot: number, bet: number): number {
   return (100 * bet) / (pot + bet + bet);
 }

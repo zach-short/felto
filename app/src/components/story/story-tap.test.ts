@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { storyTapAction } from "@/components/story/story-tap";
 import { DIALS } from "@/config/dials";
 
-// docs/incomplete/unit-stories/PLAN.md phase 2, done-when: the 30/70 split is pinned at its edge
 describe("storyTapAction", () => {
   const zone = DIALS.storyBackZone;
 

@@ -11,8 +11,6 @@ type FreezeShopSectionProps = {
   onBuy: () => void;
 };
 
-// D19 and DESIGN.md 10.7: Profile sells the streak freeze, with its price, the number held and
-// the player's gems; the native Button is greyed out when a freeze cannot be bought
 export function FreezeShopSection({ shop, gems, onBuy }: FreezeShopSectionProps) {
   return (
     <FieldGroup.Section title="Streak freeze">

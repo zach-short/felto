@@ -10,17 +10,6 @@ import { placeKey } from "./options";
 import { firstAccepted, pickOne, pickSome, pickWeighted, randomFrom, shuffleWith, type Random } from "./random";
 import { aRank, capitalized, categoryPhrase, joinOr, rankPlural, suitPlural } from "./words";
 
-// A dealt `outs` exercise (`DESIGN.md` D21, BD-26). The counter (`cards/outs.ts`) counts every
-// unseen card that gives the target or better on the next card, so a spot is kept only when
-// that count has one reading:
-// - the target is a flush, a straight or three of a kind, never one pair or two pair (the
-//   validator refuses those: board pairings would count as outs);
-// - the board is not paired and holds at most two cards of a suit, so no out is a card that
-//   helps every player through the board alone;
-// - every out makes the target itself, not only a stronger hand of another kind (a straight
-//   draw that is also a flush draw would count the flush cards as outs "to a straight");
-// - on the turn, no out makes the target from the board and that card alone;
-// - the target is not made yet, and at least one out exists.
 export type OutsTarget = "flush" | "straight" | "three-of-a-kind";
 
 const TARGETS: readonly (readonly [OutsTarget, number])[] = [
@@ -49,8 +38,6 @@ function withExtra(random: Random, hole: Card[], board: Card[], boardSize: numbe
   return { hole: shuffleWith(random, hole), board: shuffleWith(random, [...board, ...extra]) };
 }
 
-// Both hole cards in the suit, so no flush out plays from the board alone (a three-flush
-// board is refused anyway by `cleanBoard`).
 function flushSpot(random: Random, boardSize: number): Spot | null {
   const suit = pickOne(random, SUITS);
   const [a, b, c, d] = pickSome(random, RANKS, 4).map((rank) => ({ rank, suit }));
@@ -59,15 +46,12 @@ function flushSpot(random: Random, boardSize: number): Spot | null {
   return { hole: [a, b], board: shuffleWith(random, [c, d, ...extra]) };
 }
 
-// Four of five ranks in a row, two of them in the hand: open-ended or a gutshot, as the counter
-// finds; the rest of the board may add more.
 function straightSpot(random: Random, boardSize: number): Spot | null {
   const four = pickSome(random, straightWindow(pickOne(random, RANKS.slice(3))), 4);
   const cards = inSuits(random, four);
   return withExtra(random, cards.slice(0, 2), cards.slice(2), boardSize);
 }
 
-// One pair, with a hole card in it: a pocket pair, or a hole card the board pairs.
 function tripsSpot(random: Random, boardSize: number): Spot | null {
   const [rank, other] = pickSome(random, RANKS, 2);
   const [s1, s2, s3] = pickSome(random, SUITS, 3);
@@ -95,7 +79,6 @@ function hasStraight(cards: readonly Card[]): boolean {
   return RANKS.slice(3).some((top) => straightWindow(top).every((rank) => ranks.has(rank)));
 }
 
-// Whether the cards hold the target's own shape, whatever else they make.
 export function holdsShape(cards: readonly Card[], target: OutsTarget): boolean {
   if (target === "flush") return Math.max(...countBy(cards.map((c) => c.suit)).values()) >= 5;
   if (target === "straight") return hasStraight(cards);
@@ -108,7 +91,6 @@ function cleanBoard(board: readonly Card[]): boolean {
   return Math.max(...ranks.values()) === 1 && Math.max(...suits.values()) <= 2;
 }
 
-// The outs of a spot that meets every condition above, or null.
 function cleanOuts(spot: Spot, target: OutsTarget): Card[] | null {
   const known = [...spot.hole, ...spot.board];
   if (!cleanBoard(spot.board) || makesTarget(known, target)) return null;
@@ -144,7 +126,6 @@ function tripsWords(outs: readonly Card[]): string {
   return `The ${outs.length} ${rankPlural(rank)} you cannot see each give you three of a kind: ${outs.length} outs.`;
 }
 
-// Three of a kind is explained by one rank only; a spot whose outs span two ranks is dealt again.
 function explanation(spot: Spot, target: OutsTarget, outs: readonly Card[]): string | null {
   if (target === "flush") return new Set(outs.map((c) => c.suit)).size === 1 ? flushWords(spot, outs) : null;
   if (target === "straight") return straightWords(outs);

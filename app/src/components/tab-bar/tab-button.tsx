@@ -20,11 +20,6 @@ type TabButtonProps = {
   onLongPress: () => void;
 };
 
-// GF-18: one tab. The selected tab is raised: a face ringed in the accent, on an edge of a darker
-// tone, as the primary button and the chosen answer row draw theirs (GF-2, BD-G27). A press
-// shrinks the tab and sinks its face by the edge's height, with the press touch and sound of
-// PrimaryButton, as the finger goes down. The resting tab keeps the same box in the bar's own
-// colour, so choosing a tab moves nothing beside it.
 export function TabButton({ item, index, count, selected, onPress, onLongPress }: TabButtonProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();
@@ -53,7 +48,6 @@ export function TabButton({ item, index, count, selected, onPress, onLongPress }
       accessibilityState={{ selected }}
     >
       <MotionView style={[styles.tab, buttonStyle]}>
-        {/* The face and its edge share this box, so the edge lines up under the face */}
         <View>
           {selected ? <View style={[styles.edge, { backgroundColor: colours.buttonEdge }]} /> : null}
           <MotionView style={[styles.face, face, faceStyle]}>
@@ -72,9 +66,7 @@ export function TabButton({ item, index, count, selected, onPress, onLongPress }
 
 const styles = StyleSheet.create({
   slot: { flex: 1 },
-  // The edge's own height is kept free under every tab, so the bar does not grow when one is raised
   tab: { paddingBottom: DIALS.buttonEdge, paddingHorizontal: SPACE.md },
-  // The edge is a second face drawn lower by the dial, so only its bottom strip shows
   edge: {
     position: "absolute",
     left: 0,

@@ -11,7 +11,6 @@ const SEEDS = 10_000;
 const dealt = Array.from({ length: SEEDS }, (_, seed) => dealPreflop(seed));
 const RANKS = "23456789TJQKA";
 
-// The 169-hand name written again from the two codes, without `cards/hand-class.ts`.
 function className([a, b]: readonly [string, string]): string {
   const [x, y] = [parse(a), parse(b)];
   const [high, low] = x.rank >= y.rank ? [x, y] : [y, x];

@@ -10,9 +10,6 @@ type StoryHeaderProps = {
   onClose: () => void;
 };
 
-// US-6: a way out and one progress mark per slide, laid out as the lesson header is (the cross,
-// then the bar). The marks take no touch, so a tap on them reaches the tap layer below, and a
-// screen reader hears the position on the slide itself.
 export function StoryHeader({ index, count, onClose }: StoryHeaderProps) {
   const { colours } = useTheme();
   return (

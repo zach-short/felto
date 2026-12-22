@@ -16,8 +16,6 @@ function memoryStore(initial: Record<string, string> = {}) {
 
 const now = new Date(2026, 9, 5, 12);
 
-// A player exactly as version 2 stored it (board item 15): settings held Sound and the reminder.
-// The two fields no version knows stand for whatever a later or an odd build may have written.
 const VERSION_2_PLAYER = {
   lives: 2,
   livesClock: 1_790_000_000_000,
@@ -49,9 +47,6 @@ describe("the version 3 migration (GF-3, rule Q2, board item 27)", () => {
 
   it("loads a stored version 2 player with every field kept, extra ones too, and Haptics on", () => {
     const { result } = loadVersion2(VERSION_2_PLAYER);
-    // Since version 5 the save also takes the version 4 step: the chest seed is its lives clock
-    // modulo 2^32 (chest-seed-migration.test.ts), and since version 6 the version 5 step, which adds
-    // the GTO trainer's empty record (gto-migration.test.ts)
     expect(result).toEqual({
       status: "loaded",
       state: {

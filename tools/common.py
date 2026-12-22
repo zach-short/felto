@@ -7,7 +7,7 @@ import os
 
 SHADOW = "#C9CDE2"
 CREAM = "#FBF4EA"
-INKL = "#1B1B24"  # feature lines (pupils, mouths); never used as an outline
+INKL = "#1B1B24"
 
 
 def svg(w, h, body, x0=0, y0=0):
@@ -42,7 +42,6 @@ def ext(sil, color, dx, dy, steps=8):
 
 
 def gloss(x, y, rx, ry, rot, op=0.6, ident=True):
-    # The icons name the highlight for the rig; the mascot parts carry their own ids.
     tag = 'id="gloss" ' if ident else ""
     return (
         f'<ellipse {tag}cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" '

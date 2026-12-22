@@ -25,8 +25,6 @@ import { celebrationMode, type CelebrationName } from "@/art/celebrations";
 import { motionAllowed } from "@/motion/reduced-motion";
 import { useReducedMotion } from "@/motion/use-reduced-motion";
 
-// Rule U6, widened to the celebrations by board item 61: the dotLottie files are imported here and
-// nowhere else, so every other file asks for a celebration by name
 const SOURCES: Record<CelebrationName, number> = {
   lesson_complete: lessonComplete,
   perfect_lesson: perfectLesson,
@@ -50,20 +48,15 @@ const SOURCES: Record<CelebrationName, number> = {
 
 type CelebrationProps = {
   name: CelebrationName;
-  // Every celebration is square (400 by 400 in its file), so the width sets the height too
   width: number;
   onEnd?: () => void;
 };
 
-// GF-20 and GF-22: a painted hero with rays and particles that plays once and holds its last pose,
-// drawn over whatever is behind it and never in the way of a touch
 export function Celebration({ name, width, onEnd }: CelebrationProps) {
   const reduced = useReducedMotion();
   const [failed, setFailed] = useState(false);
-  // The hero's pop and bounce are the movement GF-8 names first, so a celebration counts as a pop
   const mode = celebrationMode(motionAllowed("pop", reduced), failed);
   const end = useEffectEvent(() => onEnd?.());
-  // A celebration that does not play still ends, so a caller that waits on onEnd moves on (GF-8)
   useEffect(() => {
     if (mode !== "play") end();
   }, [mode]);

@@ -14,8 +14,6 @@ type ReviewFinishProps = {
   streak: number;
 };
 
-// DESIGN.md 10.5: the squid is happy at the end of a review. D8: a finished review gives 10 XP
-// for each right answer and counts for the streak; it never cost a heart.
 export function ReviewFinish({ right, size, streak }: ReviewFinishProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();

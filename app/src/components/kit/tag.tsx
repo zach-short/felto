@@ -8,10 +8,6 @@ type TagProps = {
   tone?: Tone;
 };
 
-// GF-10: a small pill for a word that marks something, "NEW" or "+20 XP". Its words are small, so
-// its colours are the pairs of TAG_PAINT that reach 4.5 to 1. It is flat: the deep face it takes
-// for blue, red and purple leaves no deeper colour for a raised edge. The caller writes the label
-// as it is to be read; the tag changes no letter case, so a screen reader hears the same words.
 export function Tag({ label, tone = "gold" }: TagProps) {
   const { colours } = useTheme();
   const paint = TAG_PAINT[tone];

@@ -20,12 +20,6 @@ import { useTheme } from "@/theme/use-theme";
 
 type CelebrationLayerProps = { name: CelebrationName; copy: LayerCopy; onContinue: () => void };
 
-// GF-24: one celebration, full screen over the tabs, or over the path after a refill: the art, its
-// title in GameText with the number in it (GF-21), the line, and Continue. A screen reader is moved
-// to the line, which carries the title too, and kept on the layer; the reader's escape gesture and
-// Android's back button press Continue, as GameDialog's do for its cancel. The title shrinks to the
-// small size when the medium one would run past the column, as "100 day streak!" does on a narrow
-// phone.
 export function CelebrationLayer({ name, copy, onContinue }: CelebrationLayerProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();

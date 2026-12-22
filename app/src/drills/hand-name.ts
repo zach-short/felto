@@ -17,10 +17,6 @@ import {
 } from "./random";
 import { capitalized, categoryPhrase, handPhrase, rankWord } from "./words";
 
-// A dealt `hand-name` exercise (`DESIGN.md` D21). A plain deal is a pair or worse four times in
-// five, so the dealer picks the category first, by these weights, builds its core, fills the
-// rest at random, and keeps the deal only when the evaluator names that category. The rare
-// hands are weighted down a little so they stay a treat (judgment call, phase 14).
 const WEIGHTS: readonly (readonly [HandCategory, number])[] = [
   ["high-card", 1],
   ["one-pair", 1],
@@ -36,7 +32,6 @@ const WEIGHTS: readonly (readonly [HandCategory, number])[] = [
 
 const RANKS: readonly RankValue[] = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
 
-// The five ranks of the straight whose top card is `top`; a top of 5 is the wheel, A-2-3-4-5.
 function straightRanks(top: RankValue): RankValue[] {
   return top === 5 ? [14, 2, 3, 4, 5] : RANKS.slice(top - 6, top - 1);
 }
@@ -72,8 +67,6 @@ function dealOf(random: Random, category: HandCategory, count: number): Card[] |
   return evaluate(cards).category === category ? cards : null;
 }
 
-// Wrong answers near the key in strength. A royal flush is also a straight flush, so that pair
-// is never offered together: it would be a second defensible answer.
 function distractors(random: Random, key: HandCategory, count: number): HandCategory[] {
   const pool = CATEGORIES.filter(
     (c) =>
@@ -89,8 +82,6 @@ function fiveCardChoices(cards: readonly Card[]): Card[][] {
   return cards.flatMap((_, drop) => fiveCardChoices(cards.filter((__, i) => i !== drop)));
 }
 
-// The strongest wrong option that some five of the cards also make, if any: a seven-card hand
-// with a flush and a straight in it gets "A flush beats a straight."
 function beatenOption(cards: readonly Card[], key: HandCategory, options: readonly HandCategory[]) {
   const made = new Set(fiveCardChoices(cards).map((five) => evaluate(five).category));
   return [...options]

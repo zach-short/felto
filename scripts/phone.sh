@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# Build the app and install it on the connected iPhone. Local build, no EAS.
-#   scripts/phone.sh            Release build: JS is bundled in, runs without the Mac.
-#   scripts/phone.sh debug      Debug dev client: needs Metro (scripts/start.sh).
-# Override the phone with: PHONE=<udid> scripts/phone.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8  # CocoaPods crashes without a UTF-8 locale

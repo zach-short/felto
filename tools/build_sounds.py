@@ -74,28 +74,15 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "sounds")
 RATE = 44100
 FULL = 32767
 
-# Ceilings in seconds. D15 gave every effect one second. GF-5 gave the six it
-# added 0.6 s, because a sound that plays on every press or tick tires the ear
-# if it rings on. They live here, not in app/src/config/dials.ts, because this
-# script cannot read that file (game-feel PLAN.md, BD-G19).
 CEILING = 1.0
 SHORT_CEILING = 0.6
 SHORT = ("tap", "option_select", "heart_lost", "xp_tick", "reward_claim", "sparkle")
 
-# Pitches in Hz, equal temperament at A4 = 440, so chords built from them
-# sound in tune. Only notes of C major (GF-14), so any two effects can sound
-# together.
 A3, C4, E4, G4, A4 = 220.00, 261.63, 329.63, 392.00, 440.00
 C5, D5, E5, G5, A5 = 523.25, 587.33, 659.26, 783.99, 880.00
 C6, E6 = 1046.50, 1318.51
 
-# Partials as (multiple of the fundamental, level, decay speed). The upper
-# multiples sit a little sharp, as a small bell's do, and die faster, so a
-# note starts bright and mellows instead of beeping.
 CHIME = ((1.0, 1.0, 1.0), (2.005, 0.3, 1.8), (3.02, 0.12, 2.8), (4.1, 0.05, 4.0))
-# Built from CHIME, so the low tones and the airy notes stay in the one voice
-# when CHIME changes. Each step up loses another 0.6, so a low note never
-# buzzes and a high one is nearly a pure tone.
 SOFT = tuple((m, lvl * 0.6 ** i, speed) for i, (m, lvl, speed) in enumerate(CHIME))
 
 ATTACK = 0.008
@@ -105,10 +92,7 @@ FADE = 0.06
 SHIMMER_BEAT = 6.0
 
 
-# ---------------------------------------------------------------- SYNTH
 def envelope(t, ring, attack):
-    # Both ends are squared quarter sines, so the level leaves zero and comes
-    # back to exactly zero with no corner, which the ear hears as a click.
     fade = min(FADE, ring / 2)
     rise = math.sin(0.5 * math.pi * min(1.0, t / attack)) ** 2
     fall = math.sin(0.5 * math.pi * min(1.0, (ring - t) / fade)) ** 2
@@ -127,8 +111,6 @@ def note(buf, start, freq, ring, amp=1.0, voice=CHIME, attack=ATTACK):
 
 
 def shimmer(buf, start, freq, ring, amp):
-    # Two copies either side of the note beat against each other, so the
-    # level wavers while the pitch heard stays on the note, inside the key.
     for f in (freq - SHIMMER_BEAT / 2, freq + SHIMMER_BEAT / 2):
         note(buf, start, f, ring, amp / 2, voice=SOFT)
 
@@ -138,13 +120,10 @@ def blank(seconds):
 
 
 def to_frames(buf, peak):
-    # Scaling to a set peak keeps every file below full scale, and rounding
-    # to integers here is the one place a float becomes a sample.
     top = max(abs(x) for x in buf)
     return struct.pack(f"<{len(buf)}h", *(round(x / top * peak * FULL) for x in buf))
 
 
-# -------------------------------------------------------------- EFFECTS
 def answer_right():
     buf = blank(0.62)
     note(buf, 0.0, C5, 0.3)
@@ -171,8 +150,6 @@ def boss_pass():
     buf = blank(0.97)
     for i, f in enumerate([G4, C5, E5, G5]):
         note(buf, i * 0.075, f, 0.3, amp=0.8)
-    # The chord is strummed 25 ms a note, so its notes do not all peak on one
-    # sample, and the file carries more sound for the same peak
     for i, f in enumerate([C4, C5, E5, G5]):
         note(buf, 0.3 + i * 0.025, f, 0.58, amp=0.55)
     shimmer(buf, 0.375, C6, 0.58, amp=0.6)
@@ -197,9 +174,6 @@ def chest_open():
 
 
 def tap():
-    # The tone is the hollow of the block and the noise is the wood. The noise
-    # is a fixed integer sequence (a linear congruential generator), so every
-    # run writes the same bytes, and a two-pole resonator tunes it around C6.
     ring, attack, width, die, wood_level = 0.045, 0.002, 500.0, 0.006, 0.6
     buf = blank(0.05)
     note(buf, 0.0, C4, ring, voice=SOFT, attack=attack)
@@ -246,7 +220,6 @@ def reward_claim():
 
 def sparkle():
     buf = blank(0.45)
-    # Uneven steps, so it twinkles instead of running like chest_open
     for start, f, amp in [(0.0, E6, 1.0), (0.05, C6, 0.8), (0.11, A5, 0.65), (0.16, G5, 0.5)]:
         note(buf, start, f, 0.28, amp=amp, voice=SOFT)
     return to_frames(buf, 0.32)
@@ -268,7 +241,6 @@ SOUNDS = {
 }
 
 
-# --------------------------------------------------------------- OUTPUT
 def write(name, frames):
     os.makedirs(OUT, exist_ok=True)
     with wave.open(os.path.join(OUT, name + ".wav"), "wb") as w:
@@ -280,8 +252,6 @@ def write(name, frames):
 
 
 def checked(name, frames):
-    # The gate runs this file, so an effect over its ceiling stops the gate
-    # here instead of reaching the app. Two bytes make one 16-bit sample.
     ceiling = SHORT_CEILING if name in SHORT else CEILING
     seconds = len(frames) / 2 / RATE
     if seconds > ceiling:

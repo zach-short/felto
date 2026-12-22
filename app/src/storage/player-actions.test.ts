@@ -7,7 +7,6 @@ import { createPlayerCell } from "@/storage/player-cell";
 
 const now = new Date(2026, 9, 5, 12);
 
-// The render snapshot never changes inside one tick, as in React: only the cell moves
 function setUp(initial: PlayerState) {
   const renders: PlayerState[] = [];
   const cell = createPlayerCell(initial, (next) => renders.push(next));

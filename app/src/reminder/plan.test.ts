@@ -7,7 +7,6 @@ import { finishSession } from "@/game/session";
 import { setReminderOn, setReminderTime } from "@/game/settings";
 import { planReminders, REMINDER_ID_PREFIX } from "@/reminder/plan";
 
-// The test script fixes TZ=America/New_York (BD-12), so these are New York wall-clock times
 const morning = new Date(2026, 9, 5, 9, 30);
 const lesson = { kind: "lesson", id: "hands-1", size: 10, answered: 10, right: 8 } as const;
 
@@ -45,7 +44,6 @@ describe("the reminder plan (D11, BD-18)", () => {
   });
 
   it("uses the chosen time, on local wall-clock time across the daylight-saving change", () => {
-    // New York leaves daylight saving on 2026-11-01; 07:45 stays 07:45 on both sides of it
     const start = new Date(2026, 9, 29, 6, 0);
     const state = setReminderTime(freshState(start), 7, 45);
     const plan = planReminders(state, start);

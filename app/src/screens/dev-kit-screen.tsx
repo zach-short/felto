@@ -18,16 +18,10 @@ import { Screen } from "@/components/screen";
 import { LINE_HEIGHT, SPACE, TYPE } from "@/theme/tokens";
 import { useTheme } from "@/theme/use-theme";
 
-// The one piece that draws over the whole screen, when one is open
 type Open = { kind: "popover"; target: Rect } | { kind: "sheet" } | { kind: "dialog"; buttons: 1 | 2 } | null;
 
 type Opener = (open: Open) => void;
 
-// Development only (board item 46): every piece of the kit (GF-10) in each of its states, with a
-// button that replays each animation, to be looked at on a phone in light and dark. It reads no
-// stored state, so it has no loading, empty or error state (rule U4). The popover, the sheet and
-// the dialog draw over the whole screen, so the screen holds which one is open, one at a time, and
-// draws it outside the scrolling column, hiding the column from a screen reader meanwhile.
 export function DevKitScreen() {
   const [open, setOpen] = useState<Open>(null);
   const close = () => setOpen(null);

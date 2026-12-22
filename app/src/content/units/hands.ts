@@ -1,10 +1,6 @@
 import { CAST } from "@/content/cast";
 import type { Unit } from "@/content/schema";
 
-// Unit 1 of `DESIGN.md` D7: the ten hand categories, kickers, and who wins at showdown. Copy is
-// in the warm register of D10. Each lesson teaches a term in a prompt before a later exercise
-// uses it. The keys of `hand-name` and `showdown` exercises are checked again by
-// `keys.test.ts` (rule Q3); `concept` keys are checked by review only.
 export const unitHands = {
   id: "hands",
   title: "Hands",

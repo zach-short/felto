@@ -13,8 +13,6 @@ import { EFFECT_LOOPS, effectHeight, effectMode, type EffectName } from "@/art/e
 import { motionAllowed } from "@/motion/reduced-motion";
 import { useReducedMotion } from "@/motion/use-reduced-motion";
 
-// Rule U6, widened to Lottie by board item 49: the generated files and the runtime are imported
-// here and nowhere else, so every other file asks for an effect by name
 const SOURCES: Record<EffectName, AnimationObject> = {
   burst,
   confetti,
@@ -27,18 +25,15 @@ const SOURCES: Record<EffectName, AnimationObject> = {
 type EffectProps = {
   name: EffectName;
   width: number;
-  // Left out, the effect keeps its own habit (EFFECT_LOOPS)
   loop?: boolean;
   onEnd?: () => void;
 };
 
-// GF-15: a generated effect, drawn over whatever is behind it and never in the way of a touch
 export function Effect({ name, width, loop = EFFECT_LOOPS[name], onEnd }: EffectProps) {
   const reduced = useReducedMotion();
   const [failed, setFailed] = useState(false);
   const mode = effectMode(loop, motionAllowed("particles", reduced), failed);
   const end = useEffectEvent(() => onEnd?.());
-  // A skipped effect still ends, so a caller that waits on onEnd moves on (GF-8)
   useEffect(() => {
     if (mode === "none") end();
   }, [mode]);

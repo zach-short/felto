@@ -7,8 +7,6 @@ import { CAST_PAGE, CAST_ROWS } from "@/components/onboarding/onboarding-copy";
 import { OnboardingPage } from "@/components/onboarding/onboarding-page";
 import { SPACE } from "@/theme/tokens";
 
-// D20, second of three: the cast by name (D18), each with the job D9 gives it. Rule U4: it reads
-// no player state, so it has no loading, empty or error state of its own.
 export function CastScreen() {
   const router = useRouter();
   return (

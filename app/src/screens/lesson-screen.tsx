@@ -20,10 +20,6 @@ import type { PlayerState } from "@/game/player-state";
 import { currentStreak } from "@/game/streak";
 import { usePlayer } from "@/storage/use-player";
 
-// The lesson modal (DESIGN.md 10.3). Rule U4: there is no loading state, because the player is
-// read before the first frame (storage/player-context.ts) and the content is bundled; the empty
-// state cannot happen, as every lesson holds ten exercises (content/validate.ts); the error
-// state is a lesson id that is not on the path, drawn by LessonClosed like a locked lesson.
 export function LessonScreen() {
   const { id, at, pick, check, play } = useLocalSearchParams<{ id: string; at?: string; pick?: string; check?: string; play?: string }>();
   // A link to the lesson route that is already open hands new params to the same screen, so the
@@ -35,8 +31,6 @@ type LessonOpeningProps = { id: string; at?: string; pick?: string; check?: stri
 
 function LessonOpening({ id, at, pick, check, play }: LessonOpeningProps) {
   const router = useRouter();
-  // Development only, like BD-13: felto://lesson/<id>?at=<n>&pick=<m>&check=1 opens any lesson at
-  // exercise n with choice m made and checked, so each kind's feedback is seen without taps
   const start = devIndex(at);
   const { state } = usePlayer();
   const finish = (right: number, size: number): FinishView => ({
@@ -44,9 +38,6 @@ function LessonOpening({ id, at, pick, check, play }: LessonOpeningProps) {
     label: "Continue",
     onPress: () => router.back(),
   });
-  // Decided once, when the lesson opens: a life spent inside the lesson must not close it under
-  // the player (D8 lets the lesson run to the next exercise, then stops it), and a dealt hand
-  // must not change under the player when the screen draws again (US-1)
   const [opened] = useState(() => {
     const now = new Date();
     return { now, access: openLesson(state, id, now, start !== null) };
@@ -76,8 +67,6 @@ function openLesson(state: PlayerState, id: string, now: Date, skipLock: boolean
   return access.kind === "open" ? { kind: "open", session: lessonSession(access.lesson, now) } : access;
 }
 
-// US-1: a lesson named in the dial deals fresh hands into its drill slots, seeded from the clock
-// when it opens (BD-12), so a replay or a retry after hearts run out shows new cards
 function lessonSession(lesson: Lesson, now: Date) {
   const exercises = isDealtLesson(lesson.id) ? withDealtSlots(lesson.exercises, clockSeed(now), DEALERS) : lesson.exercises;
   return { kind: "lesson", id: lesson.id, host: "fish", exercises } as const;

@@ -23,23 +23,13 @@ import { useTheme } from "@/theme/use-theme";
 type FeedbackSheetProps = {
   shown: boolean;
   right: boolean;
-  // The right answer in words, for the wrong-answer line
   answer: string;
   explanation: string;
-  // GF-24 (board item 62): the celebration of a right answer, played above the sheet and named in
-  // its heading
   moment?: AnswerMoment | null;
   onContinue: () => void;
   host?: CastRole;
 };
 
-// DESIGN.md 10.3 made the answer feedback a native sheet; Zach replaced it on 2026-10-05 (board
-// item 29, an amendment of D2 under GF-2) with this view of the app's tokens, which rises on the
-// spring of PLAN.md section 3. It is drawn over the lesson by LessonFrame's overlay and closes only
-// by its Continue, or by Android's back button, which asks to leave (useHardwareBack). 10.5: the
-// fish cheers a right answer and is sad at a wrong one, and GF-6 bounces or tilts it once the sheet
-// is up. D10: the warm register. The sheet pads by the bottom inset itself, so its Continue clears
-// Android's gesture bar (finding (b) of HANDOFF steps 29 and 30).
 export function FeedbackSheet({ shown, right, answer, explanation, moment = null, onContinue, host = "fish" }: FeedbackSheetProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();
@@ -80,8 +70,6 @@ export function FeedbackSheet({ shown, right, answer, explanation, moment = null
             <Text ref={heading} accessibilityRole="header" style={[styles.heading, { color: right ? colours.right : colours.wrong }]}>
               {right ? (moment ? sheetHeading(moment) : "Nice read!") : "So close."}
             </Text>
-            {/* D10's line is "So close. It was {answer}.", but an answer label is a capitalised
-                phrase ("Player 1 wins"), which reads badly mid-sentence, so it gets its own line */}
             {right ? null : <Text style={[styles.answer, { color: colours.text }]}>{`The answer: ${answer}`}</Text>}
             <Text style={[styles.explanation, { color: colours.text }]}>{explanation}</Text>
           </View>
@@ -97,8 +85,6 @@ export function FeedbackSheet({ shown, right, answer, explanation, moment = null
   );
 }
 
-// DESIGN.md 10.5: the guide and the squid cheer a right answer and are sad at a wrong one; the
-// shark is the opponent, so it is sad when the player is right and smug when they are wrong
 function feedbackPose(host: CastRole, right: boolean): Pose {
   if (host === "shark") return right ? "sad" : "smug";
   return right ? "cheer" : "sad";

@@ -8,7 +8,6 @@ import { FIXTURE_NAMES, fixtureState } from "@/game/fixtures";
 
 const NOW = new Date(2026, 9, 5, 15, 0);
 
-// US-4 and US-5: the unit header shows the story button exactly when the unit has a story
 describe("the story button on the path", () => {
   it("shows on a unit exactly when the catalog holds its story", () => {
     const units = pathUnits(fixtureState("unit1-mid", PATH_OUTLINE, NOW));

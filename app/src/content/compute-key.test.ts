@@ -5,7 +5,6 @@ import type { Exercise, OpeningChart } from "./schema";
 
 const base = { prompt: "Which is right?", explanation: "Because.", answer: 0 };
 
-// A chart for this test only; phase 7 writes the real one.
 const CHART: OpeningChart = {
   UTG: ["AA", "AKs"],
   HJ: ["AA", "AKs", "KK"],
@@ -62,7 +61,6 @@ describe("computeKey, the second writing of each key", () => {
   });
 
   it("calls when the estimate equals the price exactly", () => {
-    // 4 outs with one card to come is 8%; a bet of 2 into 21 needs 2 / 25 = 8%.
     const ex: Exercise = {
       ...base, id: "t-even", kind: "odds", ask: "call",
       pot: 21, bet: 2, outs: 4, street: "turn", cardsToCome: 1, options: ["fold", "call"],

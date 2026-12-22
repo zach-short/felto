@@ -19,9 +19,6 @@ export function findLesson(id: string): Lesson | null {
   return null;
 }
 
-// D8: a lesson opens when the one before it is finished, and closes at 0 lives. A finished
-// lesson stays open to play again; the path draws it as complete. `skipLock` is for the
-// development link only (lesson-screen.tsx), so any exercise can be seen without a fixture.
 export function lessonAccess(state: PlayerState, id: string, now: Date, skipLock = false): LessonAccess {
   const lesson = findLesson(id);
   if (!lesson) return { kind: "missing" };

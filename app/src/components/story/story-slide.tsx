@@ -16,11 +16,6 @@ type StorySlideProps = {
   onBack: () => void;
 };
 
-// US-7: the fish in the slide's pose, the title, about 30 words and an optional row of cards. The
-// slide takes no touch, so a tap on it reaches the tap layer. On a screen wider than it is tall
-// the fish sits beside the words, so a phone on its side still fits one slide (D17). A screen
-// reader cannot tap a side of the screen, so the slide is one adjustable element: swipe up or
-// down to move, double tap to go forward.
 export function StorySlide({ slide, index, count, onForward, onBack }: StorySlideProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();
@@ -56,8 +51,6 @@ const ACTIONS = [
   { name: "activate" },
 ];
 
-// The slide groups its children for a screen reader, so the cards are read out with the words,
-// in the card codes CardRow itself reads
 function spoken(slide: Slide): string {
   const words = `${slide.title}. ${slide.body}`;
   return slide.cards ? `${words} Cards: ${slide.cards.join(" ")}` : words;

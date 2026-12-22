@@ -7,8 +7,6 @@ type ArtProps = {
   width: number;
 };
 
-// Draws one piece of the generated art at a width, keeping its shape, with the two
-// light-page colours filled from the theme (BD-25).
 export function Art({ name, width }: ArtProps) {
   const { colours } = useTheme();
   const Svg = ART[name];

@@ -3,9 +3,6 @@ import type { Hand } from "@/gto/hand";
 import { newHand } from "@/gto/play";
 import { reviewHand } from "@/gto/review";
 
-// Where a session of the GTO trainer stands (board item 44): which hand of the session is at the
-// table, the hands finished so far, and the hand whose review sheet is open (BD-T32), or null
-// while a hand is played. Hand n of the session is dealt from firstSeed + n (BD-T7).
 export type SessionState = {
   readonly index: number;
   readonly played: readonly Hand[];
@@ -29,19 +26,15 @@ export function nextHand(session: SessionState, firstSeed: number): SessionState
   return dealt({ ...session, index, reviewing: null }, firstSeed + index);
 }
 
-// The table tells the session of the hand each choice leaves; a finished one opens its review
 export function handEnded(session: SessionState, hand: Hand): SessionState {
   if (reviewHand(hand) === null || session.reviewing !== null) return session;
   return { ...session, played: [...session.played, hand], reviewing: hand };
 }
 
-// The hand dealt to the big blind when every seat folds to it is over before the player acts, so
-// its review opens at once
 function dealt(session: SessionState, seed: number): SessionState {
   return handEnded(session, newHand(seed));
 }
 
-// The last hand of a session: the session's count is reached, or the day's allowance is spent
 export function isLastHand(session: SessionState, handsLeft: number): boolean {
   return session.index + 1 >= DIALS.gtoHandsPerSession || handsLeft === 0;
 }

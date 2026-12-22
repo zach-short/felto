@@ -10,7 +10,6 @@ import { noticeFinish, replan, seenAtMount } from "@/reminder/replan";
 
 const lesson = { kind: "lesson", id: "hands-1", size: 10, answered: 10, right: 8 } as const;
 
-// A phone like iOS: a trigger time already past throws (a time interval must be positive)
 function fakePhone(clock: () => Date, failOn: string[] = []) {
   const held: PlannedReminder[] = [];
   const device: ReminderDevice = {

@@ -14,13 +14,8 @@ import { DIALS } from "@/config/dials";
 import { motionAllowed } from "@/motion/reduced-motion";
 import { useReducedMotion } from "@/motion/use-reduced-motion";
 
-// BD-G10: motionAllowed has already asked the phone, so Reanimated is told never to skip
 const NEVER = ReduceMotion.Never;
 
-// GF-17: one star of a sparkle layer grows and brightens, then shrinks and fades, over and over,
-// starting `delayMs` into the cycle so the stars of a box never twinkle together. It loops only
-// while `active` (the screen is in view): turning it off, or unmounting the star, cancels the
-// loop, so nothing turns where no one can see it. A particle, so reduced motion keeps it hidden.
 export function useTwinkle(active: boolean, delayMs: number) {
   const allowed = motionAllowed("particles", useReducedMotion());
   const glow = useSharedValue(0);

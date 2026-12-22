@@ -21,7 +21,6 @@ describe("the chest after a boss (PLAN.md phase 10)", () => {
   it("gives its tier's gems once: a second open and a second pass give nothing more (watch-for)", () => {
     const passed = finishSession(READY, result(8), NOW);
     const opened = openChest(passed, UNIT);
-    // Since GF-13 the chest pays the gems of its tier, not a fixed 20
     expect(opened.gems).toBe(READY.gems + chestPrize(passed, UNIT));
     expect(chestMoment(opened, UNIT, true)).toBe("just-opened");
     expect(openChest(opened, UNIT).gems).toBe(opened.gems);

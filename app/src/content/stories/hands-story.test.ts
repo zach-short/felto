@@ -5,14 +5,8 @@ import { CATEGORIES, categoryRank, type HandCategory } from "@/cards/evaluate";
 import { storyHands } from "./hands";
 import type { Slide } from "./schema";
 
-// What is true of the hands story only (PLAN.md phase 3). `story-catalog.test.ts` already
-// evaluates every keyed row; these tests pin that the words agree with the rows, and that the
-// story meets its terms in the order unit 1 teaches them, which no other gate reads (the plan's
-// watch-for: a term used before the lessons teach it passes every gate).
-
 const SLIDES: readonly Slide[] = storyHands.slides;
 
-// Longest names first, so "two pair" is not read as "pair" and "royal flush" not as "flush"
 const HAND_NAMES: readonly (readonly [string, HandCategory])[] = [
   ["royal flush", "royal-flush"],
   ["straight flush", "straight-flush"],
@@ -26,12 +20,8 @@ const HAND_NAMES: readonly (readonly [string, HandCategory])[] = [
   ["pair", "one-pair"],
 ];
 const CATEGORY_OF = new Map(HAND_NAMES);
-// A plural counts too, so the title "Straights and flushes" names both hands
 const HAND_PATTERN = new RegExp(`\\b(${HAND_NAMES.map(([name]) => name).join("|")})(?:e?s)?\\b`, "gi");
 
-// The order of the lessons in content/units/hands.ts: hands-1 (deck, suits, ranks, hole cards,
-// the board, the best five), hands-2 (the hands, from the bottom here) and hands-4 (kickers, then
-// the pot, which hands-4 brings in with its first showdown)
 const TERMS_IN_LESSON_ORDER: readonly RegExp[] = [
   /\bdeck\b/i, /\bsuits?\b/i, /\branks?\b/i, /\bhole cards?\b/i, /\bboard\b/i, /\bbest five\b/i,
   /\bhigh card\b/i, /\bkickers?\b/i, /\bpot\b/i,
@@ -47,12 +37,10 @@ function categoryOf(name: string): HandCategory {
   return category;
 }
 
-// The hands a slide names, in reading order, title first
 function handsNamed(slide: Slide): HandCategory[] {
   return [...words(slide).matchAll(HAND_PATTERN)].map((match) => categoryOf(match[1]));
 }
 
-// Each hand once, with the slide that names it first, in reading order
 function firstMentions(): { category: HandCategory; slide: number }[] {
   const seen = new Set<HandCategory>();
   return SLIDES.flatMap((slide, index) =>

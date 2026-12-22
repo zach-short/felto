@@ -9,13 +9,8 @@ type Controls = {
   moveOn: () => void;
 };
 
-// The pause between two automatic taps, long enough to see each step on a simulator
 const STEP_MS = 350;
 
-// Development link only, like use-auto-check.ts: `play=rrrrrrrrww` answers the first exercises
-// right (r) or wrong (w), one character each, through the same choose, check and continue a tap
-// uses, so a whole boss can be played to a pass or a fail for a screenshot. Exercises past the
-// end of the pattern are left for taps.
 export function useDevAutoplay(pattern: string | null, run: RunState, exercise: Exercise, controls: Controls) {
   const step = nextStep(pattern, run, exercise);
   useEffect(() => {

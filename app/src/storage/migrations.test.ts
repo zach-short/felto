@@ -16,7 +16,6 @@ function memoryStore(initial: Record<string, string> = {}) {
 
 const now = new Date(2026, 9, 5, 12);
 
-// A player exactly as version 1 stored it (board item 8): settings held the Sound switch only
 const VERSION_1_PLAYER = {
   lives: 3,
   livesClock: 1_790_000_000_000,
@@ -35,14 +34,9 @@ const VERSION_1_PLAYER = {
 };
 
 describe("the version 2 migration (rule Q2, PLAN.md phase 11)", () => {
-  // The version is pinned in haptics-migration.test.ts since it became 3 (board item 27)
-
   it("loads a stored version 1 player with every field kept and the reminder on at 19:00", () => {
     const raw = JSON.stringify({ version: 1, player: VERSION_1_PLAYER });
     const result = loadPlayer(memoryStore({ [PLAYER_KEY]: raw }).store, now);
-    // Since version 3 a version 1 save also takes the version 2 step, which turns Haptics on, and
-    // since version 5 the version 4 step, which takes the chest seed from the lives clock, and since
-    // version 6 the version 5 step, which adds the GTO trainer's empty record
     const reminder = { on: true, hour: 19, minute: 0 };
     expect(result).toEqual({
       status: "loaded",

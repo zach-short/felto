@@ -19,7 +19,6 @@ function openCheck(state: PlayerState, seed: number) {
   return access.session;
 }
 
-// Plays the whole check through the reducer and the answer rule, right for the first `rightCount`
 function play(state: PlayerState, rightCount: number): { state: PlayerState; run: RunState } {
   const session = openCheck(state, 3);
   let run = RUN_START;

@@ -6,7 +6,6 @@ import { CELEBRATION_NAMES, type CelebrationName } from "@/art/celebrations";
 
 const CELEBRATIONS = fileURLToPath(new URL("../../../assets/celebrations", import.meta.url));
 const PLAYER = fileURLToPath(new URL("./celebration.tsx", import.meta.url));
-// GF-22: every celebration ends in under 2.5 s, as tools/build_celebrations.py checks when it writes
 const CEILING_S = 2.5;
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 // The zip records this reader walks, from PKWARE's APPNOTE.TXT 6.3.10: the local file header
@@ -15,7 +14,6 @@ const LOCAL = 0x04034b50;
 const CENTRAL = 0x02014b50;
 const END_OF_DIRECTORY = Buffer.from([0x50, 0x4b, 0x05, 0x06]);
 const STORED = 0;
-// The layers that last the whole animation; every other layer is a particle
 const WHOLE_LAYERS = ["rays", "fit", "hero"];
 
 type Entry = { name: string; data: Buffer; next: number };
@@ -26,14 +24,12 @@ type ImageAsset = { id: string; w: number; h: number; u: string; p: string; e: n
 type Animation = { fr: number; ip: number; op: number; w: number; h: number; assets: ImageAsset[]; layers: Layer[] };
 type Manifest = { version: string; animations: { id: string; loop: boolean }[] };
 
-// An entry's bytes start after its local header, whose name and extra field carry their own lengths
 function localData(zip: Buffer, at: number, size: number): Buffer {
   if (zip.readUInt32LE(at) !== LOCAL) throw new Error(`no local file header at ${at}`);
   const start = at + 30 + zip.readUInt16LE(at + 26) + zip.readUInt16LE(at + 28);
   return zip.subarray(start, start + size);
 }
 
-// One central directory record: the entry's name, its stored bytes and where the next record starts
 function centralRecord(zip: Buffer, at: number): Entry {
   if (zip.readUInt32LE(at) !== CENTRAL) throw new Error(`no central directory header at ${at}`);
   if (zip.readUInt16LE(at + 10) !== STORED) throw new Error(`a compressed entry at ${at}; the generator stores every entry`);
@@ -43,7 +39,6 @@ function centralRecord(zip: Buffer, at: number): Entry {
   return { name, data: localData(zip, zip.readUInt32LE(at + 42), zip.readUInt32LE(at + 20)), next };
 }
 
-// The entries of a stored zip, in the order its central directory lists them
 function readZip(zip: Buffer): Entry[] {
   const end = zip.lastIndexOf(END_OF_DIRECTORY);
   const found: Entry[] = [];
@@ -96,11 +91,9 @@ describe("the generated celebrations", () => {
     expect(asset.e).toBe(0);
     const png = entries.find((entry) => entry.name === `images/${asset.p}`)?.data ?? Buffer.alloc(0);
     expect(png.subarray(0, 8).equals(PNG_SIGNATURE)).toBe(true);
-    // lottie-android scales the picture to the asset's size, so the two must agree or the hero blurs
     expect({ w: png.readUInt32BE(16), h: png.readUInt32BE(20) }).toEqual({ w: asset.w, h: asset.h });
     const images = animation.layers.filter((layer) => layer.ty === 2);
     expect(images.map((layer) => ({ refId: layer.refId, op: layer.op }))).toEqual([{ refId: asset.id, op: animation.op }]);
-    // The hero is fitted to the canvas by a null parent, so its own scale can end at 100
     expect(animation.layers.find((layer) => layer.ind === images[0].parent)?.ty).toBe(3);
   });
 

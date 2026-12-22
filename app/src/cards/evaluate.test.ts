@@ -7,9 +7,6 @@ import { CATEGORIES, compareHands, evaluate, type HandCategory } from "./evaluat
 const hand = (codes: string) => evaluate(parseCards(codes.split(" ")));
 const beats = (a: string, b: string) => compareHands(hand(a), hand(b));
 
-// The known counts over all C(52, 5) = 2,598,960 five-card hands (hazard 4, `PLAN.md` phase 5),
-// and the number of distinct hand strengths in each category: 7,462 in all. The second table
-// proves the tie-break keeps exactly the ranks that matter, no more and no fewer.
 const HANDS: Readonly<Record<HandCategory, number>> = {
   "royal-flush": 4,
   "straight-flush": 36,

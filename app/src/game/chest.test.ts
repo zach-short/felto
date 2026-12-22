@@ -5,8 +5,6 @@ import { chestState, openChest } from "@/game/chest";
 import { chestTier } from "@/game/chest-tier";
 import { freshState } from "@/game/player-state";
 
-// Since GF-13 a chest pays the gems of its tier, so the start takes the first seed that draws a
-// common chest for u1: the cases below keep the 20 gems that D8 gave every chest
 const commonSeed = Array.from({ length: 100 }, (_, seed) => seed).find(
   (seed) => chestTier(seed, "u1", DIALS.chestOdds) === "common",
 );

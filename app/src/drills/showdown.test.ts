@@ -14,12 +14,10 @@ function sameSet(a: readonly number[], b: readonly number[]): boolean {
   return a.length === b.length && a.every((n) => b.includes(n));
 }
 
-// Reading the explanation back, so its words can be checked against the second count.
 const RANK_WORDS = ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "jack", "queen", "king", "ace"];
 const PLURALS = RANK_WORDS.map((w) => (w === "six" ? "sixes" : `${w}s`));
 const PHRASES = ["high card", "one pair", "two pair", "three of a kind", "a straight", "a flush", "a full house",
   "four of a kind", "a straight flush", "a royal flush"];
-// How many ranks a hand phrase names after its category, by category index.
 const LEAD = [1, 1, 2, 1, 1, 1, 2, 1, 1, 0];
 
 function rankOfWord(word: string): number {
@@ -44,7 +42,6 @@ function tuplesOf(ex: ShowdownExercise): number[][] {
 
 type VerdictKind = "category" | "made" | "kickers" | "fromTop";
 
-// Which verdict the second count calls for, checked against the sentence the dealer wrote.
 function verdictKind(text: string, w: number, l: number, tw: number[], tl: number[], id: string): VerdictKind {
   const i = tw.findIndex((n, k) => n !== tl[k]);
   if (i === 0) {
@@ -55,7 +52,6 @@ function verdictKind(text: string, w: number, l: number, tw: number[], tl: numbe
   if (i <= LEAD[tw[0]]) {
     const m = /Player (\d)'s (.+?) beats? player (\d)'s (.+)\.$/.exec(text);
     expect([Number(m?.[1]) - 1, Number(m?.[3]) - 1], `${id} ${text}`).toEqual([w, l]);
-    // "three kings" and "four nines" count cards before the rank; the count is not a rank.
     const made = (words: string) => rankWordsIn(words.replace(/^(three|four) /, ""));
     expect(made(m?.[2] ?? ""), id).toEqual(tw.slice(1, 1 + LEAD[tw[0]]));
     expect(made(m?.[4] ?? ""), id).toEqual(tl.slice(1, 1 + LEAD[tl[0]]));

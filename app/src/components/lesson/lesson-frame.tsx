@@ -11,15 +11,10 @@ type LessonFrameProps = {
   top?: ReactNode;
   children: ReactNode;
   bottom?: ReactNode;
-  // Drawn over the whole frame, edge to edge, and placed by itself: the feedback sheet
   overlay?: ReactNode;
-  // True while the overlay holds the screen, so a screen reader reads only the overlay
   overlayModal?: boolean;
 };
 
-// The lesson is a full-screen modal (DESIGN.md 10.3), so it draws its own frame: the header
-// above, the exercise scrolling in the middle, and the button held at the bottom where a thumb
-// finds it. Same centred column as every screen (BD-27, D17).
 export function LessonFrame({ top, children, bottom, overlay, overlayModal = false }: LessonFrameProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();

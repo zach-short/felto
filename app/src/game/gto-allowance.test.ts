@@ -5,7 +5,6 @@ import { countDealtHand, handsDealtToday, handsLeftToday, trainerOpen } from "@/
 import type { PlayerState } from "@/game/player-state";
 import { freshState } from "@/game/player-state";
 
-// vitest runs in America/New_York (vitest.config.mts), so these local times are New York times
 const start = new Date(2026, 9, 16, 9);
 
 function dealt(state: PlayerState, now: Date, hands: number): PlayerState {
@@ -56,7 +55,6 @@ describe("the free allowance of the GTO trainer (BD-T9, board item 44)", () => {
     expect(handsLeftToday(after, new Date(2026, 9, 17, 0, 5))).toBe(9);
   });
 
-  // 2026-11-01 is 25 hours long in New York: the clocks go from 02:00 back to 01:00
   it("keeps one count for the whole of a daylight-saving day, and resets at its midnight", () => {
     const early = new Date(2026, 10, 1, 0, 30);
     const four = dealt(freshState(early), early, 4);
@@ -65,7 +63,6 @@ describe("the free allowance of the GTO trainer (BD-T9, board item 44)", () => {
     expect(handsLeftToday(four, new Date(2026, 10, 2, 0, 0))).toBe(10);
   });
 
-  // 2026-03-08 is 23 hours long in New York: the clocks go from 02:00 to 03:00
   it("resets on the short daylight-saving day too", () => {
     const night = new Date(2026, 2, 7, 23, 0);
     const ten = dealt(freshState(night), night, 10);

@@ -17,14 +17,11 @@ function combos(seat: OpenSeat): number {
 }
 
 describe("the opening chart", () => {
-  // A hand written low card first ("TAs") would type-check and never match `handClass`, so it
-  // would fold silently.
   it.each(OPEN_SEATS)("names only real hand classes, each once, at %s", (seat) => {
     expect(chart[seat].filter((hand) => !valid.has(hand))).toEqual([]);
     expect(new Set(chart[seat]).size).toBe(chart[seat].length);
   });
 
-  // `PLAN.md` phase 7: each later seat from UTG to BTN opens every hand of the seat before it.
   it.each([
     ["UTG", "HJ"],
     ["HJ", "CO"],
@@ -33,13 +30,11 @@ describe("the opening chart", () => {
     expect(missing(earlier, later)).toEqual([]);
   });
 
-  // The small blind sits between the cutoff and the button (`opening-chart.ts`).
   it("opens every cutoff hand from the small blind, and no hand the button folds", () => {
     expect(missing("CO", "SB")).toEqual([]);
     expect(missing("SB", "BTN")).toEqual([]);
   });
 
-  // Pins the size of each range, so an edit to the chart is seen in review.
   it("opens the counted share of the 1,326 starting hands from each seat", () => {
     expect(OPEN_SEATS.map((seat) => [seat, combos(seat)])).toEqual([
       ["UTG", 152],

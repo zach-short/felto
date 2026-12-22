@@ -9,9 +9,6 @@ import { MULTIWAY_LINE, resultLine, WALK_LINE } from "./review-words";
 
 type HandReviewProps = { review: Review };
 
-// A view of reviewHand (gto/review.ts) for one finished hand: the player's result, a line when the
-// hand went multiway and is not scored (BD-T4), and each decision with its grade. A hand the
-// player took no decision in (everyone folded to the big blind) says so.
 export function HandReview({ review }: HandReviewProps) {
   const { colours } = useTheme();
   return (

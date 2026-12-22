@@ -3,9 +3,6 @@ import { categoryName } from "@/cards/describe";
 import type { Street } from "@/cards/odds";
 import type { Exercise, OddsExercise } from "@/content/schema";
 
-// What an exercise shows above its prompt (DESIGN.md 10.4), as plain data, so a test can check
-// it without a phone. Every label here is user-facing copy (D10).
-
 export type CardGroup = { label: string | null; cards: readonly CardCode[] };
 
 export type Fact = { label: string; value: string };
@@ -59,9 +56,6 @@ function oddsFacts(ex: OddsExercise): Fact[] {
   return ex.ask === "equity" ? draw : [...priceFacts(ex.pot, ex.bet), ...draw];
 }
 
-// The cards this decision lets the player see, named by street: on the flop a call that does not
-// put the player all in buys only the turn, so a bare "1 card to come" beside "On the flop" read
-// as a contradiction (audit of item 19). Unit 4 teaches x2 for one card seen and x4 for two.
 export function cardsSeenFact(street: Street, cardsToCome: 1 | 2): Fact {
   const value = cardsToCome === 1 ? "1 card" : "2 cards";
   if (cardsToCome === 2) return { label: "Turn and river", value };
@@ -75,7 +69,6 @@ function priceFacts(pot: number, bet: number): Fact[] {
   ];
 }
 
-// The text on each answer choice, in the order of `options`
 export function optionLabels(ex: Exercise): string[] {
   switch (ex.kind) {
     case "concept":
@@ -98,7 +91,6 @@ function oddsLabels(ex: OddsExercise): string[] {
   return ex.options.map((percent) => `${percent}%`);
 }
 
-// `[1]` is "Player 2 wins"; a set of every player is a split of the whole pot
 export function showdownLabel(winners: readonly number[], players: number): string {
   const names = winners.map((i) => i + 1);
   if (names.length === 1) return `Player ${names[0]} wins`;
@@ -106,10 +98,6 @@ export function showdownLabel(winners: readonly number[], players: number): stri
   return `Players ${names.slice(0, -1).join(", ")} and ${names[names.length - 1]} split`;
 }
 
-// How each choice is drawn: before the check only the chosen one is marked; after it the right
-// answer shows right, and a wrong choice shows wrong beside it
-// Rule U4's accessibility half of the marks: only the player's own choice is selected. After a
-// wrong answer the right one is marked green, but the player did not select it (audit of item 13).
 export function choiceSelected(count: number, choice: number | null): boolean[] {
   return Array.from({ length: count }, (_, i) => i === choice);
 }
@@ -127,7 +115,6 @@ export function choiceMarks(
   });
 }
 
-// The right answer in words, for the wrong-answer feedback (D10)
 export function answerLabel(ex: Exercise): string {
   return optionLabels(ex)[ex.answer] ?? "";
 }

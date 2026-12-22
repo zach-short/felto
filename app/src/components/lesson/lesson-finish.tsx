@@ -17,10 +17,6 @@ type LessonFinishProps = {
   loganMode: boolean;
 };
 
-// DESIGN.md 10.3: the finish is drawn inside the lesson modal, with the fish happy (10.5), the
-// XP the lesson gave and the streak it kept (D8). Board item 34: the rigged Flop darts around only
-// when every answer was right; otherwise it holds the idle loop. FlopRive draws the static happy
-// pose itself under reduced motion or a failed load.
 export function LessonFinish({ right, size, xp, streak, loganMode }: LessonFinishProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();
@@ -40,14 +36,12 @@ export function LessonFinish({ right, size, xp, streak, loganMode }: LessonFinis
   );
 }
 
-// Logan Mode: the loving line under the score, drawn only when the switch is on
 export function LoganLine({ loganMode }: { loganMode: boolean }) {
   const { colours } = useTheme();
   const line = loganLine(loganMode);
   return line === null ? null : <Text style={[styles.logan, { color: colours.text }]}>{line}</Text>;
 }
 
-// Shared with the boss and review finishes (phase 10)
 export function Reward({ art, text }: { art: ArtName; text: string }) {
   const { colours } = useTheme();
   const column = useColumnWidth();

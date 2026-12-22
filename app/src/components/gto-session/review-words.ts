@@ -1,11 +1,6 @@
 import type { Grade, GradeLabel, MixLine } from "@/gto/grade";
 import type { GtoAction } from "@/gto/key";
 
-// The words of a hand's review and of the summary (board item 44), in the warm register Zach chose
-// on 2026-10-16 (BD-T35, answer (d)). They are a stand-in: item 45 writes the trainer's copy
-// (KEY-SPEC.md 6, R7). A verdict names the solver and never says "GTO" (BD-T14). Every number is
-// read from the grade; nothing here grades.
-
 const PAST: Readonly<Record<GtoAction, string>> = {
   fold: "folded",
   call: "called",
@@ -37,8 +32,6 @@ export function youDid(action: GtoAction): string {
   return `You ${PAST[action]}`;
 }
 
-// "The solver folds 70% and calls 30%." The mix the solver plays, at a node it reaches with a hand
-// it holds; the other kinds of grade say why there is no mix to show.
 export function solverLine(grade: Grade): string {
   if (grade.kind === "off-tree") return "This spot is off the solver's map, so it is not graded.";
   if (grade.kind === "unreached") return "The solver almost never gets here, so this spot is not graded.";
@@ -84,7 +77,6 @@ export function emptyAllowanceLine(perDay: number): string {
   return `That's all ${perDay} hands for today. The table opens again tomorrow.`;
 }
 
-// Costs are kept to the key's four decimals; two are shown, and a cost too small for two says so
 export function bigBlinds(value: number): string {
   if (value > 0 && value < 0.005) return "under 0.01 bb";
   return `${Number(value.toFixed(2))} bb`;

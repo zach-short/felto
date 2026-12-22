@@ -21,9 +21,6 @@ const ARTBOARD = "Flop";
 const STATE_MACHINE = "flop";
 const PERFECT = "perfect";
 
-// Board item 34: the rigged fish, as a second body for the one mascot (D4). Rule U6 keeps the
-// `.riv` and the runtime inside src/art/. It draws the static happy pose when the phone asks for
-// reduced motion (GF-8) or the file fails to load.
 export function FlopRive({ perfect, width }: FlopRiveProps) {
   const reduced = useReducedMotion();
   const [failed, setFailed] = useState(false);
@@ -36,7 +33,6 @@ export function FlopRive({ perfect, width }: FlopRiveProps) {
 function FlopPlayer({ perfect, width, onFail }: FlopRiveProps & { onFail: () => void }) {
   const [setRiveRef, riveRef] = useRive();
   const [, setPerfect] = useRiveBoolean(riveRef, PERFECT);
-  // The delay lets the screen's own entrance finish before the dart begins (dial flopPerfectDelayMs)
   useEffect(() => {
     if (riveRef === null) return;
     const timer = setTimeout(() => setPerfect(perfect), perfect ? DIALS.flopPerfectDelayMs : 0);

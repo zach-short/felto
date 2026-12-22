@@ -18,12 +18,6 @@ type GameSheetProps = {
   onClose: () => void;
 };
 
-// GF-10: the base of a custom bottom sheet (the out-of-lives sheet will be the first), drawn as
-// the feedback sheet is (board item 29): it rises on the plan's spring, pads above the home
-// indicator and Android's gesture bar, and moves a screen reader to its title. Unlike the feedback
-// sheet it can be dismissed: a tap on the dimmed screen, Android's back button and the screen
-// reader's escape gesture each close it. The caller draws it over the whole screen, as LessonFrame
-// draws its overlay, and hides the screen beneath from a screen reader while it is shown.
 export function GameSheet({ shown, title, children, onClose }: GameSheetProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();

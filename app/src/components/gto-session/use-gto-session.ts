@@ -8,10 +8,6 @@ import { usePlayer } from "@/storage/use-player";
 
 import { canMoveOn, handEnded, isLastHand, nextHand, startSession } from "./session-state";
 
-// A session of the GTO trainer (PLAN.md phase 9, step 1): the hands at the table, the review after
-// each, and the record of the session at its end. The start button counted the first hand; each
-// next hand is counted as it is dealt (BD-T33), and a refused count ends the session. The clock is
-// read here, at the edge (B3).
 export function useGtoSession(firstSeed: number) {
   const router = useRouter();
   const { state, actions } = usePlayer();

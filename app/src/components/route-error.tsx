@@ -8,7 +8,6 @@ import { ART_SCALE, SPACE, TYPE } from "@/theme/tokens";
 import { useColumnWidth } from "@/theme/use-column-width";
 import { useTheme } from "@/theme/use-theme";
 
-// Rule U4: a screen that throws while drawing shows this, not a blank page, and can try again
 export function RouteError({ retry }: ErrorBoundaryProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();

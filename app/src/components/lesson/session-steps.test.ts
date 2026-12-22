@@ -9,7 +9,6 @@ const boom = () => {
   throw new Error("audio failed");
 };
 
-// Plays the reducer the hook would, so a test sees the state a second press would find
 function harness(start: RunState) {
   let run = start;
   const dispatch = (event: RunEvent) => {

@@ -6,14 +6,8 @@ import type { GtoAction } from "@/gto/key";
 import { act, advance, newHand } from "@/gto/play";
 import { reviewHand, type ReviewDecision } from "@/gto/review";
 
-// The record of a finished session of the GTO trainer (PLAN.md phase 9, step 1; BD-T34): the
-// decisions graded, the mistakes, the total cost in big blinds and the worst mistake with its hand.
-// Every number comes from reviewHand; nothing here grades a decision of its own.
-
 type Placed = { hand: Hand; index: number; decision: ReviewDecision };
 
-// The cost is summed in whole ten-thousandths, the key's four decimals (KEY-SPEC.md 7.4), so ten
-// costs never add up to 0.6097999999 in place of 0.6098
 const COST_SCALE = 10_000;
 
 export function sessionRecord(hands: readonly Hand[], firstSeed: number, now: Date): GtoSessionRecord {
@@ -31,15 +25,11 @@ export function sessionRecord(hands: readonly Hand[], firstSeed: number, now: Da
   };
 }
 
-// BD-T36: the latest sessions only, so the stored value has a ceiling
 export function addSession(state: PlayerState, record: GtoSessionRecord): PlayerState {
   const sessions = [...state.gto.sessions, record].slice(-DIALS.gtoSessionsKept);
   return { ...state, gto: { ...state.gto, sessions } };
 }
 
-// BD-T7 and BD-T38: the hand of the worst mistake, played again from its seed and the player's
-// actions. Null when the hand no longer plays that way, as it would after a new key changes what
-// the bots do (board item 60); the summary then shows the numbers without the hand.
 export function replayHand(seed: number, actions: readonly GtoAction[]): Hand | null {
   try {
     const hand = actions.reduce((played, action) => advance(act(played, action)), newHand(seed));
@@ -59,7 +49,6 @@ function placedDecisions(hand: Hand): Placed[] {
   return review.decisions.map((decision, index) => ({ hand, index, decision }));
 }
 
-// The first of the costliest, so the same session always names the same hand
 function worstOf(mistakes: readonly Placed[]): GtoWorst | null {
   const worst = mistakes.reduce<Placed | null>((top, placed) => (top === null || costOf(placed) > costOf(top) ? placed : top), null);
   if (worst === null) return null;

@@ -11,8 +11,6 @@ type StatBarProps = {
   values: StatValues;
 };
 
-// DESIGN.md 10.1: streak, XP, lives and gems, each with its number. D19: a held freeze shows
-// beside the streak, with a count when more than one is held.
 export function StatBar({ values }: StatBarProps) {
   const { colours } = useTheme();
   const column = useColumnWidth();
@@ -37,7 +35,6 @@ type StatProps = {
   value: number;
   kind: StatKind;
   width: number;
-  // One held freeze is shown by the icon alone
   hideOne?: boolean;
 };
 

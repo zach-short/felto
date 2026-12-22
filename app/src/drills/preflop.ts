@@ -9,11 +9,6 @@ import { placeKey } from "./options";
 import { pickOne, pickSome, randomFrom, type Random } from "./random";
 import { joinAnd, seatOwner, seatPlace } from "./words";
 
-// A dealt `preflop` exercise (`DESIGN.md` D21): a seat, two hole cards, everyone before has
-// folded. The key is the opening chart's, the one unit 3 teaches. A plain deal folds nine times
-// in ten from UTG, so the dealer picks raise or fold first, each half the time, and half the
-// folds are hands some other seat opens, so the seat is what decides (judgment call, phase 14).
-
 const PROMPTS: Readonly<Record<OpenSeat, string>> = {
   UTG: "You are UTG, the first to act. Raise or fold?",
   HJ: "Everyone folds to you in the hijack (HJ). Raise or fold?",
@@ -36,8 +31,6 @@ function card(rank: RankChar, suit: Card["suit"]): Card {
   return parseCard(`${rank}${suit}`);
 }
 
-// Two hole cards of the class, in random suits that keep it what it is: a pair in two suits,
-// suited in one, offsuit in two.
 function holeOf(random: Random, name: HandClass): [Card, Card] {
   const [high, low] = [name.charAt(0) as RankChar, name.charAt(1) as RankChar];
   if (name.endsWith("s")) {
