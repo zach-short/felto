@@ -1,13 +1,8 @@
 <!-- personal-config v0.7.0 · 2026-10-04 · config 3b46daed · standard v1.2.0 · adapted -->
 # felto
 
-> **Before writing or editing any code, read the matching code standard in full:
-> `docs/conventions-python.md` for every `.py` file, `docs/conventions-typescript.md` for every
-> `.ts` and `.tsx` file under `app/`. Not optional, not conditional on task size.
-> If you have not read it this session, read it now.**
-
-> **Before scoping, planning or building a feature, read `docs/AGENT-PRACTICES.md`.** It is the
-> process standard. Do not ask how the flow works; it is written down.
+Read the code standard before you write code: `docs/conventions-python.md` for `.py`,
+`docs/conventions-typescript.md` for `.ts` and `.tsx` under `app/`.
 
 A poker-training game. The repo is an asset pipeline (Python generators in `tools/`, standard
 library only) plus an Expo React Native app in `app/` that draws and plays the generated files
