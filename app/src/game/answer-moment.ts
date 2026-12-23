@@ -25,14 +25,10 @@ function isAllInCall(exercise: Exercise): boolean {
 }
 
 function isHotStreak(history: readonly boolean[]): boolean {
-  return firstRunEnd(history) === history.length - 1;
-}
-
-function firstRunEnd(history: readonly boolean[]): number {
   let run = 0;
   for (const [index, right] of history.entries()) {
     run = right ? run + 1 : 0;
-    if (run === DIALS.hotStreakRun) return index;
+    if (run === DIALS.hotStreakRun) return index === history.length - 1;
   }
-  return -1;
+  return false;
 }

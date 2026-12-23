@@ -7,9 +7,10 @@ export function reviewSet(
   unitExerciseIds: readonly string[],
   seed: number,
 ): string[] {
+  const limit = DIALS.reviewMaxSize;
   const missed = unitExerciseIds.filter((id) => state.missedExercises.includes(id));
-  const misses = missed.slice(0, DIALS.reviewMaxSize);
-  const rest = unitExerciseIds.filter((id) => !misses.includes(id));
-  const fill = shuffled(rest, seed).slice(0, DIALS.reviewMaxSize - misses.length);
-  return [...misses, ...fill];
+  if (missed.length >= limit) return missed.slice(0, limit);
+  const rest = unitExerciseIds.filter((id) => !missed.includes(id));
+  const fill = shuffled(rest, seed).slice(0, limit - missed.length);
+  return [...missed, ...fill];
 }

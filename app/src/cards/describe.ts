@@ -60,7 +60,9 @@ function detail(category: HandCategory, [first, second]: readonly RankValue[]): 
       return `, ${many(first)}`;
     case "high-card":
       return `, ${one(first)}`;
-    default:
+    case "straight-flush":
+    case "flush":
+    case "straight":
       return `, ${one(first)} high`;
   }
 }
